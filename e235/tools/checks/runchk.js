@@ -1,0 +1,11 @@
+// the whole run by itself: phases, stops, doors, words on the display; then by hand, with a stop at each station and one driven through
+const E=__e235,r=E.route,out=[],q=s=>document.querySelector(s).textContent;E.trains.W.visible=false;E.shot('home');E.drive('reset');let t=0,l='';const near=()=>['T','Y','S'].map(k=>[k,Math.abs(E.a.dist-r['s'+k])]).sort((a,b)=>a[1]-b[1])[0];
+const gates=()=>['T','Y','S'].map(k=>k+(+(r.ST.was?.[k]??0)).toFixed(1)).join(' ');let mx=0;
+for(;t<1;t+=.1){E.sim(.1);mx=Math.max(mx,E.a.speed);const w=[E.run.phase,q('#st'),E.a.door>=1?'開':E.a.door>0?'動':'閉'].join('|');if(E.a.door>0&&E.a.speed>0)out.push('DOOR OPEN WHILE MOVING '+t);if(w!==l){out.push(t.toFixed(1)+'s '+w+' d'+(E.a.dist-r.sT).toFixed(1)+' '+q('#rest')+' off '+near()[0]+near()[1].toFixed(3)+' '+gates());l=w}if(E.run.phase==='arrived'&&E.a.door>=1&&E.run.t>10)break}
+out.push('top speed '+(mx*3.6).toFixed(0)+' km/h');
+// by hand
+const hand=(to,stop)=>{E.on.door=false;E.drive('up');E.run.notch=5;let k=0;const m=[];for(;k<4000;k++){E.sim(.1);const d=to-E.a.dist;if(stop){const n=E.a.speed<.05?0:Math.round(Math.min(8,Math.max(0,((E.a.speed**2/(2*Math.max(.05,d)))-.10)/.13)));if(d<220){E.run.notch=d<=.15?-8:n>0?-n:E.a.speed<1.2?1:0;}}else if(d<-30)break;if(stop&&d<30&&E.a.speed===0)break;const s=q('#st')+' '+q('#rest');}
+return [ (E.a.dist-to).toFixed(2),q('#st'),q('#rest'),'i'+E.run.i].join(' ')};
+E.drive('reset');E.sim(.1);E.drive('auto');out.push('hand Y: '+hand(r.sY,true));document.querySelector('[data-o=door]').click();for(let i=0;i<40;i++)E.sim(.1);out.push('doors '+E.a.door.toFixed(1)+' '+gates()+' '+q('#rest'));out.push('hand S: '+hand(r.sS,true));document.querySelector('[data-o=door]').click();for(let i=0;i<40;i++)E.sim(.1);out.push('doors '+E.a.door.toFixed(1)+' '+gates()+' '+q('#rest'));
+E.drive('reset');E.sim(.1);E.drive('auto');out.push('through Y: '+hand(r.sY,false));E.drive('auto');for(let i=0;i<1200&&E.run.phase!=='arrived';i++)E.sim(.1);out.push('then by itself: '+E.run.phase+' off '+(E.a.dist-r.sS).toFixed(3));
+E.a.dist=r.end-60;E.a.speed=15;E.run.auto=false;E.run.notch=5;for(let i=0;i<300;i++)E.sim(.1);out.push('end of the line: '+(r.end-E.a.dist).toFixed(2)+' m left, '+E.a.speed.toFixed(2)+' '+q('#st')+' '+q('#rest'));return out.join('\n');
