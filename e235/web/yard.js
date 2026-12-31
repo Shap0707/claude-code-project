@@ -4,10 +4,10 @@ import * as THREE from 'three';
 import {loadKit} from './kit.js';
 const M4 = THREE.Matrix4, V3 = THREE.Vector3;
 // the parts themselves are read once and then used by the display track and by the line
-export async function openYard(o) { const k = await loadKit({...o, name: 'yard', nk: 8 / 3}), {make, geo} = k, g = {}; return {...k, geo: n => g[n] ??= geo(n), mat: {air: make(0), lamp: make(0, {lamp: true}), flat: make(0, {flat: true}), flatL: make(0, {flat: true, lamp: true})}}; }
+export async function openYard(o) { const k = await loadKit({...o, name: 'yard', nk: 4}), {make, geo} = k, g = {}; return {...k, geo: n => g[n] ??= geo(n), mat: {air: make(0), lamp: make(0, {lamp: true}), flat: make(0, {flat: true}), flatL: make(0, {flat: true, lamp: true})}}; }
 export function makeYard({J, U, mat, geo}, {small, dirty}) {
   const W = new THREE.Group(), P = {}, row = []; W.name = 'yard';
-  const SH = /^(pc|ps|pe|col|trs|pst|lb|tw|raft|vend|bench|bins|ad|info|stair|lift|pil|nT|nY|bd|hd|ex|cabinet|cat|fence|ext|aed|k|leaf)/;
+  const SH = /^(pc|ps|pe|col|trs|pst|lb|tw|colS|colO|wr|exS|itvS|hutS|raft|vend|bench|bins|ad|info|stair|lift|pil|nT|nY|bd|hd|ex|cabinet|cat|fence|ext|aed|k|leaf)/;
   const part = (k, lamp) => P[k + (lamp ? '+' : '')] ??= (q => { const S = 1 / q.sc, c = [0, 1, 2].map(i => (q.lo[i] + q.hi[i]) / 2), r = Math.hypot(...[0, 1, 2].map(i => q.hi[i] - q.lo[i])) / 2; return {k, lamp, S, c: [c[0], c[2], -c[1]], r, n: 0, m: new Float32Array(16 * 16), s: new Float32Array(4 * 16), L: null, near: 1}; })(J.P[k]);
   const grow = p => { if (p.n * 16 < p.m.length) return; const m = new Float32Array(p.m.length * 2), s = new Float32Array(p.s.length * 2); m.set(p.m); s.set(p.s); p.m = m; p.s = s; };
   // the x axis of a part points along (dx, dz), its y axis to the left of that; sx, sy, sz stretch it

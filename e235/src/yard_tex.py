@@ -3,7 +3,7 @@ writes tex/yard_col.jpg, tex/yard_nrm.jpg, tex/yard_atlas.json"""
 import numpy as np, json, os, math
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from texnoise import noise
-D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/tex/'; W=H=2048; rg=np.random.default_rng(5); at={}
+D=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/tex/'; W,H=2048,3072; rg=np.random.default_rng(5); at={}
 col=np.ones((H,W,3))*.8; hgt=np.zeros((H,W))
 def tile(name,x0,y0,Wm,fn,m=.25,S=512):
     n=round(S/(1+m)); c,h=fn(n); c=np.concatenate([c,c[:S-n]],0); h=np.concatenate([h,h[:S-n]],0); c=np.concatenate([c,c[:,:S-n]],1); h=np.concatenate([h,h[:,:S-n]],1)
@@ -62,7 +62,7 @@ def person(q,x,y,s,c=(255,255,255)):                      # sign figure of heigh
 def code(q,x,y,s,a,b,c):                                  # station number: white square in the colour of the line
     q.r(x-s/2,y-s/2,x+s/2,y+s/2,c,s*.12); q.r(x-s*.40,y-s*.40,x+s*.40,y+s*.40,WH,s*.05); q.t(x,y-s*.20,a,s*.34,DK,700); q.t(x,y+s*.17,b,s*.42,DK,700)
 # ---- station name boards, laid out as the one photographed on platform 4 in May 2023
-ST={'T':('東京','とうきょう','Tōkyō','东京','도쿄'),'Y':('有楽町','ゆうらくちょう','Yūrakuchō','有乐町','유라쿠초')}
+ST={'T':('東京','とうきょう','Tōkyō','东京','도쿄'),'Y':('有楽町','ゆうらくちょう','Yūrakuchō','有乐町','유라쿠초'),'S':('新橋','しんばし','Shimbashi','新桥','신바시')}
 def nameb(n,st,lc,L,no,left,right,to):
     W_,H_=440,122; q=Pic(n,W_,H_,(250,251,252)); X=lambda f:f*W_; Yy=lambda f:f*H_; k,h,e,z,o=ST[st]; y0,y1=Yy(.554),Yy(.775)
     q.r(0 if to>0 else X(.095),y0,X(.905) if to>0 else W_,y1,GN); q.p([(X(.904),y0),(X(.958),(y0+y1)/2),(X(.904),y1)] if to>0 else [(X(.096),y0),(X(.042),(y0+y1)/2),(X(.096),y1)],GN); q.r(X(.472),y0,X(.528),y1,lc)
@@ -73,11 +73,14 @@ def nameb(n,st,lc,L,no,left,right,to):
     q.t(X(.500),Yy(.462),h,12.5,DK,800); q.t(X(.665 if len(k)==2 else .688),Yy(.17),z,10,DK,f=wq); q.t(X(.665 if len(k)==2 else .688),Yy(.31),o,10,DK,f=wq); q.t(X(.500),Yy(.885),e,16,DK,800)
     q.r(X(.835),Yy(.135),X(.875),Yy(.280),WH,2,DK,1.4); q.t(X(.855),Yy(.205),'山',13,DK,700); q.r(X(.885),Yy(.135),X(.925),Yy(.280),DK,2); q.t(X(.905),Yy(.205),'区',13,WH,700)
     for (k2,e2,l2,n2),s in((left,-1),(right,1)):
-        big=s==to; xt=X(.835) if s>0 else X(.165); xt=xt if big else (X(.905) if s>0 else X(.095)); f=20 if big else 17; j=k2 if len(k2)!=2 else k2[0]+' '+k2[1]; q.t(xt,(y0+y1)/2-.5,j,f,WH,700); x2=xt-(6 if big else 0); q.t(x2,Yy(.885),e2,12.5,DK,500)
+        big=s==to; xt=X(.835) if s>0 else X(.165); xt=xt if big else (X(.905) if s>0 else X(.095)); f=20 if big else 17; j=k2 if len(k2)!=2 else k2[0]+' '+k2[1]; q.t(xt,(y0+y1)/2-.5,j,f,WH,700); x2=xt-(6 if big else 0); hw=q.d.textlength(e2,font=J(25,500))/4+4; x2=min(W_-hw,max(hw,x2)); q.t(x2,Yy(.885),e2,12.5,DK,500)
         if big: b=q.d.textlength(e2,font=J(25,500))/2; code(q,x2+b/2+13,Yy(.885),17,l2,n2,lc)
 KD,YR,TK,SB=('神田','Kanda'),('有楽町','Yūrakuchō'),('東京','Tōkyō'),('新橋','Shimbashi')
 nameb('nmT4','T',GR,'JY','01',(*YR,'JY','30'),(*KD,'JY','02'),1); nameb('nmT5','T',GR,'JY','01',(*KD,'JY','02'),(*YR,'JY','30'),1); nameb('nmT3','T',SK,'JK','26',(*KD,'JK','27'),(*YR,'JK','25'),-1); nameb('nmT6','T',SK,'JK','26',(*YR,'JK','25'),(*KD,'JK','27'),-1)
 nameb('nmY2','Y',GR,'JY','30',(*SB,'JY','29'),(*TK,'JY','01'),1); nameb('nmY3','Y',GR,'JY','30',(*TK,'JY','01'),(*SB,'JY','29'),1); nameb('nmY1','Y',SK,'JK','25',(*TK,'JK','26'),(*SB,'JK','24'),-1); nameb('nmY4','Y',SK,'JK','25',(*SB,'JK','24'),(*TK,'JK','26'),-1)
+HM,SGW,OJ=('浜松町','Hamamatsuchō'),('品川','Shinagawa'),(240,120,30)
+nameb('nmS4','S',GR,'JY','29',(*YR,'JY','30'),(*HM,'JY','28'),1); nameb('nmS5','S',GR,'JY','29',(*HM,'JY','28'),(*YR,'JY','30'),1); nameb('nmS3','S',SK,'JK','24',(*HM,'JK','23'),(*YR,'JK','25'),-1); nameb('nmS6','S',SK,'JK','24',(*YR,'JK','25'),(*HM,'JK','23'),-1)
+nameb('nmS1','S',OJ,'JT','02',(*SGW,'JT','03'),(*TK,'JT','01'),-1); nameb('nmS2','S',OJ,'JT','02',(*TK,'JT','01'),(*SGW,'JT','03'),-1)
 # ---- line boards and departure boards
 LN={'T3':('3','京浜東北線','Keihin-Tōhoku Line','JK',SK,'上野・大宮方面','for Ueno & Ōmiya','大宮'),'T4':('4','山手線','Yamanote Line','JY',GR,'上野・池袋方面','for Ueno & Ikebukuro','上野・池袋'),'T5':('5','山手線','Yamanote Line','JY',GR,'品川・渋谷方面','for Shinagawa & Shibuya','品川・渋谷'),'T6':('6','京浜東北線','Keihin-Tōhoku Line','JK',SK,'品川・横浜方面','for Shinagawa & Yokohama','大船'),
  'Y1':('1','京浜東北線','Keihin-Tōhoku Line','JK',SK,'上野・大宮方面','for Ueno & Ōmiya','大宮'),'Y2':('2','山手線','Yamanote Line','JY',GR,'東京・上野方面','for Tōkyō & Ueno','東京・上野'),'Y3':('3','山手線','Yamanote Line','JY',GR,'品川・渋谷方面','for Shinagawa & Shibuya','品川・渋谷'),'Y4':('4','京浜東北線','Keihin-Tōhoku Line','JK',SK,'品川・横浜方面','for Shinagawa & Yokohama','蒲田')}
@@ -96,6 +99,10 @@ YD={'Y1':('1','京浜東北線','Keihin-Tōhoku Line','','JK',SK,'東京・上�
  'Y2':('2','山手線','Yamanote Line','(内回り)','JY',GR,'東京・上野・池袋方面','for Tōkyō, Ueno & Ikebukuro',('東京・上野','池袋方面','for Tōkyō, Ueno','& Ikebukuro'),('東京・上野','方面'),('新橋','浜松町','田町')),
  'Y3':('3','山手線','Yamanote Line','(外回り)','JY',GR,'浜松町・品川・渋谷方面','for Hamamatsuchō, Shinagawa & Shibuya',('品川・目黒','渋谷方面','for Shinagawa, Meguro','& Shibuya'),('品川・渋谷','方面'),('東京','神田','秋葉原')),
  'Y4':('4','京浜東北線','Keihin-Tōhoku Line','','JK',SK,'浜松町・品川・横浜・大船方面','for Hamamatsuchō, Shinagawa, Yokohama & Ōfuna',('品川・横浜','大船方面','for Shinagawa, Yokohama','& Ōfuna'),('大　船',''),('東京','神田','秋葉原'))}
+YD.update({'S3':('3','京浜東北線','Keihin-Tōhoku Line','','JK',SK,'浜松町・品川・横浜・大船方面','for Hamamatsuchō, Shinagawa, Yokohama & Ōfuna',('品川・横浜','大船方面','for Shinagawa, Yokohama','& Ōfuna'),('大　船',''),('有楽町','東京','神田')),
+ 'S4':('4','山手線','Yamanote Line','(外回り)','JY',GR,'浜松町・品川・渋谷方面','for Hamamatsuchō, Shinagawa & Shibuya',('品川・目黒','渋谷方面','for Shinagawa, Meguro','& Shibuya'),('品川・渋谷','方面'),('有楽町','東京','神田')),
+ 'S5':('5','山手線','Yamanote Line','(内回り)','JY',GR,'東京・上野・池袋方面','for Tōkyō, Ueno & Ikebukuro',('東京・上野','池袋方面','for Tōkyō, Ueno','& Ikebukuro'),('東京・上野','方面'),('浜松町','田町','高輪GW')),
+ 'S6':('6','京浜東北線','Keihin-Tōhoku Line','','JK',SK,'東京・上野・大宮方面','for Tōkyō, Ueno & Ōmiya',('東京・上野','大宮方面','for Tōkyō, Ueno','& Ōmiya'),('大　宮',''),('浜松町','田町','高輪GW'))})
 for k,(no,l,e,lp,cd,c,d,de,d2,led,pre) in YD.items():
     for sd in 'LR':
         L=sd=='L'; q=Pic('bd'+k+sd,312,112,(7,8,9)); X=lambda x:x if L else 312-x; an='lm' if L else 'rm'; q.r(0,0,312,46,(62,66,69)); q.t(X(17),23,no,31,WH,500); m=126 if len(l)<4 else 142; q.r(X(m)-6,2,X(m)+6,44,c); q.r(X(m)-7,3,X(m)+7,17,WH,2); q.t(X(m),10,cd,8.5,DK,800)
@@ -116,7 +123,7 @@ for k,(no,l,e,lp,cd,c,d,de,d2,led,pre) in YD.items():
             if led[1]: q.t(x,Y-5,'方',8.5,OR,700,'lm'); q.t(x,Y+5,'面',8.5,OR,700,'lm')
         a=np.asarray(q.im).copy(); b=a[100:188].astype(float); b[:,::3]*=.42; b[::3]*=.42; a[100:188]=b.astype('uint8'); q.im=Image.fromarray(a); q.d=ImageDraw.Draw(q.im)
         for i,t in enumerate(pre): x=50+i*58; q.p([(x,98),(x+26,98),(x+30,103),(x+26,108),(x,108)],tuple(int(v*.55) for v in c)); q.t(x+13,103,t,6.6,WH,700)
-        q.r(236,98,268,108,(222,200,40)); q.t(252,103,'有楽町駅',6.8,DK,800)
+        q.r(236,98,268,108,(222,200,40)); q.t(252,103,ST[k[0]][0]+'駅',6.8,DK,800)
         q=Pic('lb'+k+sd,170,100,(33,36,39)); X=lambda x:x if L else 170-x; q.r(4,3,166,14,(20,22,24)); q.t(X(8),8.5,'LED照明',6,(170,190,170),600,an); q.t(X(23),42,no,37,WH,600); q.r(X(52)-9,20,X(52)+9,94,c); T=66; ln=l if len(l)>3 else l; q.t(X(T),28,ln,16 if len(l)<4 else 17,WH,700,an)
         if lp: q.t(X(T+q.d.textlength(ln,font=J(32,700))/2+3),29,lp[1:-1],10,WH,600,an)
         q.t(X(T),43,e,9,WH,600,an); q.t(X(T),57,d2[0],11.5,WH,700,an); q.t(X(T),70,d2[1],11.5,WH,700,an); q.t(X(T),81.5,d2[2],7.2,WH,600,an); q.t(X(T),90.5,d2[3],7.2,WH,600,an)
@@ -124,7 +131,7 @@ def blk(q,x0,x1,h,k,num_left):                           # half of the lit board
     no,l,e,lp,cd,c,d,de,d2,_,_=YD[k]; q.r(x0,0,x1,h,c); w=x1-x0; X=lambda x:x0+x if num_left else x1-x; an='lm' if num_left else 'rm'; q.t(X(14),h/2,no,h*.72,WH,700); q.r(X(35)-8,h/2-8,X(35)+8,h/2+8,WH,2); q.t(X(35),h/2,cd,9,DK,800); q.t(X(48),h*.36,l,13.5,WH,700,an); q.t(X(48),h*.76,e,6.4,WH,600,an); x=48+max(q.d.textlength(l,font=J(27,700)),q.d.textlength(e,font=J(13,600)))/2+7; q.t(X(x),h*.32,d2[0]+'・',7.6,WH,700,an) if 0 else q.t(X(x),h*.34,d2[0],8.2,WH,700,an); q.t(X(x),h*.70,d2[1],8.2,WH,700,an)
 def liftsign(q,x,h,right):                                # white end piece: straight on to the lift
     a,b=(x+16,x+46) if not right else (x+46,x+16); q.l([(a,h*.52),(a,h*.18)],DK,2.4); q.p([(a-6,h*.30),(a+6,h*.30),(a,h*.08)],DK); q.t(a,h*.74,'直進',7,DK,700); q.r(b-10,h*.10,b+10,h*.56,DK,2); person(q,b-4,h*.52,11); person(q,b+4,h*.52,11); q.p([(b-6,h*.22),(b-3,h*.14),(b,h*.22)],WH); q.p([(b,h*.14),(b+6,h*.14),(b+3,h*.22)],WH); q.t(b,h*.74,'エレベーター',5.2,DK,700)
-for n,(a,b) in(('tw12a',('Y1','Y2')),('tw12b',('Y2','Y1')),('tw34a',('Y3','Y4')),('tw34b',('Y4','Y3'))): q=Pic(n,470,42,(250,251,252)); blk(q,62,235,42,a,True); blk(q,235,408,42,b,False); liftsign(q,0,42,False); liftsign(q,408,42,True)
+for n,(a,b) in(('tw12a',('Y1','Y2')),('tw12b',('Y2','Y1')),('tw34a',('Y3','Y4')),('tw34b',('Y4','Y3')),('twS34a',('S3','S4')),('twS34b',('S4','S3')),('twS56a',('S5','S6')),('twS56b',('S6','S5'))): q=Pic(n,470,42,(250,251,252)); blk(q,62,235,42,a,True); blk(q,235,408,42,b,False); liftsign(q,0,42,False); liftsign(q,408,42,True)
 q=Pic('exY1',624,58,(250,251,252)); liftsign(q,2,58,False); liftsign(q,560,58,True); q.r(64,0,65.5,58,(120,120,120)); q.r(556,0,557.5,58,(120,120,120)); YO=(246,176,22); q.r(196,0,556,58,YO)
 def dn(q,x,y,s,c=DK): q.l([(x,y-s),(x,y+s*.7)],c,s*.26); q.l([(x-s*.68,y+s*.05),(x,y+s*.80),(x+s*.68,y+s*.05)],c,s*.26)
 dn(q,84,29,15); person(q,108,28,20,DK); person(q,119,28,20,DK); q.r(103,34,123,50,DK,2); q.t(113,42,'幼',10,WH,800); q.t(130,16,'化粧室',12,DK,700,'lm'); q.t(130,27,'Restrooms',6,DK,600,'lm'); q.t(130,40,'ベビー休憩室',10,DK,700,'lm'); q.t(130,51,'Nursery',6,DK,600,'lm'); dn(q,284,29,17); q.t(306,18,'中央口',18,DK,700,'lm'); q.t(306,36,'Central Exit',8.5,DK,600,'lm'); q.t(306,49,'中央出口',7,DK,f=wq,a='lm'); q.t(392,18,'中央西口',18,DK,700,'lm'); q.t(392,36,'Central West Exit',8.5,DK,600,'lm'); q.t(392,49,'中央西出口',7,DK,f=wq,a='lm')
@@ -235,6 +242,52 @@ for i in range(10): q=Pic('k%d'%i,28,40,(246,246,242)); q.t(14,19,str(i),33,DK,7
 q=Pic('kL',40,40,(246,246,242)); q.t(20,19,'L',30,DK,700)
 q=Pic('noent',200,136); q.r(0,0,200,34,RD); q.t(100,17,'立入禁止',22,WH,900); q.e(44,84,28,None,RD,6); person(q,44,106,42,DK); q.l([(25,64),(63,104)],RD,6); q.t(134,70,'線路に',15,DK,800); q.t(134,90,'降りないで',15,DK,800); q.t(134,110,'ください',15,DK,800)
 q=Pic('smoke',200,74,(36,100,176)); q.t(100,22,'終日禁煙',22,WH,900); q.t(100,46,'No Smoking',14,WH,600); q.t(100,63,'黄色い線の内側へ',9,WH,600)
+# ---- Shimbashi: long departure boards of the Tokaido line, exits, wraps round the big columns, green clock, stop marks
+for k,no,l,sb,e,d,de,rows in(('S1','1','東海道線','','Tōkaidō Line','横浜・小田原・熱海方面','for Yokohama, Odawara & Atami',(('普通','14:36','小田原','10両'),('普通','14:47','熱　海','15両'),('快速','14:58','平　塚','15両'))),('S2','2','東海道線','(上野東京ライン)','Tōkaidō Line (Ueno-Tōkyō Line)','東京・上野・大宮・宇都宮方面','for Tōkyō, Ueno, Ōmiya & Utsunomiya',(('普通','14:34','宇都宮','15両'),('快速','14:42','籠　原','15両'),('普通','14:51','小金井','10両')))):
+    for sd in 'LR':
+        L=sd=='L'; q=Pic('bd'+k+sd,420,126,(7,8,9)); X=lambda x:x if L else 420-x; an='lm' if L else 'rm'; q.r(0,0,420,42,(74,78,81)); q.t(X(18),21,no,31,WH,500); q.r(X(170)-7,3,X(170)+7,39,(238,90,40)); q.t(X(104 if not sb else 99),14,(l+sb) if L else (sb+l),15 if not sb else 10.8,WH,600); q.t(X(104 if not sb else 99),31,e,8.2 if not sb else 7.6,WH,500); q.t(X(184),14,d,14.5 if len(d)<13 else 13,WH,600,an); q.t(X(184),31,de,8,WH,500,an)
+        for i,(a,t,z,n) in enumerate(rows): Y=58+i*24; q.t(24,Y,a,20,(255,90,60) if a=='快速' else OR,700,'lm'); q.t(92,Y,t,20,LG,700,'lm'); q.t(172,Y,z,20,OR,700,'lm'); q.t(250,Y,n,20,LG,700,'lm'); q.r(312,Y-9,332,Y+9,LG,2); q.t(322,Y,'4',14,(8,20,8),800); q.t(344,Y,'ドア' ,17,OR,700,'lm')
+        a=np.asarray(q.im).copy(); b=a[88:].astype(float); b[:,::3]*=.42; b[::3]*=.42; a[88:]=b.astype('uint8'); q.im=Image.fromarray(a); q.d=ImageDraw.Draw(q.im)
+def linebox(q,x,h,no,l,e,c,ug=False):                     # numbers of the platforms with the colour of the line, dark on white
+    q.r(x,4,x+9,h-4,c); u=0
+    if ug: q.t(x+17,h*.18,'地',8,DK,700); q.t(x+17,h*.40,'下',8,DK,700); u=12
+    q.t(x+14+u,h*.29,no,19,DK,700,'lm'); q.t(x+14,h*.66,l,9.5,DK,700,'lm'); q.t(x+14,h*.87,e,5,DK,500,'lm')
+def ic(q,x,y,c,t,n): q.e(x,y,6.2,WH,c,2.4); q.t(x,y,t,7,DK,800); q.t(x+10,y,n,9,DK,700,'lm')
+YO=(246,176,22)
+for k,g1,g2,x1,x2,I in(('exS1','北改札','North Gate',('銀座口','Ginza Exit'),('日比谷口','Hibiya Exit'),(('G',(240,140,20),'銀座線'),)),('exS2','南改札','South Gate',('汐留口','Shiodome Exit'),('烏森口','Karasumori Exit'),(('U',(20,60,150),'ゆりかもめ'),('A',(226,60,50),'都営浅草線')))):
+    q=Pic(k,640,46,(250,251,252)); q.l([(16,8),(16,34)],DK,3.4); q.p([(6,26),(26,26),(16,40)],DK)
+    linebox(q,36,46,'2・1','東海道線','Tōkaidō Line',(238,90,40)); linebox(q,132,46,'2・1','横須賀・総武線(快速)','Yokosuka・Sōbu Line (Rapid)',(20,70,180),True); q.r(262,3,263.5,43,(120,120,120)); q.l([(276,10),(276,32)],DK,3); q.p([(268,26),(284,26),(276,38)],DK); person(q,298,30,22,(30,60,150)); person(q,312,30,22,(210,40,50)); q.t(305,38,'化粧室',7,DK,700)
+    q.r(328,0,640,46,YO); q.l([(344,8),(344,34)],DK,3.4); q.p([(334,26),(354,26),(344,40)],DK); q.t(362,15,g1,17,DK,800,'lm'); q.t(362,33,g2,8.5,DK,600,'lm')
+    for i,(j,n) in enumerate((x1,x2)): q.t(436+i*62,15,j,12.5,DK,700,'lm'); q.t(436+i*62,32,n,6.6,DK,600,'lm')
+    for i,(t,c,n) in enumerate(I): ic(q,574,(23 if len(I)==1 else 13+i*20),c,t,n)
+for k,g in(('exS3','北改札'),('exS4','南改札')):
+    for sd in 'LR': q=Pic(k+sd,176,60,(250,251,252)); L=sd=='L'; liftsign(q,2 if L else 112,60,not L); q.r(66 if L else 0,0,176 if L else 110,60,YO); q.t(121 if L else 55,22,g,21,DK,800); q.t(121 if L else 55,43,'North Gate' if k=='exS3' else 'South Gate',9,DK,600)
+def wrap(n,B,sg):                                         # boxed foot of a round column: bands in the colours of the lines, warning stripes above, small signs below each other
+    q=Pic(n,104,270,(236,238,238)); q.r(0,262,104,270,(128,132,134))
+    for x0,x1,c in B: q.r(x0,42,x1,262,c)
+    stripes(q,0,0,104,42); q.p([(0,42),(104,42),(104,41),(0,41)],(236,238,238)); q.r(66,6,98,36,RD,2,WH,2); q.t(82,14,'STOP',9,WH,900); q.r(72,20,80,31,WH,2); q.e(89,24,3,WH); q.r(86,26,92,32,WH,2)
+    if sg:
+        x=38; y=48
+        for h,c in((40,YO),(26,WH),(18,WH),(26,WH),(40,YO)):
+            q.r(x,y,x+30,y+h,c,1,(150,150,150),1); q.l([(x+9,y+7),(x+4,y+7)],DK,1.6); q.p([(x+5,y+4),(x+5,y+10),(x+1.5,y+7)],DK); q.t(x+20,y+7,'北' if c==YO and y<60 else '南' if c==YO else '6・3' if h==26 else 'WC',6,DK,800); [q.l([(x+4,y+14+j*4.5),(x+26-(j%3)*5,y+14+j*4.5)],(80,80,80),1) for j in range(int((h-14)//4.5))]; y+=h+3
+        q.r(x,y,x+30,y+44,(252,252,252),1,(170,170,170),1)
+    else: [q.t(52 if len(B)<3 else 52,92+i*24,c,17,(70,74,76),800) for i,c in enumerate('しんばし')]
+BL,GN2,OG=(96,186,226),(128,200,74),(242,150,30)
+wrap('wrS',((6,28,BL),(76,98,GN2)),False); wrap('wrSs',((32,74,BL),),True); wrap('wrO',((30,40,OG),),False); wrap('wrOs',((32,74,OG),),True)
+q=Pic('clockg',128,128,(12,44,20)); q.r(0,0,127,127,(12,44,20),6,(40,44,44),3)
+for i in range(60): a=i*math.pi/30; r0,r1=(47,55) if i%5==0 else (52,55); q.l([(64+r0*math.sin(a),64-r0*math.cos(a)),(64+r1*math.sin(a),64-r1*math.cos(a))],(120,240,90),3 if i%5==0 else 1)
+for i in range(1,13): a=i*math.pi/6; q.t(64+39*math.sin(a),64-39*math.cos(a),str(i),12.5,(140,250,100),700)
+q=Pic('dia',64,64,(250,176,20)); q.p([(32,2),(62,32),(32,62),(2,32)],(250,176,20)); q.e(32,24,7.5,None,DK,3.4); q.l([(32,32),(32,46)],DK,3.6); q.l([(22,47),(42,47)],DK,3.6)
+for i,t in enumerate(('11-10','9-8','7-6','5-4','3-2','2-1')):
+    q=Pic('cam%d'%i,76,72,(10,11,12)); q.r(3,3,73,55,(70,84,86)); r=np.random.default_rng(40+i); s=-1 if i%2 else 1; Xs=lambda x:38+s*(x-38)
+    q.p([(Xs(3),55),(Xs(34),12),(Xs(73),12),(Xs(73),55)],(116,118,114)); q.p([(Xs(14),55),(Xs(38),12),(Xs(41),12),(Xs(27),55)],(214,176,40)); q.p([(Xs(3),14),(Xs(30),12),(Xs(10),55),(Xs(3),55)],(188,194,196)); q.p([(Xs(27),55),(Xs(41),12),(Xs(44),12),(Xs(40),55)],(206,212,212)); q.p([(Xs(29),50),(Xs(42),13),(Xs(43),13),(Xs(33),50)],(110,190,60) if i<4 else (60,160,210)); [q.r(38+s*(14+j*4),26+j*2,38+s*(14+j*4)+2,38+j*3,(40,44,50)) for j in range(int(r.integers(1,4)))]; q.r(3,3,73,8,(40,46,48)); q.t(38,64,t,11,WH,700)
+q=Pic('chui',30,170,(246,206,30)); [q.t(15,18+i*31,c,24,DK,900) for i,c in enumerate('列車注意')]; q.t(15,150,'！',24,DK,900)
+q=Pic('ynS',30,190,(248,248,246)); q.r(0,0,30,20,GR); [q.t(15,44+i*36,c,22,DK,800) for i,c in enumerate('しんばし')]
+q=Pic('g20',56,56,(250,250,250)); q.t(28,20,'6・3',17,DK,800); q.t(28,42,'京浜東北',9,DK,700)
+# ---- signs of the building: gate on the Hibiya side, Shiodome side, brown wall of the Ginza side
+q=Pic('stH',420,54,(24,104,58)); q.r(6,10,46,44,WH,4); q.t(26,27,'JR',21,(24,104,58),900); q.t(66,21,'新橋駅',25,WH,800,'lm'); q.t(66,43,'Shimbashi Station',10.5,WH,600,'lm'); q.t(238,21,'日比谷口',25,WH,800,'lm'); q.t(238,43,'Hibiya Exit',10.5,WH,600,'lm')
+q=Pic('stK',420,54,(24,104,58)); q.r(6,10,46,44,WH,4); q.t(26,27,'JR',21,(24,104,58),900); q.t(66,21,'新橋駅',25,WH,800,'lm'); q.t(66,43,'Shimbashi Station',10.5,WH,600,'lm'); q.t(238,21,'烏森口',25,WH,800,'lm'); q.t(238,43,'Karasumori Exit',10.5,WH,600,'lm')
+q=Pic('stS',470,80,(116,66,52)); q.t(235,26,'し ん ば し',34,WH,800); q.t(235,62,'新橋駅　SHIMBASHI STATION',19,WH,700)
 # ---- put every picture on the sheet, tallest first, in rows; a rim of its own edge colour keeps neighbours from bleeding in
 top=np.full(W,774)
 for q in sorted(PICS,key=lambda q:(-q.h,-q.w)):

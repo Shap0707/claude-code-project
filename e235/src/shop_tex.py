@@ -215,6 +215,12 @@ for _ in(0,):
         for i in range(10): b.e(16+i*24,42+20*math.sin(i*.7+j),2.6,2.6,WH,(60,60,60),.8)
     for j in range(5):
         for i in range(10): b.t(16+i*24,78+j*16,str(150+((i*7+j*3)%6)*30),EN,7,(60,60,64))
+# --- Shimbashi: green boards over the gates, name board of the shops inside the station (invented)
+def jr(b,x,y,k,c): b.l([(x+15*k,y),(x+15*k,y+17*k)]+[(x+8*k+7*k*math.cos(t),y+17*k+11*k*math.sin(t)) for t in np.linspace(0,math.pi,12)],c,5*k); b.l([(x+13*k,y+2.4*k),(x+32*k,y+2.4*k)]+[(x+32*k+6*k*math.cos(t),y+8.4*k+6*k*math.sin(t)) for t in np.linspace(-math.pi/2,math.pi/2,10)]+[(x+21*k,y+14.4*k)],c,5*k); b.l([(x+27*k,y+14*k),(x+39*k,y+29*k)],c,5.2*k)
+for k,y,t,e in(('sb_h',1616,'日比谷口','Hibiya Exit'),('sb_k',1668,'烏森口','Karasumori Exit')):
+    b=Box(k,1664,y,384,50,(22,106,60)); jr(b,14,11,.95,WH); b.t(76,18,'新橋駅',lambda s:GO(s,700),26,WH,an='lm'); b.t(77,39,'Shimbashi Station',EN,11,WH,an='lm'); b.t(222,18,t,lambda s:GO(s,700),26,WH,an='lm'); b.t(223,39,e,EN,11,WH,an='lm')
+b=Box('sb_x',1664,1720,192,54,(26,26,28)); b.t(96,21,'駅なか市場',lambda s:GO(s,700),24,(240,236,226),fit=170); b.t(96,42,'EKI MARKET',EN,10,(214,170,90))
+b=Box('sb_m',1858,1720,120,54,(246,246,242)); [b.r(4+i*38,4,38+i*38,50,c) for i,c in enumerate(((236,214,170),(206,226,206),(232,200,196)))]; [b.t(21+i*38,27,t,lambda s:GO(s,700),9,BK) for i,t in enumerate(('弁当','惣菜','甘味'))]
 # --- road and pavement pieces
 b=Box('tact_l',1280,1784,48,48,(226,178,30)); [b.r(6+i*11,3,12+i*11,45,(248,206,62),rad=3) for i in range(4)]
 b=Box('tact_d',1328,1784,48,48,(226,178,30)); [b.e(7+i*11.4,7+j*11.4,4,4,(250,210,70),(190,146,20),.8) for i in range(4) for j in range(4)]

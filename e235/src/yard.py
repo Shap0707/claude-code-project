@@ -16,7 +16,7 @@ for i,(c,_) in enumerate(PAL): GM['st%d'%i]=('cast',tuple(min(.6,v*1.28) for v i
 GM.update(gpan=('paint',(.030,.040,.045),.10,0,.02),grn=('glow',(.10,1.6,.22),.03,0,0),plate=('paint',(.070,.074,.078),.45,0,.03),chk=('cast',(.075,.078,.080),.45,1,.30),dark=('paint',(.012,.013,.014),.5,0,.05),teal=('paint',(.0,.24,.42),.35,0,.05),pg=('paint',(.195,.500,.050),.42,0,.10),pw=('paint',(.80,.81,.795),.42,0,.10),tread=('cast',(.050,.051,.053),.45,1,.10),hr=('paint',(.010,.010,.011),.32,0,.05),pan=('paint',(.62,.63,.62),.38,0,.10),brn=('paint',(.120,.075,.055),.6,0,.3))
 CC=[(.50,.02,.025),(.03,.22,.09),(.74,.76,.76),(.04,.12,.40),(.78,.28,.02),(.16,.07,.035),(.25,.48,.09),(.72,.52,.06)]
 for i,c in enumerate(CC): GM['can%d'%i]=('paint',c,.22,0,0)
-GM.update(steel=('paint',(.043,.041,.039),.62,0,.12),steer=('paint',(.066,.065,.058),.62,0,.14),orng=('paint',(.80,.245,.012),.5,0,.14),bige=('paint',(.50,.425,.315),.48,0,.14),pvc=('paint',(.085,.088,.092),.40,0,.10))
+GM.update(crm=('paint',(.62,.60,.53),.50,0,.16),whp=('paint',(.60,.61,.59),.48,0,.14),steel=('paint',(.043,.041,.039),.62,0,.12),steer=('paint',(.066,.065,.058),.62,0,.14),orng=('paint',(.80,.245,.012),.5,0,.14),bige=('paint',(.50,.425,.315),.48,0,.14),pvc=('paint',(.085,.088,.092),.40,0,.10))
 def decal(m,name,c,u,v,w,h,mat='dec'):
     """flat label: middle c, u to the right and v up as the reader sees it"""
     c,u,v=V(c),V(u).normalized(),V(v).normalized(); m.part(); m.f([c-u*w/2-v*h/2,c+u*w/2-v*h/2,c+u*w/2+v*h/2,c-u*w/2+v*h/2],mat+':'+name,[(0,0),(1,0),(1,1),(0,1)])
@@ -525,16 +525,88 @@ def edgeb():
     m=MB(); ibeam(m,(-1.0,-.55,-1.36),(-1.0,-.55,-.22),.15,.15,.010,'brn',up=(0,1,0)); ibeam(m,(-1.0,-1.1,-.30),(-1.0,-.04,-.30),.14,.10,.009,'brn'); m.box((-1.0,-.55,-1.35),(.26,.26,.02),'brn',.002)
     for y,z,r,k in((-.36,-.52,.045,'galv'),(-.36,-.64,.028,'cable'),(-.36,-.72,.028,'cable'),(-.36,-.80,.034,'galv')): m.cyl((-1.25,y,z),(1.25,y,z),r,k,12); m.box((-1.0,y-.05,z-r-.012),(.05,.20,.014),'galv',.001)
     return m
+# ---------- Shimbashi: hall of tubes over tracks 1 to 6, measured on the photographs ----------
+def recol(m,a,b):
+    """the same part in another paint"""
+    m.mats=[b if q==a else q for q in m.mats]; return m
+HG,HB=7.05,5.75                                           # underside of the main girders over the floor, foot of the brackets
+def colS(k=None,ks=None):
+    """round column of the hall, 680 mm, with four sloping brackets; its foot boxed in, bands in the colours of the lines"""
+    m=MB(); r=.34; m.cyl((0,0,0),(0,0,HG-.02),r,'crm',40); m.lathe((0,0,0),(0,0,1),[(r+.10,0),(r+.10,.05),(r+.02,.07)],'crm',32)
+    for z in(HB-.45,HG-.10): m.lathe((0,0,z),(0,0,1),[(r,0),(r+.055,.006),(r+.055,.034),(r,.040)],'crm',36)
+    m.box((0,0,HG+.0),(1.02,1.02,.036),'crm',.004)
+    for a in range(4):
+        c,s_=[(1,0),(0,1),(-1,0),(0,-1)][a]; A=(c*r*.9,s_*r*.9,HB); B=(c*2.35,s_*2.35,HG-.12); ibeam(m,A,B,.22,.16,.012,'crm') ; w=.5
+        m.prism([(r*.95,HB-.42),(r+.42,HB+.10),(r+.42,HB+.26),(r*.95,HB+.10)],'xz',-.007,.007,'crm') if a%2==0 and c>0 else m.prism([(-r*.95,HB-.42),(-r-.42,HB+.10),(-r-.42,HB+.26),(-r*.95,HB+.10)],'xz',-.007,.007,'crm') if a%2==0 else m.prism([(s_*r*.95,HB-.42),(s_*(r+.42),HB+.10),(s_*(r+.42),HB+.26),(s_*r*.95,HB+.10)],'yz',-.007,.007,'crm')
+        for u in(2.05,2.35,2.65):
+            for e in(-.075,.075): bolt(m,(c*(u-.1)-s_*e,s_*(u-.1)+c*e,HG-.19-.0*u),(0,0,-1),.012,'crm',False)
+    m.cyl((r+.05,.12,.0),(r+.05,.12,HG-.3),.038,'crm',12); m.cyl((-r-.03,-.14,2.6),(-r-.03,-.14,HG-.3),.022,'galv',8)
+    if k:
+        w=.52; m.box((0,0,1.32),(2*w,2*w,2.54),'pw',.012); m.box((0,0,2.615),(2*w+.03,2*w+.03,.05),'lgrey',.008); m.box((0,0,.06),(2*w+.012,2*w+.012,.12),'dgrey',.004)
+        for u,n,q in(((0,-1,0),(-1,0,0),k),((0,1,0),(1,0,0),k),((-1,0,0),(0,1,0),ks),((1,0,0),(0,-1,0),ks)): m.part(); decal(m,q,V(n)*(w+.0012)+V((0,0,1.33)),u,(0,0,1),1.012,2.50)
+    return m
+def trm():
+    """one field of the space frame, 3.083 by 3 m, 1.9 m deep: lower grid, upper grid half a field aside, four slanting tubes, balls where they meet"""
+    m=MB(); a,b,h=18.5/6,3.,1.9; n=8
+    m.cyl((-a/2,-b/2,0),(a/2,-b/2,0),.051,'whp',n); m.cyl((-a/2,-b/2,0),(-a/2,b/2,0),.051,'whp',n); m.cyl((0,0,h),(a,0,h),.051,'whp',n); m.cyl((0,0,h),(0,b,h),.051,'whp',n)
+    for x in(-1,1):
+        for y in(-1,1): m.cyl((x*a/2,y*b/2,0),(0,0,h),.038,'whp',n)
+    for c in((-a/2,-b/2,0),(0,0,h)): m.lathe((c[0],c[1],c[2]-.10),(0,0,1),[(0,0),(.06,.018),(.095,.06),(.10,.10),(.095,.14),(.06,.182),(0,.20)],'whp',12)
+    return m
+def trk():
+    """rack over the edge of the platform in the hall: two rails, wires, a row of light bars under it, 3.08 m; rods go up to the tubes"""
+    m=MB(); L=18.5/6; [m.box((0,e*.17,.05),(L,.040,.085),'galv',.003) for e in(1,-1)]; [m.box((-L/2+.2+i*.44,0,.02),(.034,.34,.018),'galv',.001) for i in range(7)]
+    for y,r in((-.12,.020),(-.075,.015),(-.03,.024),(.02,.016),(.07,.021),(.12,.014)): m.tube([(-L/2+L*i/6,y+.004*math.sin(i*2.1+y*60),.03+r) for i in range(7)],r,'cable',6)
+    m.box((-.12,.02,-.10),(1.30,.070,.055),'white',.008); m.prism([(-.020,-.130),(.060,-.130),(.050,-.150),(-.010,-.150)],'yz',-.75,.51,'glow'); [m.box((x,.02,-.125),(.022,.084,.050),'white',.005) for x in(-.76,.52)]; [m.box((x,.02,-.045),(.03,.03,.09),'galv',.001) for x in(-.5,.26)]
+    for x in(-1.2,): [m.cyl((x,e*.215,.0),(x,e*.215,3.78),.0085,'galv',6) for e in(1,-1)]; m.box((x,0,-.004),(.041,.50,.030),'galv',.002)
+    return m
+def itvS(a,b):
+    """four screens for the crew under a white hood, on a post from the roof"""
+    m=MB(); w=1.96; m.cyl((0,0,.30),(0,0,4.66),.070,'whp',16); m.box((0,0,.40),(1.30,.34,.06),'whp',.008); m.box((0,0,.30),(w+.06,.56,.05),'whp',.010); [m.prism([(-.28,.28),(.28,.28),(.20,-.20),(-.02,-.20)],'yz',e*(w/2+.012)-.012,e*(w/2+.012)+.012,'whp') for e in(1,-1)]
+    m.prism([(-.26,.27),(.18,.27),(.12,-.19),(-.06,-.19)],'yz',-w/2,w/2,'dgrey')
+    for i in range(4):
+        x=-.725+i*.483; u=V((-1,0,0)); v=V((0,.06,.46)).normalized(); decal(m,'cam%d'%((a+i)%6),(x,.153,.03),u,v,.44,.417,'lit')
+    [m.tube([(e*.5,0,.42),(e*.75,.0,2.2)],.006,'galv',6) for e in(1,-1)]; return m
+def dia(): m=MB(); m.box((0,0,.60),(.03,.03,1.2),'galv',.003); m.push(Matrix.Rotation(0,4,'Z')) if 0 else None; m.prism([(0,-.29),(.29,0),(0,.29),(-.29,0)],'xz',-.008,.008,'yel'); m.f([(0,.0088,-.29),(-.29,.0088,0),(0,.0088,.29),(.29,.0088,0)][::-1],'dec:dia',[(.5,0),(0,.5),(.5,1),(1,.5)][::-1]) if 0 else None; [decal(m,'dia',(0,e*.0090,0),(-e,0,0),(0,0,1),.40,.40) for e in(1,-1)]; return m
+def bdw(a,b):
+    """long departure board of the Tokaido line; a on the +x face"""
+    m=MB(); w,h=2.52,.756; m.box((0,0,0),(.20,w+.05,h+.05),'dark',.008)
+    for n,e in((a,1),(b,-1)): decal(m,n,(e*.1012,0,0),(0,e,0),(0,0,1),w,h,'lit'); m.box((e*.105,0,h/2+.012),(.022,w+.04,.018),'dark',.002)
+    return m
+def exs(k,a,b):
+    """row of lit boards over the stairs, small ones beside it for the way straight on"""
+    m=eb(k,5.00,.36)
+    for y,n1,n2 in((2.5+.62,b+'R',b+'L'),(-2.5-.62,b+'L',b+'R')): m.box((0,y,.0),(.14,1.10,.40),'dark',.008); [decal(m,n,(e*.0712,y,0),(0,e,0),(0,0,1),1.05,.358,'lit') for n,e in((n1,1),(n2,-1))]
+    return m
+def clockS():
+    """green lit clock between the boards"""
+    m=MB(); m.box((0,0,0),(.13,.74,.74),'dgrey',.014); h,k=14+31/60,31
+    for e in(1,-1):
+        decal(m,'clockg',(e*.0662,0,0),(0,e,0),(0,0,1),.70,.70,'lit')
+        for a,l,w in((h/12*2*math.pi,.165,.026),(k/60*2*math.pi,.250,.016)): d=V((0,e*math.sin(a),math.cos(a))); s=V((0,d.z,-d.y)); c=V((e*.0690,0,0)); m.part(); q=[c-d*.04-s*w/2,c+d*l-s*w*.35,c+d*l+s*w*.35,c-d*.04+s*w/2]; m.out(q,'pw',(0,0,0))
+    return m
+def ynS(y=.100): m=MB(); m.box((0,-y,1.72),(.155,.010,.93),'pw',.001); decal(m,'ynS',(0,-y-.0056,1.72),(1,0,0),(0,0,1),.145,.918); return m
+def hutS():
+    """room of steel panels on the platform with an air conditioner"""
+    m=MB(); w,d,h=3.4,1.9,2.55; m.box((0,0,h/2),(w,d,h),'pan',.010); m.box((0,0,h+.03),(w+.12,d+.12,.06),'lgrey',.008); m.box((0,0,.05),(w+.01,d+.01,.10),'dgrey',.003)
+    for e in(1,-1):
+        for i in range(1,4): m.box((-w/2+w*i/4,e*(d/2+.0004),h/2),(.006,.002,h-.02),'seam',0)
+        m.box((.42,e*(d/2+.012),1.02),(.80,.024,2.00),'lgrey',.004); m.cyl((.72,e*(d/2+.024),1.0),(.72,e*(d/2+.075),1.0),.018,'sus',10); m.box((-.85,e*(d/2+.004),1.55),(.90,.010,.80),'pw',.002); decal(m,'map' if e>0 else 'time',(-.85,e*(d/2+.0102),1.55),(-e,0,0),(0,0,1),.80 if e>0 else .50,.565 if e>0 else .70)
+    m.box((-.9,.2,h+.36),(.82,.34,.58),'pan',.012); m.lathe((-.98,.372,h+.36),(0,1,0),[(.23,0),(.23,.012),(.20,.014),(.05,.020),(0,.020)],'dgrey',24); return m
 CL=[2.90,3.14,3.86,2.18,1.545]                            # casings between the doors of an E235 train
 PARTS=dict(tie=tie,rub=rub,rails=rails,weldp=weldp,joint=joint,coil=coil,bond=bond,trough=trough,cabinet=cabinet,stake=stake,kL=lambda:post('L'),cat=cat,feeder=feeder)
 for i in range(10): PARTS['k%d'%i]=(lambda i=i:post(str(i)))
 TRACK=set(PARTS)
 for i,l in enumerate(CL): PARTS['pc%d'%i]=(lambda l=l:casing(l)); PARTS['ps%d'%i]=(lambda l=l:casing(l,'pds'))
 PARTS.update(leaf=leaf,leafR=lambda:leaf(-1),pe=endpost,pes=lambda:endpost('pds'),colA=colA,ladder=ladder,boxes=boxes,lamp=lamp,speaker=speaker,camera=camera,clock=clock,lcab=lcab,emgA=emgA,yst=yst,edgeb=edgeb,
- vend0=lambda:vend(0),vend1=lambda:vend(1),bins=bins,bench=bench,ad0=lambda:panel('ps0','ps2'),ad1=lambda:panel('ps1','ps4'),ad2=lambda:panel('ps3','ps5'),info=info,ext=ext,aed=aed,fence=fence,monitor=monitor,stair=lambda:stair(0),stairE=lambda:stair(1),lift=lift,exT=lambda:exitboard('exT',4.05,.430),exY1=lambda:eb('exY1',5.40,.502),exY2=lambda:eb('exY2',3.10,.605),tw12=lambda:tw('tw12b','tw12a'),tw34=lambda:tw('tw34a','tw34b'),ynm=ynm,ynr=lambda:ynm(.098),emgR=lambda:emgA(.100),lbar=lbar,colN=colN,colR=colR,pst=pst,trs=trs,gpl=gpl,ltray=ltray,duc=duc,elv=lambda:exitboard('elev',.80,.415),
+ vend0=lambda:vend(0),vend1=lambda:vend(1),bins=bins,bench=bench,ad0=lambda:panel('ps0','ps2'),ad1=lambda:panel('ps1','ps4'),ad2=lambda:panel('ps3','ps5'),info=info,ext=ext,aed=aed,fence=fence,monitor=monitor,stair=lambda:stair(0),stairE=lambda:stair(1),lift=lift,exT=lambda:exitboard('exT',4.05,.430),exY1=lambda:eb('exY1',5.40,.502),exY2=lambda:eb('exY2',3.10,.605),tw12=lambda:tw('tw12a','tw12b'),tw34=lambda:tw('tw34a','tw34b'),ynm=ynm,ynr=lambda:ynm(.098),emgR=lambda:emgA(.100),lbar=lbar,colN=colN,colR=colR,pst=pst,trs=trs,gpl=gpl,ltray=ltray,duc=duc,elv=lambda:exitboard('elev',.80,.415),
  nT56=lambda:nameboard('nmT6','nmT5'),nT34=lambda:nameboard('nmT4','nmT3'),nY34=lambda:nameboard('nmY4','nmY3',False),nY12=lambda:nameboard('nmY2','nmY1',False),pil4=lambda:pillar('plT4'),pil5=lambda:pillar('plT5'))
 for k,a,b in(('Y1','L','R'),('Y2','R','L'),('Y3','L','R'),('Y4','R','L')): PARTS['bd'+k]=(lambda k=k,a=a,b=b:bd2('bd'+k+a,'bd'+k+b)); PARTS['lb'+k]=(lambda k=k,a=a,b=b:lb('lb'+k+a,'lb'+k+b))
 for k in('T3','T4','T5','T6'): PARTS['bd'+k]=(lambda k=k:bdboard('bd'+k)); PARTS['hd'+k]=(lambda k=k:hdboard('hd'+k))
+for k,a,b in(('S3','R','L'),('S4','L','R'),('S5','R','L'),('S6','L','R')): PARTS['bd'+k]=(lambda k=k,a=a,b=b:bd2('bd'+k+a,'bd'+k+b)); PARTS['lb'+k]=(lambda k=k,a=a,b=b:lb('lb'+k+a,'lb'+k+b))
+for k,a,b in(('S1','R','L'),('S2','L','R')): PARTS['bd'+k]=(lambda k=k,a=a,b=b:bdw('bd'+k+a,'bd'+k+b))
+PARTS.update(colS=lambda:colS('wrS','wrSs'),colO=lambda:colS('wrO','wrOs'),trm=trm,trk=trk,itvS=lambda:itvS(0,2),dia=dia,exS1=lambda:exs('exS1','','exS3'),exS2=lambda:exs('exS2','','exS4'),clockS=clockS,ynS=ynS,hutS=hutS,colRC=lambda:recol(recol(recol(colR(),'steer','crm'),'orng','crm'),'pvc','crm'),pstC=lambda:recol(pst(),'steer','crm'),trsC=lambda:recol(trs(),'steer','crm'),gplC=lambda:recol(gpl(),'steer','crm'),
+ nS34=lambda:nameboard('nmS3','nmS4',False),nS56=lambda:nameboard('nmS5','nmS6',False),nS12=lambda:nameboard('nmS1','nmS2',False),twS34=lambda:tw('twS34b','twS34a'),twS56=lambda:tw('twS56b','twS56a'))
 del PARTS['rails']
 if __name__=='__main__':
     n=0

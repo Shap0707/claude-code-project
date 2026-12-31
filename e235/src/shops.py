@@ -222,6 +222,56 @@ def ko():
         s.bx(1.1,4.8,2.5,3.1,ZF,ZF+.86,STD,.006); s.bx(1.5,2.2,2.6,3.05,ZF+.86,ZF+1.35,GRN,.02); s.lathe((1.6,2.55,ZF+1.15),(0,-1,0),[(0,0),(.14,0),(.14,.06),(0,.06)],STD,16); s.cyl((1.6,2.62,ZF+1.15),(1.6,2.5,ZF+1.15),.03,IRN,8); [shoe(s,2.5+.27*i,2.8,ZF+.86,i+3) for i in range(8)]; [shelf(s,1.0,2.15,3.6,z,0,.24,WHT) for z in(1.7,2.1)]; [shoe(s,1.15+.26*i,3.47,z,i+2) for i in range(4) for z in(1.7,2.1)]
         tubelamp(s,3.0,1.6,2.78,1.3,0,True,2.92); tubelamp(s,3.0,2.9,2.78,1.3,0,True,2.92); [tubelamp(s,x,y,2.78,1.3,0,False,2.92) for x in(6.2,8.2) for y in(1.7,2.9)]; bulbs(s,5.45,9.05,.10,2.42,7,.05); [pend(s,x,.95,2.06,2.92) for x in(6.3,7.25,8.2)]; pend(s,3.5,.9,2.0,2.92); s.bx(5.3,9.2,2.9,3.55,ZF,ZF+.80,WL,.005); [bucket(s,5.6+.42*i,3.2,ZF+.80,i%6) for i in range(9)]; [bucket(s,5.6+.42*i,1.9,ZF,(i+2)%6) for i in range(9)]; [poster(s,'p_event',6.0,1.75,.7,3.6)]; table(s,7.3,2.45,ZF,1.4,.5,.78,WL,0)
     return s
+BRN_=mt('paint',(92,66,54),.55); BRD=mt('paint',(64,45,37),.6); CEM=mt('conc',(196,184,168)); CEM2=mt('plaster',(206,196,182))
+def louv(s,x0,x1,z0,y,z1=9.):
+    """dark brown upright slats that close the arch between x0 and x1, from z0 up to the vault"""
+    s.wall(OPEN.intersection(rc(x0,z0,x1,z1)),FR(y+.05),BRD,.4,to=(0,-1,0)); s.wall(OPEN.intersection(rc(x0,z0,x1,z1)),FR(y+.10),BRD,.5,to=(0,1,0))
+    for q in np.arange(x0+.09,x1-.03,.145):
+        t=min(z1,top(q)-.02 if abs(q-XM)<SP/2 else HS)
+        if t-z0>.15: s.bx(q-.038,q+.038,y-.012,y+.052,z0+.005,t,BRN_,0)
+    [s.bx(max(x0,X0+.01),min(x1,X1-.01),y-.02,y+.052,q,q+.05,BRN_,0) for q in((z0+.01,) if z0>1 else (ZF,2.1)) if q<z1]
+def sb_wall(s,floor,depth,back=None): masonry(s,CEM2,CEM2,face=CEM,floor=floor,back=back,depth=depth); apron(s)
+def sbin(k='sb_h'):
+    """gate of the station: slats on both sides, green board over the way in, ticket gates behind"""
+    s=SM(31); V_=mt('paint',(236,238,234),.55); sb_wall(s,mt('tile3',(196,192,184),.32),10.5); A,B=2.85,7.35
+    louv(s,X0,A,ZF,.16); louv(s,B,X1,ZF,.16); louv(s,A,B,3.72,.16); [s.bx(q-.07,q+.07,.10,.34,ZF,3.72,BRD,.006) for q in(A,B)]; s.bx(A-.07,B+.07,.10,.34,2.88,3.74,BRD,.006); s.bx(A+.10,B-.10,-.02,.12,2.98,3.60,mt('paint',(22,106,60),.45),.008); s.pic(k,A+.14,B-.14,3.02,3.56,-.026,1.1,2.2,.3)
+    s.pic('sb_x',1.22,2.55,2.12,2.50,.128,1.0,1.4,.3); s.bx(1.20,2.57,.13,.15,2.10,2.52,BLK,.002); [poster(s,q,x,1.0,.95,.142) for q,x in(('p_event',7.95),('p_music',8.75))]; poster(s,"p_no",1.55,.95,.8,.142); [walllamp(s,x,2.55) for x in(.42,9.78)]; downpipe(s,.12); cables(s,.5,9.7,0,5.12,2,9)
+    Y=np.arange(-3.0,3.0,.3); [s.sign('tact_d' if k==0 or k==len(Y)-1 else 'tact_l',(5.0,y,(ZF if y>-.1 else ZP)+.004),(5.3,y,(ZF if y>-.1 else ZP)+.004),(5.3,y+.3,(ZF if y>-.1 else ZP)+.004),(5.0,y+.3,(ZF if y>-.1 else ZP)+.004),rough=.7) for k,y in enumerate(Y)]
+    with s.lay('in'):
+        backwall(s,10.4,V_); s.pic('mosaic',2.6,7.6,1.0,3.0,10.36,0,rough=.25); s.bx(2.5,7.7,10.365,10.41,.9,3.1,STL,.006)
+        for i in range(6): x=3.05+i*.82; s.bx(x-.10,x+.10,4.3,6.0,ZF,1.12,STL,.03); s.bx(x-.085,x+.085,4.34,5.96,1.12,1.14,mt('paint',(40,44,48),.25),.006); s.pic('gate',x-.085,x+.085,.72,1.08,4.294,.9,1.); s.bx(x-.06,x+.06,4.285,4.30,.55,.66,mt('@bulb',(90,230,130),.3,0,2.2,3.),0)
+        for i in range(5): x=3.46+i*.82; [s.bx(x+e*.17-.13,x+e*.17+.13,5.10,5.13,.52,1.0,mt('paint',(60,170,96),.4),.006) for e in(-1,1)]
+        for x0,x1 in((.92,2.93),(7.27,9.28)): [s.bx(x0,x1,5.0,5.04,z,z+.04,STL,.002) for z in(.35,.62,1.05)]; [s.bx(q-.02,q+.02,5.0,5.04,ZF,1.09,STL,.002) for q in np.linspace(x0+.05,x1-.05,5)]
+        with s.at(X0+.03,1.6,0,pi/2):
+            s.bx(0,2.2,-.03,.10,ZF,2.3,mt('paint',(226,228,226),.4),.01); s.pic('map',.35,1.85,1.60,2.24,-.036,.8,1.)
+            for i in range(3): s.bx(.12+i*.70,.68+i*.70,-.10,.0,.75,1.50,mt('paint',(60,66,70),.4),.01); s.pic('ticket',.16+i*.70,.64+i*.70,.95,1.46,-.105,.8,1.,.3)
+        for y in np.arange(1.2,10,1.75):
+            for x in(2.7,5.1,7.5): z=top(x)-.03; s.lathe((x,y,z),(0,0,-1),[(0,.03),(.085,.03),(.10,.02),(.10,-.03)],[mt('@white',(244,248,255),.4,0,6.,0.),WHT,WHT],16)
+        for x in(3.4,6.8):
+            for y in np.arange(.9,10.2,1.45): z=top(x)-.05; s.bx(x-.09,x+.09,y-.62,y+.62,z-.03,z+.09,WHT,.003); s.bx(x-.06,x+.06,y-.60,y+.60,z-.038,z-.028,mt('@white',(244,248,255),.4,0,6.,26.),0)
+    return s
+def sbka(): return sbin('sb_k')
+def sbpan():
+    """arch closed with slats, a steel door and a case for posters"""
+    s=SM(32); sb_wall(s,PAVE,.5); louv(s,X0,X1,ZF,.16); s.bx(7.0,8.1,.10,.18,ZF,2.18,mt('paint',(116,112,106),.5),.006); s.bx(7.92,7.98,.06,.10,1.02,1.10,STL,.002); s.cyl((7.95,.07,1.06),(7.95,.045,1.06),.02,STL,10)
+    s.bx(2.4,5.3,.08,.15,.95,2.12,STD,.006); [poster(s,k,2.95+i*.92,1.03,1.02,.075) for i,k in enumerate(('p_event','p_rec','p_music'))]; s.bx(4.1,6.1,.10,.15,2.62,3.0,BLK,.004); s.pic('sb_x',4.35,5.85,2.63,2.99,.094,.9,1.4,.3)
+    [walllamp(s,x,2.55) for x in(.42,9.78)]; downpipe(s,.12); cables(s,.5,9.7,0,5.12,3,4); condenser(s,8.9,-.04,4.42,0); return s
+def sbshop():
+    """shop inside the arch behind full glass in black frames, warm light"""
+    s=SM(33); sb_wall(s,FLOOR,D0); F=BLK; s.bx(X0,X1,.30,.46,2.52,2.62,F,.004); [s.bx(q-.03,q+.03,.34,.42,ZF,2.56,F,.002) for q in(X0+.03,X1-.03)]
+    for a,b in((.89,2.6),(2.6,4.2),(6.0,7.6),(7.6,9.31)): sash(s,a,b,ZF,2.54,.38,F,1,1,.05,.05)
+    s.bx(4.2,6.0,.36,.40,2.42,2.54,F,.002); reg=OPEN.intersection(rc(0,2.62,P,9)); s.wall(reg,FR(.38),BLK,.4,to=(0,-1,0)); s.wall(reg,FR(.44),WHT,.6,to=(0,1,0)); s.bx(3.0,7.2,.16,.38,2.86,3.98,mt('paint',(26,26,28),.4),.01); s.pic('sb_x',3.05,7.15,2.88,3.96,.154,1.2,2.6,.3)
+    [walllamp(s,x,2.55) for x in(.42,9.78)]; downpipe(s,.12); cables(s,.5,9.7,0,5.12,3,6); [plant(s,x,.02,ZP,.17,h,56,fl=None) for x,h in((1.3,.7),(8.9,.6))]; astand(s,6.7,-.7,ZP,'c_osu',.15,1.0,.66)
+    with s.lay('in'):
+        W_=mt('plaster',(232,220,198)); ceiling(s,.5,D0,2.86,mt('woodl',(236,214,184))); lining(s,.5,5.8,ZF,2.9,W_); backwall(s,5.8,W_,z1=2.9)
+        for z in(.55,.95,1.35,1.75): shelf(s,1.1,4.4,5.8,z,26,d=.32); shelf(s,5.8,9.1,5.8,z,26,d=.32)
+        for x0,x1,y in((1.3,3.6,2.2),(6.6,8.9,2.2),(3.4,6.8,4.1)):
+            s.bx(x0,x1,y-.45,y+.45,ZF,.86,mt('woodl',(214,180,138)),.006); s.bx(x0-.03,x1+.03,y-.48,y+.48,.86,.90,GN,.004); s.pic('sb_m',x0+.3,x1-.3,.36,.78,y-.4545,.5,.5)
+            for i in range(int((x1-x0)/.27)): c=[(236,214,170),(196,90,60),(120,150,80),(240,236,226),(150,96,60)][(i*3+int(x0))%5]; s.bx(x0+.06+i*.27,x0+.27+i*.27,y-.38,y-.10,.90,.96+.03*(i%3),mt('paint',c,.6),.006); s.bx(x0+.08+i*.27,x0+.25+i*.27,y+.05,y+.34,.90,.98+.02*(i%2),mt('paint',(c[2],c[0],c[1]),.6),.006)
+        for x in(1.9,3.5,5.1,6.7,8.3):
+            for y in(1.3,3.1): pend(s,x,y,2.15,2.86,1)
+        for i,k in enumerate(('p_event','p_rec')): poster(s,k,4.75+.75*i,1.2,.95,5.8,.3)
+    return s
 def shoe(s,x,y,z,k):
     c=[(40,28,22),(16,16,17),(120,72,40),(170,30,40),(60,40,30),(230,226,216)][k%6]; m=mt('paint',c,.22)
     for e in(-.045,.045): s.bx(x+e-.036,x+e+.036,y-.13,y+.13,z,z+.018,BLK,.004); s.bx(x+e-.033,x+e+.033,y-.125,y+.0,z+.014,z+.060,m,.022); s.bx(x+e-.033,x+e+.033,y-.02,y+.125,z+.014,z+.105,m,.018); s.bx(x+e-.021,x+e+.021,y+.03,y+.11,z+.100,z+.108,mt('paint',(190,160,120),.7),0)
@@ -251,7 +301,7 @@ def bucket(s,x,y,z,k):
     for i in range(9): a=i*2.4; q=.03+.075*math.sqrt(i/9); t=V((x+math.cos(a)*q*1.25,y+math.sin(a)*q*1.25,z+.40+.10*R.random())); s.tube([(x+math.cos(a)*q*.4,y+math.sin(a)*q*.4,z+.18),t],.004,mt('paint',(70,130,60),.7),3); flower(s,t,V((math.cos(a)*.45,math.sin(a)*.45,1)).normalized(),col[i%2],k%3)
     for i in range(7): a=i*.9+.4; b=V((x+math.cos(a)*.02,y+math.sin(a)*.02,z+.22)); t=V((x+math.cos(a)*.14,y+math.sin(a)*.14,z+.34+.05*(i%3))); u=V((-math.sin(a),math.cos(a),0))*.022; m=mt('paint',(66,120,56),.6); c=b.lerp(t,.6); s.f([b,c+u,t,c-u],m); s.f([b,c-u,t,c+u],m)
 NVY=mt('paint',(34,50,96),.2)
-ALL=dict(yaki=yaki,soba=soba,saka=saka,bar=bar,kissa=kissa,chuka=chuka,kaisen=kaisen,curry=curry,eki=eki,toori=toori,kura=kura,ko=ko)
+ALL=dict(yaki=yaki,soba=soba,saka=saka,bar=bar,kissa=kissa,chuka=chuka,kaisen=kaisen,curry=curry,eki=eki,toori=toori,kura=kura,ko=ko,sbin=sbin,sbka=sbka,sbpan=sbpan,sbshop=sbshop)
 from shops_front import mise_a,mise_b,mise_c,mise_d
 ALL.update(mise_a=mise_a,mise_b=mise_b,mise_c=mise_c,mise_d=mise_d)
 if __name__=='__main__':

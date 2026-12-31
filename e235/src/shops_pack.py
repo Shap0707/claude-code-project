@@ -1,7 +1,7 @@
 """Baked arches -> one compressed file for the viewer. usage: shops_pack.py OUT.json NODE_MODULES [names]"""
 import sys,pickle,json,subprocess,tempfile,os
 from shopkit import *
-out,nm=os.path.abspath(sys.argv[1]),sys.argv[2]; D=ROOT+'/out/shops'; names=sys.argv[3:] or [n for n in 'yaki soba saka bar kissa chuka kaisen curry eki toori kura ko mise_a mise_b mise_c mise_d'.split() if os.path.exists(f'{D}/{n}.pkl')]
+out,nm=os.path.abspath(sys.argv[1]),sys.argv[2]; D=ROOT+'/out/shops'; names=sys.argv[3:] or [n for n in 'yaki soba saka bar kissa chuka kaisen curry eki toori kura ko mise_a mise_b mise_c mise_d sbin sbka sbpan sbshop'.split() if os.path.exists(f'{D}/{n}.pkl')]
 class O: pass
 S={}
 for n in names: o=O(); o.__dict__.update(pickle.load(open(f'{D}/{n}.pkl','rb'))); o.FA=[([V(v) for v in q],uv,m,l,p,c) for q,uv,m,l,p,c in o.FA]; o.CN=[[V(v) for v in c] for c in o.CN]; MT.update(o.MT); S[n]=o
