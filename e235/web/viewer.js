@@ -18,7 +18,7 @@ const CARS = [['クハE234','1','運転台・補助電源'],['モハE234','3','�
 
 // ---------- renderer ----------
 const R = new THREE.WebGLRenderer({canvas: $('c'), antialias: true, powerPreference: 'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2)); R.toneMapping = THREE.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.toneMapping = THREE.NeutralToneMapping; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, .05, 1500), ctl = new OrbitControls(cam, R.domElement);
 ctl.enableDamping = !calm; ctl.dampingFactor = .08; ctl.minDistance = .25; ctl.maxDistance = 260; ctl.maxPolarAngle = Math.PI * .495; ctl.zoomToCursor = true;
 
@@ -41,7 +41,7 @@ const skyM = new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,unif
  #include <colorspace_fragment>
  }`});
 const sky = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 24), skyM); sky.frustumCulled = false; sky.renderOrder = -1; S.add(sky);
-const sun = new THREE.DirectionalLight(); sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; S.add(sun, sun.target);
+const sun = new THREE.DirectionalLight(); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .02; S.add(sun, sun.target);
 // what lights the shaded side: the same sky, but less blue, as a camera set for daylight sees it
 const skyE = new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, uniforms: {...skyU, sat: {value: 1}}, vertexShader: skyM.vertexShader, fragmentShader: skyM.fragmentShader.replace('uniform float sz;', 'uniform float sz,sat;').replace('gl_FragColor=vec4(c,1.);', 'c=mix(vec3(dot(c,vec3(.25,.62,.13)))*vec3(1.03,1.,.96),c,sat);gl_FragColor=vec4(c,1.);')});
 const pm = new THREE.PMREMGenerator(R); let envRT;
@@ -209,9 +209,16 @@ function frame(dt, draw = true) {
   if (on.route) { shops?.update(cam); route.look(cam); trains?.update(cam); } else track.look?.(cam); gear.update(cam);
   sun.shadow.autoUpdate = fresh > 0 || !(on.route && small && frames % 2); fresh--; sky.position.copy(cam.position); R.toneMappingExposure = TIMES[time].exp * (on.route && (rv === 'wheel' || rv === 'auto' && cut === 'wheel') ? XP : 1); R.render(S, cam); frames++; window.__frames = frames; return true;
 }
-let held = false; // while the train runs, give up sharpness before smoothness
-let slow = 0, sharp = Math.min(devicePixelRatio, small ? 1.5 : 2); const full = sharp;
-R.setAnimationLoop(() => { const raw = clock.getDelta(), dt = Math.min(.05, raw); if (held) return; const drawn = frame(dt); hearing(dt); if (on.route && drawn && raw < .5) { slow += (raw - slow) * .05; if (slow > .040 && sharp > .8) { sharp = Math.max(.8, sharp * .85); R.setPixelRatio(sharp); size(); slow = .028; } } else if (!on.route && sharp !== full) { sharp = full; slow = 0; R.setPixelRatio(sharp); size(); } });
+let held = false;
+// Sharpness: canvas pixels per point of the screen. A phone has three; it starts at two and goes up as far as it keeps pace.
+// Only a lasting slowdown lowers it, never below LOW, and it comes back once there is time again; a step up that failed is not tried again for a while.
+const TOP = Math.min(devicePixelRatio, small ? 2.5 : 2), LOW = Math.min(TOP, small ? 1.5 : 1), START = Math.min(TOP, 2), Q = {sharp: START, avg: .02, calm: 0, bar: 9, rest: 0, hold: 45, since: 99};
+const sharpen = v => { v = Math.max(LOW, Math.min(TOP, v)); if (v === Q.sharp) return false; Q.sharp = v; Q.calm = 0; R.setPixelRatio(v); size(); return true; };
+function tune(raw) { // raw: seconds since the last frame; a single long one (loading, a new view) counts little
+  const t = Math.min(raw, .08); Q.avg += (t - Q.avg) * .04; Q.rest = Math.max(0, Q.rest - t); Q.since += t; if (!Q.rest) Q.bar = 9;
+  if (Q.avg > .045) { const was = Q.sharp; if (sharpen(was * .85)) { Q.hold = Q.since < 30 ? Math.min(600, Q.hold * 2) : 45; Q.since = 99; Q.bar = was; Q.rest = Q.hold; } Q.avg = .030; }
+  else if (Q.avg < .037 && (Q.calm += t) > 4) { Q.calm = 0; const v = Math.min(TOP, Q.sharp * 1.12); if (v < Q.bar - .01 && sharpen(v)) Q.since = 0; } else if (Q.avg >= .037) Q.calm = 0; }
+R.setAnimationLoop(() => { const raw = clock.getDelta(), dt = Math.min(.05, raw); if (held) return; const drawn = frame(dt); hearing(dt); if (on.route) { if (drawn) tune(raw); } else if (Q.sharp !== START) sharpen(START); });
 
 // ---------- Tokyo -> Yurakucho ----------
 const VMAX = 18, LIM = 75 / 3.6, run = {auto: true, t: 0, notch: 0, phase: 'dwell', msg: ''}; // m/s; the running speed is an assumption, not a published figure
@@ -294,5 +301,5 @@ function sound(v) { if (v && !actx) { const K = window.AudioContext || window.we
 $('snd').onclick = () => { const v = !sndOn; sndWant = v; if (v && navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {} sound(v); }; // asked for by name: play even with the phone's ringer switched off
 document.addEventListener('visibilitychange', () => { if (!actx || !sndOn) return; document.hidden ? actx.suspend() : actx.resume(); });
 const hearing = dt => { if (!sndOn || !actx || actx.state !== 'running') return; sndT += dt; if (sndT < .03) return; snd.step(hear(), actx.currentTime + .01, sndT); sndT = 0; };
-window.__e235 = {hear, makeSound, get snd() { return {on: sndOn, state: actx?.state}; }, ride, quit, shot, drive, run, frame, bend, tf, get route() { return route; }, get cut() { return cut; }, get shops() { return shops; }, get trains() { return trains; }, get clk() { return clk; }, get other() { return other; }, WATCH, PASS, CAM, set clk(v) { clk = v; dirty = true; }, get gear() { return gear; }, dyn, hold(v) { held = v; }, touch() { dirty = true; }, sim(dt) { return frame(dt, false); }, get car() { return car; }, grab(q = .92) { dirty = true; frame(0); return R.domElement.toDataURL('image/jpeg', q); }, go, mats, shown: () => cars.filter(c => c.o.visible).map(c => c.n), setTime, on, a, pose, cam, ctl, ui, get tris() { return R.info.render.triangles; }, get calls() { return R.info.render.calls; }, set car(n) { car = n; }};
+window.__e235 = {tune, Q, ratio: v => { R.setPixelRatio(v); size(); }, hear, makeSound, get snd() { return {on: sndOn, state: actx?.state}; }, ride, quit, shot, drive, run, frame, bend, tf, get route() { return route; }, get cut() { return cut; }, get shops() { return shops; }, get trains() { return trains; }, get clk() { return clk; }, get other() { return other; }, WATCH, PASS, CAM, set clk(v) { clk = v; dirty = true; }, get gear() { return gear; }, dyn, hold(v) { held = v; }, touch() { dirty = true; }, sim(dt) { return frame(dt, false); }, get car() { return car; }, grab(q = .92) { dirty = true; frame(0); return R.domElement.toDataURL('image/jpeg', q); }, go, mats, shown: () => cars.filter(c => c.o.visible).map(c => c.n), setTime, on, a, pose, cam, ctl, ui, get tris() { return R.info.render.triangles; }, get calls() { return R.info.render.calls; }, set car(n) { car = n; }};
 load().catch(e => { $('msg').textContent = 'モデルを読み込めませんでした。ページを再読み込みしてください。'; console.error(e); });
