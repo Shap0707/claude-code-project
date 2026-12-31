@@ -1,0 +1,4904 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-31T04:10:03Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  ,
+    "note": "Served by backend: Overpass171f"},
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2884262478,
+  "lat": 35.6724919,
+  "lon": 139.7699097,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree",
+    "source": "image,2014-05;Bing;GSI/KIBAN 2500,NARO"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000282,
+  "lat": 35.6822130,
+  "lon": 139.7627448,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000283,
+  "lat": 35.6821842,
+  "lon": 139.7628764,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000284,
+  "lat": 35.6821578,
+  "lon": 139.7630024,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000285,
+  "lat": 35.6821310,
+  "lon": 139.7631250,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000290,
+  "lat": 35.6820037,
+  "lon": 139.7626740,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000291,
+  "lat": 35.6819819,
+  "lon": 139.7628085,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000292,
+  "lat": 35.6819485,
+  "lon": 139.7629359,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000693,
+  "lat": 35.6819175,
+  "lon": 139.7630647,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000694,
+  "lat": 35.6821046,
+  "lon": 139.7632344,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000695,
+  "lat": 35.6818910,
+  "lon": 139.7631836,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000704,
+  "lat": 35.6817792,
+  "lon": 139.7637048,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000705,
+  "lat": 35.6819892,
+  "lon": 139.7637583,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000706,
+  "lat": 35.6816733,
+  "lon": 139.7641891,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000707,
+  "lat": 35.6818814,
+  "lon": 139.7642683,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000708,
+  "lat": 35.6819097,
+  "lon": 139.7641355,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000709,
+  "lat": 35.6817055,
+  "lon": 139.7640517,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000710,
+  "lat": 35.6819381,
+  "lon": 139.7640051,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000711,
+  "lat": 35.6819627,
+  "lon": 139.7638864,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000712,
+  "lat": 35.6817546,
+  "lon": 139.7638235,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3608000713,
+  "lat": 35.6817263,
+  "lon": 139.7639353,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670113,
+  "lat": 35.6824853,
+  "lon": 139.7592745,
+  "tags": {
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670114,
+  "lat": 35.6824015,
+  "lon": 139.7591405,
+  "tags": {
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670115,
+  "lat": 35.6823382,
+  "lon": 139.7590372,
+  "tags": {
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670142,
+  "lat": 35.6803311,
+  "lon": 139.7592628,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670143,
+  "lat": 35.6803689,
+  "lon": 139.7590383,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670146,
+  "lat": 35.6798028,
+  "lon": 139.7595235,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670147,
+  "lat": 35.6795114,
+  "lon": 139.7590305,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670148,
+  "lat": 35.6794527,
+  "lon": 139.7593609,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670149,
+  "lat": 35.6793605,
+  "lon": 139.7594951,
+  "tags": {
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670150,
+  "lat": 35.6795827,
+  "lon": 139.7596035,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670151,
+  "lat": 35.6798322,
+  "lon": 139.7596706,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670152,
+  "lat": 35.6800859,
+  "lon": 139.7594796,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670153,
+  "lat": 35.6802095,
+  "lon": 139.7594486,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670154,
+  "lat": 35.6803437,
+  "lon": 139.7595751,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670155,
+  "lat": 35.6804485,
+  "lon": 139.7593299,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670156,
+  "lat": 35.6802200,
+  "lon": 139.7591931,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670157,
+  "lat": 35.6806183,
+  "lon": 139.7592009,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670158,
+  "lat": 35.6807986,
+  "lon": 139.7592344,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670159,
+  "lat": 35.6806854,
+  "lon": 139.7597041,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670160,
+  "lat": 35.6807232,
+  "lon": 139.7598616,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670161,
+  "lat": 35.6809643,
+  "lon": 139.7594951,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670162,
+  "lat": 35.6807274,
+  "lon": 139.7594460,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670163,
+  "lat": 35.6805911,
+  "lon": 139.7594383,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670164,
+  "lat": 35.6812766,
+  "lon": 139.7595751,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670165,
+  "lat": 35.6808846,
+  "lon": 139.7600577,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670166,
+  "lat": 35.6812074,
+  "lon": 139.7601326,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670167,
+  "lat": 35.6810523,
+  "lon": 139.7600655,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670168,
+  "lat": 35.6813521,
+  "lon": 139.7601919,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670169,
+  "lat": 35.6814925,
+  "lon": 139.7596112,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670170,
+  "lat": 35.6810397,
+  "lon": 139.7599442,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670171,
+  "lat": 35.6820418,
+  "lon": 139.7598874,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670172,
+  "lat": 35.6820649,
+  "lon": 139.7601429,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670173,
+  "lat": 35.6818888,
+  "lon": 139.7604397,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670174,
+  "lat": 35.6818950,
+  "lon": 139.7600629,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670175,
+  "lat": 35.6820271,
+  "lon": 139.7603597,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670176,
+  "lat": 35.6820711,
+  "lon": 139.7607494,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670177,
+  "lat": 35.6822112,
+  "lon": 139.7602725,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670178,
+  "lat": 35.6822158,
+  "lon": 139.7600087,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670179,
+  "lat": 35.6814779,
+  "lon": 139.7592654,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670180,
+  "lat": 35.6810670,
+  "lon": 139.7592757,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670198,
+  "lat": 35.6782054,
+  "lon": 139.7590718,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670211,
+  "lat": 35.6779908,
+  "lon": 139.7590692,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670392,
+  "lat": 35.6827838,
+  "lon": 139.7602004,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670393,
+  "lat": 35.6827623,
+  "lon": 139.7603136,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670394,
+  "lat": 35.6827336,
+  "lon": 139.7604401,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670395,
+  "lat": 35.6827097,
+  "lon": 139.7605607,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670396,
+  "lat": 35.6825580,
+  "lon": 139.7600900,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670397,
+  "lat": 35.6825257,
+  "lon": 139.7602136,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670398,
+  "lat": 35.6824971,
+  "lon": 139.7603519,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670399,
+  "lat": 35.6824720,
+  "lon": 139.7604784,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670400,
+  "lat": 35.6826428,
+  "lon": 139.7608549,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670401,
+  "lat": 35.6826141,
+  "lon": 139.7609682,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670402,
+  "lat": 35.6825962,
+  "lon": 139.7610726,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670403,
+  "lat": 35.6825699,
+  "lon": 139.7612021,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670404,
+  "lat": 35.6824051,
+  "lon": 139.7607667,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670405,
+  "lat": 35.6823776,
+  "lon": 139.7608947,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670406,
+  "lat": 35.6823537,
+  "lon": 139.7610123,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670407,
+  "lat": 35.6823291,
+  "lon": 139.7611272,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670408,
+  "lat": 35.6825030,
+  "lon": 139.7614948,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670409,
+  "lat": 35.6824744,
+  "lon": 139.7616184,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670410,
+  "lat": 35.6824528,
+  "lon": 139.7617287,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670412,
+  "lat": 35.6822593,
+  "lon": 139.7614257,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670413,
+  "lat": 35.6822390,
+  "lon": 139.7615360,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670414,
+  "lat": 35.6822115,
+  "lon": 139.7616522,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670415,
+  "lat": 35.6821816,
+  "lon": 139.7617640,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670416,
+  "lat": 35.6824375,
+  "lon": 139.7599215,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670417,
+  "lat": 35.6824155,
+  "lon": 139.7600313,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670418,
+  "lat": 35.6823842,
+  "lon": 139.7601625,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670419,
+  "lat": 35.6823587,
+  "lon": 139.7603009,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670420,
+  "lat": 35.6823251,
+  "lon": 139.7604407,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670421,
+  "lat": 35.6822927,
+  "lon": 139.7605861,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670422,
+  "lat": 35.6822591,
+  "lon": 139.7607373,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670423,
+  "lat": 35.6822347,
+  "lon": 139.7608628,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670424,
+  "lat": 35.6822069,
+  "lon": 139.7609727,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670425,
+  "lat": 35.6821849,
+  "lon": 139.7610854,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670426,
+  "lat": 35.6821548,
+  "lon": 139.7612423,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670427,
+  "lat": 35.6821224,
+  "lon": 139.7613863,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670428,
+  "lat": 35.6820957,
+  "lon": 139.7614961,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670429,
+  "lat": 35.6820772,
+  "lon": 139.7616045,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670430,
+  "lat": 35.6825951,
+  "lon": 139.7617800,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670431,
+  "lat": 35.6826148,
+  "lon": 139.7616716,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670432,
+  "lat": 35.6826402,
+  "lon": 139.7615589,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670433,
+  "lat": 35.6826715,
+  "lon": 139.7614234,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670434,
+  "lat": 35.6826959,
+  "lon": 139.7613079,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670435,
+  "lat": 35.6827352,
+  "lon": 139.7611481,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670436,
+  "lat": 35.6827654,
+  "lon": 139.7610254,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670437,
+  "lat": 35.6827769,
+  "lon": 139.7609156,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670438,
+  "lat": 35.6828152,
+  "lon": 139.7607616,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670439,
+  "lat": 35.6828488,
+  "lon": 139.7606104,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670440,
+  "lat": 35.6828731,
+  "lon": 139.7605006,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670441,
+  "lat": 35.6829032,
+  "lon": 139.7603936,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882670442,
+  "lat": 35.6829252,
+  "lon": 139.7602809,
+  "tags": {
+    "denotation": "avenue",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882671243,
+  "lat": 35.6791594,
+  "lon": 139.7591353,
+  "tags": {
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882671244,
+  "lat": 35.6791295,
+  "lon": 139.7592482,
+  "tags": {
+    "leaf_type": "needleleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882671245,
+  "lat": 35.6793919,
+  "lon": 139.7592035,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882671246,
+  "lat": 35.6788181,
+  "lon": 139.7591011,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 3882671255,
+  "lat": 35.6785557,
+  "lon": 139.7591510,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116263,
+  "lat": 35.6792656,
+  "lon": 139.7652212,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116264,
+  "lat": 35.6792847,
+  "lon": 139.7651421,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116265,
+  "lat": 35.6793000,
+  "lon": 139.7650730,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116266,
+  "lat": 35.6792395,
+  "lon": 139.7650596,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116267,
+  "lat": 35.6792237,
+  "lon": 139.7651260,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116268,
+  "lat": 35.6792177,
+  "lon": 139.7651931,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116269,
+  "lat": 35.6791970,
+  "lon": 139.7652796,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116270,
+  "lat": 35.6792438,
+  "lon": 139.7652977,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116271,
+  "lat": 35.6792912,
+  "lon": 139.7653178,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116272,
+  "lat": 35.6793207,
+  "lon": 139.7652373,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116273,
+  "lat": 35.6793408,
+  "lon": 139.7651602,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116274,
+  "lat": 35.6793582,
+  "lon": 139.7650891,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116275,
+  "lat": 35.6793800,
+  "lon": 139.7650093,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116276,
+  "lat": 35.6793147,
+  "lon": 139.7649892,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703116277,
+  "lat": 35.6792569,
+  "lon": 139.7649745,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118037,
+  "lat": 35.6793285,
+  "lon": 139.7646371,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118038,
+  "lat": 35.6793433,
+  "lon": 139.7645702,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118039,
+  "lat": 35.6793588,
+  "lon": 139.7644998,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118040,
+  "lat": 35.6793724,
+  "lon": 139.7644383,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118041,
+  "lat": 35.6793870,
+  "lon": 139.7643718,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118042,
+  "lat": 35.6794021,
+  "lon": 139.7643037,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118043,
+  "lat": 35.6794181,
+  "lon": 139.7642312,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118044,
+  "lat": 35.6794326,
+  "lon": 139.7641652,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 4703118045,
+  "lat": 35.6794483,
+  "lon": 139.7640939,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5224058915,
+  "lat": 35.6773920,
+  "lon": 139.7656597,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5500358407,
+  "lat": 35.6834458,
+  "lon": 139.7612621,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5527856439,
+  "lat": 35.6834820,
+  "lon": 139.7611164,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880967447,
+  "lat": 35.6779161,
+  "lon": 139.7693285,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880967450,
+  "lat": 35.6778123,
+  "lon": 139.7695610,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880967453,
+  "lat": 35.6777133,
+  "lon": 139.7697963,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880967474,
+  "lat": 35.6778770,
+  "lon": 139.7694049,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880967477,
+  "lat": 35.6777727,
+  "lon": 139.7696436,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880967479,
+  "lat": 35.6776752,
+  "lon": 139.7698879,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880968201,
+  "lat": 35.6778444,
+  "lon": 139.7694840,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880968204,
+  "lat": 35.6777427,
+  "lon": 139.7697246,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 5880968206,
+  "lat": 35.6776456,
+  "lon": 139.7699472,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053319,
+  "lat": 35.6779125,
+  "lon": 139.7648237,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053320,
+  "lat": 35.6779035,
+  "lon": 139.7646804,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053321,
+  "lat": 35.6781525,
+  "lon": 139.7642769,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053322,
+  "lat": 35.6781256,
+  "lon": 139.7642439,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053323,
+  "lat": 35.6780558,
+  "lon": 139.7642350,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053324,
+  "lat": 35.6780199,
+  "lon": 139.7641932,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053325,
+  "lat": 35.6780146,
+  "lon": 139.7642615,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053326,
+  "lat": 35.6781059,
+  "lon": 139.7643387,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053327,
+  "lat": 35.6781614,
+  "lon": 139.7643783,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053328,
+  "lat": 35.6781363,
+  "lon": 139.7644908,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397053329,
+  "lat": 35.6780737,
+  "lon": 139.7644930,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151213,
+  "lat": 35.6809064,
+  "lon": 139.7689313,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151214,
+  "lat": 35.6810196,
+  "lon": 139.7688332,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151215,
+  "lat": 35.6810461,
+  "lon": 139.7688971,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151216,
+  "lat": 35.6810775,
+  "lon": 139.7689684,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151217,
+  "lat": 35.6811052,
+  "lon": 139.7690219,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151218,
+  "lat": 35.6811390,
+  "lon": 139.7690947,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151219,
+  "lat": 35.6808180,
+  "lon": 139.7687634,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151220,
+  "lat": 35.6808373,
+  "lon": 139.7686668,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151221,
+  "lat": 35.6807770,
+  "lon": 139.7686460,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151222,
+  "lat": 35.6807468,
+  "lon": 139.7687218,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151223,
+  "lat": 35.6807275,
+  "lon": 139.7687768,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151224,
+  "lat": 35.6807818,
+  "lon": 139.7688095,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151225,
+  "lat": 35.6807601,
+  "lon": 139.7688867,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6397151226,
+  "lat": 35.6807082,
+  "lon": 139.7688377,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 6606770595,
+  "lat": 35.6824286,
+  "lon": 139.7618553,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313833,
+  "lat": 35.6739396,
+  "lon": 139.7640853,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313834,
+  "lat": 35.6739936,
+  "lon": 139.7641483,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313835,
+  "lat": 35.6740404,
+  "lon": 139.7641735,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313836,
+  "lat": 35.6740901,
+  "lon": 139.7642203,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313837,
+  "lat": 35.6741471,
+  "lon": 139.7642581,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313838,
+  "lat": 35.6742041,
+  "lon": 139.7642869,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313839,
+  "lat": 35.6742421,
+  "lon": 139.7643138,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313840,
+  "lat": 35.6742772,
+  "lon": 139.7643480,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313841,
+  "lat": 35.6743225,
+  "lon": 139.7643840,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600313842,
+  "lat": 35.6743897,
+  "lon": 139.7643031,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432408,
+  "lat": 35.6837837,
+  "lon": 139.7671134,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432410,
+  "lat": 35.6839979,
+  "lon": 139.7672399,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432411,
+  "lat": 35.6838756,
+  "lon": 139.7671834,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432412,
+  "lat": 35.6838577,
+  "lon": 139.7672361,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432413,
+  "lat": 35.6839169,
+  "lon": 139.7672658,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432419,
+  "lat": 35.6837237,
+  "lon": 139.7671028,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432420,
+  "lat": 35.6837977,
+  "lon": 139.7672054,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 7600432421,
+  "lat": 35.6836684,
+  "lon": 139.7671345,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537976,
+  "lat": 35.6826045,
+  "lon": 139.7653095,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537977,
+  "lat": 35.6825787,
+  "lon": 139.7653948,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537978,
+  "lat": 35.6825604,
+  "lon": 139.7654791,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537979,
+  "lat": 35.6825386,
+  "lon": 139.7655632,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537980,
+  "lat": 35.6825631,
+  "lon": 139.7650975,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537981,
+  "lat": 35.6824871,
+  "lon": 139.7650702,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537982,
+  "lat": 35.6824278,
+  "lon": 139.7650506,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537983,
+  "lat": 35.6823559,
+  "lon": 139.7650337,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537984,
+  "lat": 35.6822755,
+  "lon": 139.7650028,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537985,
+  "lat": 35.6822018,
+  "lon": 139.7649837,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537986,
+  "lat": 35.6821284,
+  "lon": 139.7649543,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537987,
+  "lat": 35.6820669,
+  "lon": 139.7649464,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537988,
+  "lat": 35.6826901,
+  "lon": 139.7652562,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537989,
+  "lat": 35.6826689,
+  "lon": 139.7653580,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537990,
+  "lat": 35.6826354,
+  "lon": 139.7655277,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537991,
+  "lat": 35.6826128,
+  "lon": 139.7656341,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537992,
+  "lat": 35.6811735,
+  "lon": 139.7654882,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537993,
+  "lat": 35.6811958,
+  "lon": 139.7653714,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537994,
+  "lat": 35.6812187,
+  "lon": 139.7652559,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537995,
+  "lat": 35.6812523,
+  "lon": 139.7651461,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537996,
+  "lat": 35.6812793,
+  "lon": 139.7650267,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537997,
+  "lat": 35.6813025,
+  "lon": 139.7649132,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537998,
+  "lat": 35.6813274,
+  "lon": 139.7647926,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083537999,
+  "lat": 35.6817746,
+  "lon": 139.7656939,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538000,
+  "lat": 35.6817969,
+  "lon": 139.7655624,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538001,
+  "lat": 35.6818241,
+  "lon": 139.7654469,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538002,
+  "lat": 35.6818478,
+  "lon": 139.7653299,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538003,
+  "lat": 35.6818762,
+  "lon": 139.7652171,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538004,
+  "lat": 35.6818975,
+  "lon": 139.7651039,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538005,
+  "lat": 35.6819241,
+  "lon": 139.7649908,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538006,
+  "lat": 35.6820235,
+  "lon": 139.7651907,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538007,
+  "lat": 35.6821091,
+  "lon": 139.7651470,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538008,
+  "lat": 35.6821354,
+  "lon": 139.7651765,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538126,
+  "lat": 35.6808404,
+  "lon": 139.7651405,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538127,
+  "lat": 35.6807586,
+  "lon": 139.7649613,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12083538258,
+  "lat": 35.6806384,
+  "lon": 139.7650125,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435719,
+  "lat": 35.6821247,
+  "lon": 139.7646878,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435720,
+  "lat": 35.6821823,
+  "lon": 139.7647062,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435721,
+  "lat": 35.6822529,
+  "lon": 139.7647257,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435722,
+  "lat": 35.6823135,
+  "lon": 139.7647457,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435723,
+  "lat": 35.6823709,
+  "lon": 139.7647669,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435724,
+  "lat": 35.6824310,
+  "lon": 139.7647868,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435725,
+  "lat": 35.6826072,
+  "lon": 139.7648460,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435726,
+  "lat": 35.6826765,
+  "lon": 139.7648684,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435727,
+  "lat": 35.6829197,
+  "lon": 139.7649458,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435728,
+  "lat": 35.6830068,
+  "lon": 139.7648436,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435729,
+  "lat": 35.6829888,
+  "lon": 139.7653639,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435730,
+  "lat": 35.6828773,
+  "lon": 139.7662784,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435731,
+  "lat": 35.6829080,
+  "lon": 139.7663561,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435732,
+  "lat": 35.6829415,
+  "lon": 139.7664235,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435733,
+  "lat": 35.6829235,
+  "lon": 139.7661790,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435734,
+  "lat": 35.6829695,
+  "lon": 139.7661962,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435735,
+  "lat": 35.6830404,
+  "lon": 139.7666528,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435736,
+  "lat": 35.6831232,
+  "lon": 139.7666633,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435737,
+  "lat": 35.6832166,
+  "lon": 139.7662872,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435738,
+  "lat": 35.6832577,
+  "lon": 139.7663044,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435739,
+  "lat": 35.6832175,
+  "lon": 139.7668119,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435740,
+  "lat": 35.6833308,
+  "lon": 139.7669015,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435741,
+  "lat": 35.6833372,
+  "lon": 139.7669830,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435742,
+  "lat": 35.6833838,
+  "lon": 139.7670101,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435743,
+  "lat": 35.6834558,
+  "lon": 139.7670576,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435744,
+  "lat": 35.6837218,
+  "lon": 139.7671987,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435745,
+  "lat": 35.6834280,
+  "lon": 139.7669481,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435746,
+  "lat": 35.6834875,
+  "lon": 139.7669798,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435747,
+  "lat": 35.6835347,
+  "lon": 139.7669976,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435748,
+  "lat": 35.6835878,
+  "lon": 139.7670195,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435749,
+  "lat": 35.6831629,
+  "lon": 139.7662780,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435750,
+  "lat": 35.6831838,
+  "lon": 139.7664353,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435751,
+  "lat": 35.6832197,
+  "lon": 139.7664618,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435752,
+  "lat": 35.6832100,
+  "lon": 139.7665222,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435753,
+  "lat": 35.6830554,
+  "lon": 139.7664579,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435754,
+  "lat": 35.6830765,
+  "lon": 139.7665070,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435755,
+  "lat": 35.6831031,
+  "lon": 139.7664207,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435756,
+  "lat": 35.6830707,
+  "lon": 139.7663809,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435770,
+  "lat": 35.6827006,
+  "lon": 139.7665140,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435771,
+  "lat": 35.6827382,
+  "lon": 139.7666033,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435772,
+  "lat": 35.6827741,
+  "lon": 139.7666888,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435773,
+  "lat": 35.6828001,
+  "lon": 139.7667505,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12116435774,
+  "lat": 35.6828407,
+  "lon": 139.7668290,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12995244490,
+  "lat": 35.6821562,
+  "lon": 139.7655051,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12995244491,
+  "lat": 35.6820506,
+  "lon": 139.7655421,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12995244492,
+  "lat": 35.6821229,
+  "lon": 139.7657127,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 13298509300,
+  "lat": 35.6822838,
+  "lon": 139.7612891,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 13298515401,
+  "lat": 35.6824277,
+  "lon": 139.7606471,
+  "tags": {
+    "denotation": "avenue",
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 13298515402,
+  "lat": 35.6826604,
+  "lon": 139.7607248,
+  "tags": {
+    "leaf_type": "broadleaved",
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 13426066406,
+  "lat": 35.6772695,
+  "lon": 139.7663175,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "way",
+  "id": 128248384,
+  "bounds": {
+    "minlat": 35.6741036,
+    "minlon": 139.7618622,
+    "maxlat": 35.6754959,
+    "maxlon": 139.7636622
+  },
+  "geometry": [
+    { "lat": 35.6754959, "lon": 139.7636354 },
+    { "lat": 35.6753660, "lon": 139.7634248 },
+    { "lat": 35.6752621, "lon": 139.7632611 },
+    { "lat": 35.6751728, "lon": 139.7631289 },
+    { "lat": 35.6750203, "lon": 139.7629304 },
+    { "lat": 35.6748075, "lon": 139.7626671 },
+    { "lat": 35.6743522, "lon": 139.7621146 },
+    { "lat": 35.6741975, "lon": 139.7619429 },
+    { "lat": 35.6741203, "lon": 139.7618622 },
+    { "lat": 35.6741036, "lon": 139.7618812 },
+    { "lat": 35.6742337, "lon": 139.7620613 },
+    { "lat": 35.6743870, "lon": 139.7622621 },
+    { "lat": 35.6747509, "lon": 139.7627342 },
+    { "lat": 35.6751474, "lon": 139.7632331 },
+    { "lat": 35.6753235, "lon": 139.7634713 },
+    { "lat": 35.6754720, "lon": 139.7636622 },
+    { "lat": 35.6754959, "lon": 139.7636354 }
+  ],
+  "tags": {
+    "area": "yes",
+    "building": "train_station",
+    "height": "5",
+    "layer": "1",
+    "level": "1",
+    "min_height": "4",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1;2",
+    "source": "Bing",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 128248385,
+  "bounds": {
+    "minlat": 35.6744044,
+    "minlon": 139.7624177,
+    "maxlat": 35.6758166,
+    "maxlon": 139.7642409
+  },
+  "geometry": [
+    { "lat": 35.6757854, "lon": 139.7642409 },
+    { "lat": 35.6758166, "lon": 139.7642107 },
+    { "lat": 35.6756652, "lon": 139.7640301 },
+    { "lat": 35.6754066, "lon": 139.7636998 },
+    { "lat": 35.6752772, "lon": 139.7635318 },
+    { "lat": 35.6750472, "lon": 139.7632331 },
+    { "lat": 35.6744873, "lon": 139.7624953 },
+    { "lat": 35.6744328, "lon": 139.7624177 },
+    { "lat": 35.6744044, "lon": 139.7624445 },
+    { "lat": 35.6744908, "lon": 139.7626005 },
+    { "lat": 35.6750399, "lon": 139.7633810 },
+    { "lat": 35.6752198, "lon": 139.7636041 },
+    { "lat": 35.6753010, "lon": 139.7637049 },
+    { "lat": 35.6756614, "lon": 139.7641191 },
+    { "lat": 35.6757854, "lon": 139.7642409 }
+  ],
+  "tags": {
+    "area": "yes",
+    "building": "train_station",
+    "height": "5",
+    "layer": "1",
+    "level": "1",
+    "min_height": "4",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "3;4",
+    "source": "Bing",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 145397118,
+  "bounds": {
+    "minlat": 35.6830291,
+    "minlon": 139.7604867,
+    "maxlat": 35.6832983,
+    "maxlon": 139.7609761
+  },
+  "geometry": [
+    { "lat": 35.6832983, "lon": 139.7605483 },
+    { "lat": 35.6832750, "lon": 139.7606588 },
+    { "lat": 35.6832523, "lon": 139.7607663 },
+    { "lat": 35.6832337, "lon": 139.7608546 },
+    { "lat": 35.6832081, "lon": 139.7609761 },
+    { "lat": 35.6830291, "lon": 139.7609163 },
+    { "lat": 35.6831194, "lon": 139.7604867 },
+    { "lat": 35.6832983, "lon": 139.7605483 }
+  ],
+  "tags": {
+    "access": "no",
+    "natural": "water",
+    "source": "Bing,2007-04"
+  }
+},
+{
+  "type": "way",
+  "id": 145409000,
+  "bounds": {
+    "minlat": 35.6741235,
+    "minlon": 139.7579711,
+    "maxlat": 35.6751492,
+    "maxlon": 139.7586559
+  },
+  "geometry": [
+    { "lat": 35.6750419, "lon": 139.7586547 },
+    { "lat": 35.6749275, "lon": 139.7586181 },
+    { "lat": 35.6748738, "lon": 139.7586206 },
+    { "lat": 35.6747738, "lon": 139.7585702 },
+    { "lat": 35.6747282, "lon": 139.7584749 },
+    { "lat": 35.6746900, "lon": 139.7584733 },
+    { "lat": 35.6746532, "lon": 139.7584601 },
+    { "lat": 35.6746471, "lon": 139.7584258 },
+    { "lat": 35.6746541, "lon": 139.7584062 },
+    { "lat": 35.6746622, "lon": 139.7583802 },
+    { "lat": 35.6746731, "lon": 139.7583614 },
+    { "lat": 35.6746870, "lon": 139.7583326 },
+    { "lat": 35.6746891, "lon": 139.7583165 },
+    { "lat": 35.6746673, "lon": 139.7582931 },
+    { "lat": 35.6746432, "lon": 139.7582940 },
+    { "lat": 35.6746053, "lon": 139.7583228 },
+    { "lat": 35.6745929, "lon": 139.7583524 },
+    { "lat": 35.6745754, "lon": 139.7583775 },
+    { "lat": 35.6745506, "lon": 139.7583820 },
+    { "lat": 35.6745243, "lon": 139.7583739 },
+    { "lat": 35.6745083, "lon": 139.7583614 },
+    { "lat": 35.6744944, "lon": 139.7583371 },
+    { "lat": 35.6744791, "lon": 139.7583245 },
+    { "lat": 35.6744623, "lon": 139.7583335 },
+    { "lat": 35.6744397, "lon": 139.7583479 },
+    { "lat": 35.6744251, "lon": 139.7583479 },
+    { "lat": 35.6744062, "lon": 139.7583281 },
+    { "lat": 35.6743923, "lon": 139.7583030 },
+    { "lat": 35.6743496, "lon": 139.7582727 },
+    { "lat": 35.6743515, "lon": 139.7582386 },
+    { "lat": 35.6743522, "lon": 139.7582269 },
+    { "lat": 35.6743435, "lon": 139.7582025 },
+    { "lat": 35.6743240, "lon": 139.7582005 },
+    { "lat": 35.6742993, "lon": 139.7582315 },
+    { "lat": 35.6742825, "lon": 139.7582548 },
+    { "lat": 35.6742621, "lon": 139.7582701 },
+    { "lat": 35.6742366, "lon": 139.7582925 },
+    { "lat": 35.6742169, "lon": 139.7583033 },
+    { "lat": 35.6741848, "lon": 139.7582997 },
+    { "lat": 35.6741615, "lon": 139.7582835 },
+    { "lat": 35.6741410, "lon": 139.7582611 },
+    { "lat": 35.6741301, "lon": 139.7582431 },
+    { "lat": 35.6741235, "lon": 139.7582180 },
+    { "lat": 35.6741301, "lon": 139.7581866 },
+    { "lat": 35.6741352, "lon": 139.7581453 },
+    { "lat": 35.6741359, "lon": 139.7581273 },
+    { "lat": 35.6741396, "lon": 139.7580905 },
+    { "lat": 35.6741440, "lon": 139.7580501 },
+    { "lat": 35.6741520, "lon": 139.7580223 },
+    { "lat": 35.6741680, "lon": 139.7579971 },
+    { "lat": 35.6741848, "lon": 139.7579900 },
+    { "lat": 35.6742125, "lon": 139.7579837 },
+    { "lat": 35.6742475, "lon": 139.7579720 },
+    { "lat": 35.6742767, "lon": 139.7579711 },
+    { "lat": 35.6743000, "lon": 139.7579792 },
+    { "lat": 35.6743277, "lon": 139.7580115 },
+    { "lat": 35.6743576, "lon": 139.7580537 },
+    { "lat": 35.6743781, "lon": 139.7580797 },
+    { "lat": 35.6744051, "lon": 139.7581013 },
+    { "lat": 35.6744131, "lon": 139.7581058 },
+    { "lat": 35.6744415, "lon": 139.7581139 },
+    { "lat": 35.6744663, "lon": 139.7581175 },
+    { "lat": 35.6745057, "lon": 139.7581121 },
+    { "lat": 35.6745349, "lon": 139.7581022 },
+    { "lat": 35.6745575, "lon": 139.7580959 },
+    { "lat": 35.6745786, "lon": 139.7580977 },
+    { "lat": 35.6745983, "lon": 139.7581067 },
+    { "lat": 35.6746217, "lon": 139.7581175 },
+    { "lat": 35.6746998, "lon": 139.7581520 },
+    { "lat": 35.6747341, "lon": 139.7581771 },
+    { "lat": 35.6747647, "lon": 139.7582130 },
+    { "lat": 35.6747851, "lon": 139.7582238 },
+    { "lat": 35.6748063, "lon": 139.7582256 },
+    { "lat": 35.6748267, "lon": 139.7582310 },
+    { "lat": 35.6748391, "lon": 139.7582462 },
+    { "lat": 35.6748508, "lon": 139.7582714 },
+    { "lat": 35.6748602, "lon": 139.7582992 },
+    { "lat": 35.6748624, "lon": 139.7583306 },
+    { "lat": 35.6748610, "lon": 139.7583638 },
+    { "lat": 35.6748588, "lon": 139.7583935 },
+    { "lat": 35.6748617, "lon": 139.7584213 },
+    { "lat": 35.6748748, "lon": 139.7584392 },
+    { "lat": 35.6748858, "lon": 139.7584392 },
+    { "lat": 35.6749120, "lon": 139.7584213 },
+    { "lat": 35.6749375, "lon": 139.7584123 },
+    { "lat": 35.6749733, "lon": 139.7584069 },
+    { "lat": 35.6749835, "lon": 139.7583899 },
+    { "lat": 35.6749995, "lon": 139.7583755 },
+    { "lat": 35.6750448, "lon": 139.7583844 },
+    { "lat": 35.6750675, "lon": 139.7583907 },
+    { "lat": 35.6750959, "lon": 139.7584028 },
+    { "lat": 35.6751098, "lon": 139.7584111 },
+    { "lat": 35.6751150, "lon": 139.7584371 },
+    { "lat": 35.6751196, "lon": 139.7584517 },
+    { "lat": 35.6751284, "lon": 139.7584688 },
+    { "lat": 35.6751456, "lon": 139.7584949 },
+    { "lat": 35.6751492, "lon": 139.7585286 },
+    { "lat": 35.6751451, "lon": 139.7585609 },
+    { "lat": 35.6751415, "lon": 139.7585882 },
+    { "lat": 35.6751363, "lon": 139.7586047 },
+    { "lat": 35.6751234, "lon": 139.7586079 },
+    { "lat": 35.6751064, "lon": 139.7586231 },
+    { "lat": 35.6751005, "lon": 139.7586359 },
+    { "lat": 35.6750890, "lon": 139.7586496 },
+    { "lat": 35.6750816, "lon": 139.7586520 },
+    { "lat": 35.6750661, "lon": 139.7586559 },
+    { "lat": 35.6750419, "lon": 139.7586547 }
+  ],
+  "tags": {
+    "name": "心字池",
+    "name:en": "Heart Pond",
+    "name:es": "Heart Pond",
+    "name:fr": "Étang Shinji",
+    "name:ja-Hira": "しんじいけ",
+    "name:ja-Latn": "Shinji-ike",
+    "natural": "water",
+    "source": "Bing,2007-04",
+    "water": "pond"
+  }
+},
+{
+  "type": "way",
+  "id": 202943559,
+  "bounds": {
+    "minlat": 35.6844409,
+    "minlon": 139.7696357,
+    "maxlat": 35.6871655,
+    "maxlon": 139.7712013
+  },
+  "geometry": [
+    { "lat": 35.6868884, "lon": 139.7696357 },
+    { "lat": 35.6871655, "lon": 139.7698577 },
+    { "lat": 35.6867732, "lon": 139.7701561 },
+    { "lat": 35.6862257, "lon": 139.7705816 },
+    { "lat": 35.6856861, "lon": 139.7708397 },
+    { "lat": 35.6851216, "lon": 139.7710604 },
+    { "lat": 35.6850036, "lon": 139.7711409 },
+    { "lat": 35.6849647, "lon": 139.7711361 },
+    { "lat": 35.6849582, "lon": 139.7712013 },
+    { "lat": 35.6844409, "lon": 139.7711178 },
+    { "lat": 35.6844562, "lon": 139.7710468 },
+    { "lat": 35.6844819, "lon": 139.7710533 },
+    { "lat": 35.6844965, "lon": 139.7709863 },
+    { "lat": 35.6845050, "lon": 139.7709628 },
+    { "lat": 35.6845169, "lon": 139.7709428 },
+    { "lat": 35.6848227, "lon": 139.7707943 },
+    { "lat": 35.6851123, "lon": 139.7706724 },
+    { "lat": 35.6851770, "lon": 139.7706304 },
+    { "lat": 35.6851883, "lon": 139.7706338 },
+    { "lat": 35.6859352, "lon": 139.7702848 },
+    { "lat": 35.6861636, "lon": 139.7701986 },
+    { "lat": 35.6865480, "lon": 139.7699028 },
+    { "lat": 35.6868884, "lon": 139.7696357 }
+  ],
+  "tags": {
+    "natural": "water",
+    "water": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 203035382,
+  "bounds": {
+    "minlat": 35.6837417,
+    "minlon": 139.7711178,
+    "maxlat": 35.6849582,
+    "maxlon": 139.7772922
+  },
+  "geometry": [
+    { "lat": 35.6845862, "lon": 139.7772200 },
+    { "lat": 35.6840297, "lon": 139.7772922 },
+    { "lat": 35.6839729, "lon": 139.7767000 },
+    { "lat": 35.6839166, "lon": 139.7761575 },
+    { "lat": 35.6838561, "lon": 139.7754520 },
+    { "lat": 35.6838213, "lon": 139.7748374 },
+    { "lat": 35.6838198, "lon": 139.7748102 },
+    { "lat": 35.6838166, "lon": 139.7747532 },
+    { "lat": 35.6838120, "lon": 139.7747377 },
+    { "lat": 35.6838057, "lon": 139.7747223 },
+    { "lat": 35.6837950, "lon": 139.7747066 },
+    { "lat": 35.6837832, "lon": 139.7746933 },
+    { "lat": 35.6837705, "lon": 139.7746812 },
+    { "lat": 35.6837553, "lon": 139.7746686 },
+    { "lat": 35.6837417, "lon": 139.7746584 },
+    { "lat": 35.6837539, "lon": 139.7746466 },
+    { "lat": 35.6837664, "lon": 139.7746345 },
+    { "lat": 35.6837740, "lon": 139.7746272 },
+    { "lat": 35.6837936, "lon": 139.7746226 },
+    { "lat": 35.6838074, "lon": 139.7746227 },
+    { "lat": 35.6838215, "lon": 139.7746234 },
+    { "lat": 35.6838275, "lon": 139.7746160 },
+    { "lat": 35.6838371, "lon": 139.7746064 },
+    { "lat": 35.6838421, "lon": 139.7745744 },
+    { "lat": 35.6838471, "lon": 139.7745424 },
+    { "lat": 35.6838554, "lon": 139.7744896 },
+    { "lat": 35.6838710, "lon": 139.7743960 },
+    { "lat": 35.6838763, "lon": 139.7743568 },
+    { "lat": 35.6838807, "lon": 139.7743289 },
+    { "lat": 35.6838850, "lon": 139.7743010 },
+    { "lat": 35.6838656, "lon": 139.7742901 },
+    { "lat": 35.6838700, "lon": 139.7742556 },
+    { "lat": 35.6838224, "lon": 139.7742100 },
+    { "lat": 35.6838483, "lon": 139.7740779 },
+    { "lat": 35.6840870, "lon": 139.7728613 },
+    { "lat": 35.6843788, "lon": 139.7714886 },
+    { "lat": 35.6844409, "lon": 139.7711178 },
+    { "lat": 35.6849582, "lon": 139.7712013 },
+    { "lat": 35.6848812, "lon": 139.7713244 },
+    { "lat": 35.6847483, "lon": 139.7715564 },
+    { "lat": 35.6846672, "lon": 139.7720186 },
+    { "lat": 35.6845042, "lon": 139.7730260 },
+    { "lat": 35.6843128, "lon": 139.7743741 },
+    { "lat": 35.6842726, "lon": 139.7743703 },
+    { "lat": 35.6842273, "lon": 139.7747156 },
+    { "lat": 35.6842464, "lon": 139.7747190 },
+    { "lat": 35.6842755, "lon": 139.7747391 },
+    { "lat": 35.6842986, "lon": 139.7747757 },
+    { "lat": 35.6844964, "lon": 139.7762497 },
+    { "lat": 35.6845499, "lon": 139.7766079 },
+    { "lat": 35.6845311, "lon": 139.7766107 },
+    { "lat": 35.6845862, "lon": 139.7772200 }
+  ],
+  "tags": {
+    "natural": "water",
+    "water": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 211240833,
+  "bounds": {
+    "minlat": 35.6785674,
+    "minlon": 139.7656494,
+    "maxlat": 35.6789517,
+    "maxlon": 139.7657811
+  },
+  "geometry": [
+    { "lat": 35.6789517, "lon": 139.7657811 },
+    { "lat": 35.6786513, "lon": 139.7656695 },
+    { "lat": 35.6785859, "lon": 139.7656521 },
+    { "lat": 35.6785674, "lon": 139.7656494 }
+  ],
+  "tags": {
+    "public_transport": "platform",
+    "railway": "platform",
+    "shelter": "yes",
+    "train": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 349685435,
+  "bounds": {
+    "minlat": 35.6803895,
+    "minlon": 139.7659918,
+    "maxlat": 35.6824896,
+    "maxlon": 139.7668430
+  },
+  "geometry": [
+    { "lat": 35.6803895, "lon": 139.7659918 },
+    { "lat": 35.6806536, "lon": 139.7660530 },
+    { "lat": 35.6808298, "lon": 139.7661030 },
+    { "lat": 35.6810556, "lon": 139.7661778 },
+    { "lat": 35.6815449, "lon": 139.7663502 },
+    { "lat": 35.6817579, "lon": 139.7664337 },
+    { "lat": 35.6819785, "lon": 139.7665432 },
+    { "lat": 35.6822474, "lon": 139.7666906 },
+    { "lat": 35.6824896, "lon": 139.7668430 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 349685436,
+  "bounds": {
+    "minlat": 35.6803781,
+    "minlon": 139.7660601,
+    "maxlat": 35.6824770,
+    "maxlon": 139.7668896
+  },
+  "geometry": [
+    { "lat": 35.6824770, "lon": 139.7668896 },
+    { "lat": 35.6822108, "lon": 139.7667433 },
+    { "lat": 35.6819590, "lon": 139.7666222 },
+    { "lat": 35.6817423, "lon": 139.7665329 },
+    { "lat": 35.6815264, "lon": 139.7664426 },
+    { "lat": 35.6810788, "lon": 139.7662702 },
+    { "lat": 35.6808587, "lon": 139.7661901 },
+    { "lat": 35.6806386, "lon": 139.7661283 },
+    { "lat": 35.6803781, "lon": 139.7660601 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 349685437,
+  "bounds": {
+    "minlat": 35.6803363,
+    "minlon": 139.7661203,
+    "maxlat": 35.6823313,
+    "maxlon": 139.7668963
+  },
+  "geometry": [
+    { "lat": 35.6803363, "lon": 139.7661203 },
+    { "lat": 35.6806198, "lon": 139.7661922 },
+    { "lat": 35.6808385, "lon": 139.7662756 },
+    { "lat": 35.6811668, "lon": 139.7664019 },
+    { "lat": 35.6814020, "lon": 139.7664919 },
+    { "lat": 35.6818327, "lon": 139.7666586 },
+    { "lat": 35.6820056, "lon": 139.7667393 },
+    { "lat": 35.6822155, "lon": 139.7668377 },
+    { "lat": 35.6823313, "lon": 139.7668963 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "3"
+  }
+},
+{
+  "type": "way",
+  "id": 349685438,
+  "bounds": {
+    "minlat": 35.6802826,
+    "minlon": 139.7663706,
+    "maxlat": 35.6822707,
+    "maxlon": 139.7671370
+  },
+  "geometry": [
+    { "lat": 35.6822707, "lon": 139.7671370 },
+    { "lat": 35.6820873, "lon": 139.7670623 },
+    { "lat": 35.6804734, "lon": 139.7664517 },
+    { "lat": 35.6802826, "lon": 139.7663706 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "6"
+  }
+},
+{
+  "type": "way",
+  "id": 349685439,
+  "bounds": {
+    "minlat": 35.6794987,
+    "minlon": 139.7666718,
+    "maxlat": 35.6830724,
+    "maxlon": 139.7677665
+  },
+  "geometry": [
+    { "lat": 35.6794987, "lon": 139.7666718 },
+    { "lat": 35.6800151, "lon": 139.7668569 },
+    { "lat": 35.6817567, "lon": 139.7675003 },
+    { "lat": 35.6822018, "lon": 139.7676094 },
+    { "lat": 35.6825961, "lon": 139.7676887 },
+    { "lat": 35.6830724, "lon": 139.7677665 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "20"
+  }
+},
+{
+  "type": "way",
+  "id": 349685440,
+  "bounds": {
+    "minlat": 35.6794804,
+    "minlon": 139.7667598,
+    "maxlat": 35.6830556,
+    "maxlon": 139.7678497
+  },
+  "geometry": [
+    { "lat": 35.6830556, "lon": 139.7678497 },
+    { "lat": 35.6825743, "lon": 139.7677909 },
+    { "lat": 35.6821758, "lon": 139.7677314 },
+    { "lat": 35.6817208, "lon": 139.7676134 },
+    { "lat": 35.6799904, "lon": 139.7669608 },
+    { "lat": 35.6794804, "lon": 139.7667598 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "21"
+  }
+},
+{
+  "type": "way",
+  "id": 349685441,
+  "bounds": {
+    "minlat": 35.6794953,
+    "minlon": 139.7668793,
+    "maxlat": 35.6830043,
+    "maxlon": 139.7679351
+  },
+  "geometry": [
+    { "lat": 35.6830043, "lon": 139.7679351 },
+    { "lat": 35.6825600, "lon": 139.7678920 },
+    { "lat": 35.6821490, "lon": 139.7678304 },
+    { "lat": 35.6816871, "lon": 139.7677129 },
+    { "lat": 35.6799629, "lon": 139.7670669 },
+    { "lat": 35.6794953, "lon": 139.7668793 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "22"
+  }
+},
+{
+  "type": "way",
+  "id": 349685442,
+  "bounds": {
+    "minlat": 35.6794803,
+    "minlon": 139.7669306,
+    "maxlat": 35.6829957,
+    "maxlon": 139.7679992
+  },
+  "geometry": [
+    { "lat": 35.6794803, "lon": 139.7669306 },
+    { "lat": 35.6799355, "lon": 139.7671891 },
+    { "lat": 35.6803032, "lon": 139.7673442 },
+    { "lat": 35.6814433, "lon": 139.7677651 },
+    { "lat": 35.6816601, "lon": 139.7678296 },
+    { "lat": 35.6818791, "lon": 139.7678794 },
+    { "lat": 35.6821386, "lon": 139.7679250 },
+    { "lat": 35.6829957, "lon": 139.7679992 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "23"
+  }
+},
+{
+  "type": "way",
+  "id": 349685443,
+  "bounds": {
+    "minlat": 35.6799129,
+    "minlon": 139.7666757,
+    "maxlat": 35.6827623,
+    "maxlon": 139.7676069
+  },
+  "geometry": [
+    { "lat": 35.6827623, "lon": 139.7676069 },
+    { "lat": 35.6824553, "lon": 139.7675418 },
+    { "lat": 35.6822248, "lon": 139.7674992 },
+    { "lat": 35.6817886, "lon": 139.7673677 },
+    { "lat": 35.6801854, "lon": 139.7667922 },
+    { "lat": 35.6799129, "lon": 139.7666757 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "10"
+  }
+},
+{
+  "type": "way",
+  "id": 349685444,
+  "bounds": {
+    "minlat": 35.6799368,
+    "minlon": 139.7665911,
+    "maxlat": 35.6827688,
+    "maxlon": 139.7675554
+  },
+  "geometry": [
+    { "lat": 35.6827688, "lon": 139.7675554 },
+    { "lat": 35.6819408, "lon": 139.7673368 },
+    { "lat": 35.6811435, "lon": 139.7670408 },
+    { "lat": 35.6799368, "lon": 139.7665911 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "9"
+  }
+},
+{
+  "type": "way",
+  "id": 349685445,
+  "bounds": {
+    "minlat": 35.6791783,
+    "minlon": 139.7671274,
+    "maxlat": 35.6828614,
+    "maxlon": 139.7686442
+  },
+  "geometry": [
+    { "lat": 35.6828614, "lon": 139.7686442 },
+    { "lat": 35.6803888, "lon": 139.7677105 },
+    { "lat": 35.6799605, "lon": 139.7675424 },
+    { "lat": 35.6797507, "lon": 139.7674517 },
+    { "lat": 35.6793893, "lon": 139.7672507 },
+    { "lat": 35.6791783, "lon": 139.7671274 }
+  ],
+  "tags": {
+    "layer": "1",
+    "level": "2",
+    "railway": "platform_edge",
+    "railway:atc": "NS",
+    "ref": "16"
+  }
+},
+{
+  "type": "way",
+  "id": 349685446,
+  "bounds": {
+    "minlat": 35.6791151,
+    "minlon": 139.7673352,
+    "maxlat": 35.6827835,
+    "maxlon": 139.7689466
+  },
+  "geometry": [
+    { "lat": 35.6827835, "lon": 139.7689466 },
+    { "lat": 35.6803189, "lon": 139.7680201 },
+    { "lat": 35.6801048, "lon": 139.7679335 },
+    { "lat": 35.6798920, "lon": 139.7678377 },
+    { "lat": 35.6796798, "lon": 139.7677288 },
+    { "lat": 35.6793187, "lon": 139.7674857 },
+    { "lat": 35.6791151, "lon": 139.7673352 }
+  ],
+  "tags": {
+    "layer": "1",
+    "level": "2",
+    "railway": "platform_edge",
+    "railway:atc": "NS",
+    "ref": "19"
+  }
+},
+{
+  "type": "way",
+  "id": 349685447,
+  "bounds": {
+    "minlat": 35.6791536,
+    "minlon": 139.7671823,
+    "maxlat": 35.6828350,
+    "maxlon": 139.7687468
+  },
+  "geometry": [
+    { "lat": 35.6828350, "lon": 139.7687468 },
+    { "lat": 35.6803607, "lon": 139.7678235 },
+    { "lat": 35.6801496, "lon": 139.7677442 },
+    { "lat": 35.6799394, "lon": 139.7676473 },
+    { "lat": 35.6797297, "lon": 139.7675409 },
+    { "lat": 35.6793716, "lon": 139.7673330 },
+    { "lat": 35.6791536, "lon": 139.7671823 }
+  ],
+  "tags": {
+    "layer": "1",
+    "level": "2",
+    "railway": "platform_edge",
+    "railway:atc": "NS",
+    "ref": "17"
+  }
+},
+{
+  "type": "way",
+  "id": 349685448,
+  "bounds": {
+    "minlat": 35.6794240,
+    "minlon": 139.7671482,
+    "maxlat": 35.6829737,
+    "maxlon": 139.7681754
+  },
+  "geometry": [
+    { "lat": 35.6794240, "lon": 139.7671482 },
+    { "lat": 35.6796674, "lon": 139.7672919 },
+    { "lat": 35.6799858, "lon": 139.7674519 },
+    { "lat": 35.6813886, "lon": 139.7679818 },
+    { "lat": 35.6817479, "lon": 139.7680701 },
+    { "lat": 35.6820530, "lon": 139.7681193 },
+    { "lat": 35.6829737, "lon": 139.7681754 }
+  ],
+  "tags": {
+    "layer": "1",
+    "level": "2",
+    "railway": "platform_edge",
+    "railway:atc": "NS",
+    "ref": "15"
+  }
+},
+{
+  "type": "way",
+  "id": 349685449,
+  "bounds": {
+    "minlat": 35.6791430,
+    "minlon": 139.7672771,
+    "maxlat": 35.6828095,
+    "maxlon": 139.7688482
+  },
+  "geometry": [
+    { "lat": 35.6828095, "lon": 139.7688482 },
+    { "lat": 35.6803442, "lon": 139.7679011 },
+    { "lat": 35.6801329, "lon": 139.7678221 },
+    { "lat": 35.6799182, "lon": 139.7677220 },
+    { "lat": 35.6797085, "lon": 139.7676235 },
+    { "lat": 35.6793460, "lon": 139.7674091 },
+    { "lat": 35.6791430, "lon": 139.7672771 }
+  ],
+  "tags": {
+    "layer": "1",
+    "level": "2",
+    "railway": "platform_edge",
+    "railway:atc": "NS",
+    "ref": "18"
+  }
+},
+{
+  "type": "way",
+  "id": 349685450,
+  "bounds": {
+    "minlat": 35.6794456,
+    "minlon": 139.7670835,
+    "maxlat": 35.6829779,
+    "maxlon": 139.7680890
+  },
+  "geometry": [
+    { "lat": 35.6829779, "lon": 139.7680890 },
+    { "lat": 35.6821206, "lon": 139.7680287 },
+    { "lat": 35.6818547, "lon": 139.7679835 },
+    { "lat": 35.6814129, "lon": 139.7678655 },
+    { "lat": 35.6802817, "lon": 139.7674345 },
+    { "lat": 35.6796899, "lon": 139.7672015 },
+    { "lat": 35.6794456, "lon": 139.7670835 }
+  ],
+  "tags": {
+    "layer": "1",
+    "level": "2",
+    "railway": "platform_edge",
+    "railway:atc": "NS",
+    "ref": "14"
+  }
+},
+{
+  "type": "way",
+  "id": 349685451,
+  "bounds": {
+    "minlat": 35.6799612,
+    "minlon": 139.7664045,
+    "maxlat": 35.6828002,
+    "maxlon": 139.7674362
+  },
+  "geometry": [
+    { "lat": 35.6799612, "lon": 139.7664045 },
+    { "lat": 35.6801908, "lon": 139.7664713 },
+    { "lat": 35.6805617, "lon": 139.7666040 },
+    { "lat": 35.6816027, "lon": 139.7669950 },
+    { "lat": 35.6821077, "lon": 139.7671900 },
+    { "lat": 35.6822897, "lon": 139.7672601 },
+    { "lat": 35.6828002, "lon": 139.7674362 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "7"
+  }
+},
+{
+  "type": "way",
+  "id": 349685452,
+  "bounds": {
+    "minlat": 35.6799431,
+    "minlon": 139.7664689,
+    "maxlat": 35.6827927,
+    "maxlon": 139.7674715
+  },
+  "geometry": [
+    { "lat": 35.6799431, "lon": 139.7664689 },
+    { "lat": 35.6815805, "lon": 139.7670768 },
+    { "lat": 35.6819626, "lon": 139.7672148 },
+    { "lat": 35.6820917, "lon": 139.7672513 },
+    { "lat": 35.6827927, "lon": 139.7674715 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "8"
+  }
+},
+{
+  "type": "way",
+  "id": 349685453,
+  "bounds": {
+    "minlat": 35.6803001,
+    "minlon": 139.7662875,
+    "maxlat": 35.6822897,
+    "maxlon": 139.7670592
+  },
+  "geometry": [
+    { "lat": 35.6822897, "lon": 139.7670592 },
+    { "lat": 35.6819756, "lon": 139.7669149 },
+    { "lat": 35.6804953, "lon": 139.7663557 },
+    { "lat": 35.6803001, "lon": 139.7662875 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "5"
+  }
+},
+{
+  "type": "way",
+  "id": 349685454,
+  "bounds": {
+    "minlat": 35.6803215,
+    "minlon": 139.7661744,
+    "maxlat": 35.6823180,
+    "maxlon": 139.7669418
+  },
+  "geometry": [
+    { "lat": 35.6803215, "lon": 139.7661744 },
+    { "lat": 35.6816469, "lon": 139.7666793 },
+    { "lat": 35.6819904, "lon": 139.7668076 },
+    { "lat": 35.6822104, "lon": 139.7668959 },
+    { "lat": 35.6823180, "lon": 139.7669418 }
+  ],
+  "tags": {
+    "railway": "platform_edge",
+    "ref": "4"
+  }
+},
+{
+  "type": "way",
+  "id": 552407565,
+  "bounds": {
+    "minlat": 35.6843624,
+    "minlon": 139.7711222,
+    "maxlat": 35.6849639,
+    "maxlon": 139.7715345
+  },
+  "geometry": [
+    { "lat": 35.6849639, "lon": 139.7711969 },
+    { "lat": 35.6847696, "lon": 139.7715345 },
+    { "lat": 35.6843624, "lon": 139.7714759 },
+    { "lat": 35.6844196, "lon": 139.7711652 },
+    { "lat": 35.6844275, "lon": 139.7711222 },
+    { "lat": 35.6849639, "lon": 139.7711969 }
+  ],
+  "tags": {
+    "bridge:structure": "beam",
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "一石橋",
+    "name:en": "Ichikokubashi",
+    "name:es": "Ichikokubashi",
+    "name:ja": "一石橋",
+    "name:zh": "一石橋",
+    "wikidata": "Q11353018",
+    "wikipedia": "ja:一石橋"
+  }
+},
+{
+  "type": "way",
+  "id": 552407566,
+  "bounds": {
+    "minlat": 35.6851552,
+    "minlon": 139.7704737,
+    "maxlat": 35.6854906,
+    "maxlon": 139.7710689
+  },
+  "geometry": [
+    { "lat": 35.6854906, "lon": 139.7704737 },
+    { "lat": 35.6854203, "lon": 139.7709609 },
+    { "lat": 35.6851552, "lon": 139.7710689 },
+    { "lat": 35.6852232, "lon": 139.7705948 },
+    { "lat": 35.6854906, "lon": 139.7704737 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "常盤橋",
+    "name:en": "Tokiwabashi",
+    "name:es": "Tokiwabashi",
+    "name:ja": "常盤橋",
+    "name:zh": "常盤橋",
+    "wikidata": "Q11481526",
+    "wikimedia_commons": "Category:Tokiwa Bridge (Nihonbashi River)",
+    "wikipedia": "ja:常盤橋 (日本橋川)"
+  }
+},
+{
+  "type": "way",
+  "id": 572510213,
+  "bounds": {
+    "minlat": 35.6836521,
+    "minlon": 139.7607067,
+    "maxlat": 35.6837956,
+    "maxlon": 139.7611156
+  },
+  "geometry": [
+    { "lat": 35.6837043, "lon": 139.7611156 },
+    { "lat": 35.6837153, "lon": 139.7610818 },
+    { "lat": 35.6837825, "lon": 139.7607743 },
+    { "lat": 35.6837956, "lon": 139.7607067 },
+    { "lat": 35.6837523, "lon": 139.7607303 },
+    { "lat": 35.6837235, "lon": 139.7607582 },
+    { "lat": 35.6836952, "lon": 139.7607952 },
+    { "lat": 35.6836785, "lon": 139.7608238 },
+    { "lat": 35.6836672, "lon": 139.7608545 },
+    { "lat": 35.6836590, "lon": 139.7608875 },
+    { "lat": 35.6836521, "lon": 139.7609424 },
+    { "lat": 35.6836535, "lon": 139.7609897 },
+    { "lat": 35.6836631, "lon": 139.7610404 },
+    { "lat": 35.6836796, "lon": 139.7610826 },
+    { "lat": 35.6837043, "lon": 139.7611156 }
+  ],
+  "tags": {
+    "access": "no",
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 576322619,
+  "bounds": {
+    "minlat": 35.6828817,
+    "minlon": 139.7610413,
+    "maxlat": 35.6833562,
+    "maxlon": 139.7612735
+  },
+  "geometry": [
+    { "lat": 35.6833562, "lon": 139.7611934 },
+    { "lat": 35.6833390, "lon": 139.7612735 },
+    { "lat": 35.6833234, "lon": 139.7612684 },
+    { "lat": 35.6833350, "lon": 139.7612141 },
+    { "lat": 35.6828817, "lon": 139.7610671 },
+    { "lat": 35.6828872, "lon": 139.7610413 },
+    { "lat": 35.6833562, "lon": 139.7611934 }
+  ],
+  "tags": {
+    "natural": "water"
+  }
+},
+{
+  "type": "way",
+  "id": 661299594,
+  "bounds": {
+    "minlat": 35.6834126,
+    "minlon": 139.7625466,
+    "maxlat": 35.6848611,
+    "maxlon": 139.7629889
+  },
+  "geometry": [
+    { "lat": 35.6834126, "lon": 139.7625971 },
+    { "lat": 35.6834271, "lon": 139.7625466 },
+    { "lat": 35.6837632, "lon": 139.7626413 },
+    { "lat": 35.6840208, "lon": 139.7627133 },
+    { "lat": 35.6841472, "lon": 139.7627493 },
+    { "lat": 35.6848226, "lon": 139.7629226 },
+    { "lat": 35.6848611, "lon": 139.7629332 },
+    { "lat": 35.6848526, "lon": 139.7629889 },
+    { "lat": 35.6834126, "lon": 139.7625971 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "network": "都営地下鉄",
+    "operator": "東京都交通局",
+    "operator:en": "Bureau of Transportation, Tokyo Metropolitan Government",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661299595,
+  "bounds": {
+    "minlat": 35.6834060,
+    "minlon": 139.7625971,
+    "maxlat": 35.6848526,
+    "maxlon": 139.7630287
+  },
+  "geometry": [
+    { "lat": 35.6848526, "lon": 139.7629889 },
+    { "lat": 35.6834126, "lon": 139.7625971 },
+    { "lat": 35.6834060, "lon": 139.7626452 },
+    { "lat": 35.6837454, "lon": 139.7627385 },
+    { "lat": 35.6840082, "lon": 139.7628075 },
+    { "lat": 35.6841316, "lon": 139.7628456 },
+    { "lat": 35.6848024, "lon": 139.7630190 },
+    { "lat": 35.6848437, "lon": 139.7630287 },
+    { "lat": 35.6848526, "lon": 139.7629889 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "network": "都営地下鉄",
+    "operator": "東京都交通局",
+    "operator:en": "Bureau of Transportation, Tokyo Metropolitan Government",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 661300620,
+  "bounds": {
+    "minlat": 35.6843649,
+    "minlon": 139.7648485,
+    "maxlat": 35.6849633,
+    "maxlon": 139.7675438
+  },
+  "geometry": [
+    { "lat": 35.6849554, "lon": 139.7648485 },
+    { "lat": 35.6849633, "lon": 139.7648756 },
+    { "lat": 35.6849598, "lon": 139.7648958 },
+    { "lat": 35.6848406, "lon": 139.7654421 },
+    { "lat": 35.6845094, "lon": 139.7669597 },
+    { "lat": 35.6844180, "lon": 139.7673785 },
+    { "lat": 35.6843854, "lon": 139.7675255 },
+    { "lat": 35.6843649, "lon": 139.7675438 }
+  ],
+  "tags": {
+    "bench": "no",
+    "layer": "-3",
+    "level": "-2",
+    "lit": "yes",
+    "network": "東京メトロ",
+    "operator": "東京地下鉄",
+    "operator:en": "Bureau of Transportation, Tokyo Metropolitan Government",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "3",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661300621,
+  "bounds": {
+    "minlat": 35.6843564,
+    "minlon": 139.7648485,
+    "maxlat": 35.6849554,
+    "maxlon": 139.7675438
+  },
+  "geometry": [
+    { "lat": 35.6849554, "lon": 139.7648485 },
+    { "lat": 35.6849328, "lon": 139.7648659 },
+    { "lat": 35.6849271, "lon": 139.7648852 },
+    { "lat": 35.6848106, "lon": 139.7654320 },
+    { "lat": 35.6844822, "lon": 139.7669489 },
+    { "lat": 35.6843888, "lon": 139.7673706 },
+    { "lat": 35.6843564, "lon": 139.7675167 },
+    { "lat": 35.6843649, "lon": 139.7675438 }
+  ],
+  "tags": {
+    "bench": "no",
+    "layer": "-3",
+    "level": "-2",
+    "lit": "yes",
+    "network": "東京メトロ",
+    "operator": "東京地下鉄",
+    "operator:en": "Bureau of Transportation, Tokyo Metropolitan Government",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "4",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661481947,
+  "bounds": {
+    "minlat": 35.6741089,
+    "minlon": 139.7598563,
+    "maxlat": 35.6748229,
+    "maxlon": 139.7608768
+  },
+  "geometry": [
+    { "lat": 35.6748229, "lon": 139.7598563 },
+    { "lat": 35.6747660, "lon": 139.7599357 },
+    { "lat": 35.6741089, "lon": 139.7608768 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-3",
+    "level": "-3",
+    "lit": "yes",
+    "name": "日比谷",
+    "name:en": "Hibiya",
+    "name:es": "Hibiya",
+    "network": "東京メトロ有楽町線",
+    "operator": "東京地下鉄",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661481949,
+  "bounds": {
+    "minlat": 35.6740386,
+    "minlon": 139.7597631,
+    "maxlat": 35.6747563,
+    "maxlon": 139.7607892
+  },
+  "geometry": [
+    { "lat": 35.6747563, "lon": 139.7597631 },
+    { "lat": 35.6746938, "lon": 139.7598581 },
+    { "lat": 35.6740386, "lon": 139.7607892 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-3",
+    "level": "-3",
+    "lit": "yes",
+    "name": "日比谷",
+    "name:en": "Hibiya",
+    "name:es": "Hibiya",
+    "network": "東京メトロ日比谷線",
+    "operator": "東京地下鉄",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661537205,
+  "bounds": {
+    "minlat": 35.6733058,
+    "minlon": 139.7579307,
+    "maxlat": 35.6747009,
+    "maxlon": 139.7593305
+  },
+  "geometry": [
+    { "lat": 35.6746780, "lon": 139.7592800 },
+    { "lat": 35.6746518, "lon": 139.7593305 },
+    { "lat": 35.6742880, "lon": 139.7590124 },
+    { "lat": 35.6734917, "lon": 139.7581954 },
+    { "lat": 35.6733058, "lon": 139.7580083 },
+    { "lat": 35.6733324, "lon": 139.7579669 },
+    { "lat": 35.6733546, "lon": 139.7579307 },
+    { "lat": 35.6737647, "lon": 139.7583146 },
+    { "lat": 35.6744601, "lon": 139.7590294 },
+    { "lat": 35.6747009, "lon": 139.7592507 },
+    { "lat": 35.6746780, "lon": 139.7592800 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "network": "東京メトロ千代田線",
+    "operator": "東京メトロ",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "3;4",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661575514,
+  "bounds": {
+    "minlat": 35.6758942,
+    "minlon": 139.7600476,
+    "maxlat": 35.6772778,
+    "maxlon": 139.7605759
+  },
+  "geometry": [
+    { "lat": 35.6772778, "lon": 139.7605426 },
+    { "lat": 35.6759017, "lon": 139.7600476 },
+    { "lat": 35.6758942, "lon": 139.7600845 },
+    { "lat": 35.6772679, "lon": 139.7605759 },
+    { "lat": 35.6772778, "lon": 139.7605426 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "日比谷",
+    "name:en": "Hibiya",
+    "name:es": "Hibiya",
+    "network": "都営地下鉄三田線",
+    "operator": "東京都交通局",
+    "public_transport": "platform",
+    "railway": "platform",
+    "railway:track_ref": "B2F",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661575519,
+  "bounds": {
+    "minlat": 35.6759017,
+    "minlon": 139.7600069,
+    "maxlat": 35.6772877,
+    "maxlon": 139.7605426
+  },
+  "geometry": [
+    { "lat": 35.6759017, "lon": 139.7600476 },
+    { "lat": 35.6759095, "lon": 139.7600069 },
+    { "lat": 35.6772877, "lon": 139.7605022 },
+    { "lat": 35.6772778, "lon": 139.7605426 },
+    { "lat": 35.6759017, "lon": 139.7600476 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "日比谷",
+    "name:en": "Hibiya",
+    "name:es": "Hibiya",
+    "network": "都営地下鉄三田線",
+    "operator": "東京都交通局",
+    "public_transport": "platform",
+    "railway": "platform",
+    "railway:track_ref": "B2F",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 661599594,
+  "bounds": {
+    "minlat": 35.6757396,
+    "minlon": 139.7610641,
+    "maxlat": 35.6762161,
+    "maxlon": 139.7631335
+  },
+  "geometry": [
+    { "lat": 35.6757396, "lon": 139.7631335 },
+    { "lat": 35.6757648, "lon": 139.7631126 },
+    { "lat": 35.6758172, "lon": 139.7628776 },
+    { "lat": 35.6762161, "lon": 139.7610891 },
+    { "lat": 35.6762111, "lon": 139.7610641 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "highway": "footway",
+    "indoor": "yes",
+    "layer": "-3",
+    "level": "-3",
+    "lit": "yes",
+    "name": "東京メトロ有楽町線 有楽町駅",
+    "name:en": "Yurakucho",
+    "name:es": "Yurakucho",
+    "network": "東京メトロ有楽町線",
+    "operator": "東京地下鉄",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 661599596,
+  "bounds": {
+    "minlat": 35.6757272,
+    "minlon": 139.7610635,
+    "maxlat": 35.6762111,
+    "maxlon": 139.7631335
+  },
+  "geometry": [
+    { "lat": 35.6757396, "lon": 139.7631335 },
+    { "lat": 35.6757272, "lon": 139.7630974 },
+    { "lat": 35.6757804, "lon": 139.7628659 },
+    { "lat": 35.6761914, "lon": 139.7610793 },
+    { "lat": 35.6762068, "lon": 139.7610635 },
+    { "lat": 35.6762111, "lon": 139.7610641 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "highway": "footway",
+    "indoor": "yes",
+    "layer": "-3",
+    "level": "-3",
+    "lit": "yes",
+    "name": "東京メトロ有楽町線 有楽町駅",
+    "name:en": "Yurakucho",
+    "name:es": "Yurakucho",
+    "network": "東京メトロ有楽町線",
+    "operator": "東京地下鉄",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 661610697,
+  "bounds": {
+    "minlat": 35.6814482,
+    "minlon": 139.7648521,
+    "maxlat": 35.6823794,
+    "maxlon": 139.7650039
+  },
+  "geometry": [
+    { "lat": 35.6814482, "lon": 139.7648890 },
+    { "lat": 35.6814526, "lon": 139.7648631 },
+    { "lat": 35.6814545, "lon": 139.7648521 },
+    { "lat": 35.6823794, "lon": 139.7649681 },
+    { "lat": 35.6823784, "lon": 139.7650039 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "東京",
+    "name:en": "Tokyo",
+    "name:es": "Tokio",
+    "network": "東京メトロ丸ノ内線",
+    "operator": "東京地下鉄",
+    "public_transport": "platform",
+    "railway": "platform_edge",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 661610698,
+  "bounds": {
+    "minlat": 35.6814482,
+    "minlon": 139.7648890,
+    "maxlat": 35.6823784,
+    "maxlon": 139.7650428
+  },
+  "geometry": [
+    { "lat": 35.6814482, "lon": 139.7648890 },
+    { "lat": 35.6814528, "lon": 139.7649202 },
+    { "lat": 35.6814538, "lon": 139.7649268 },
+    { "lat": 35.6823764, "lon": 139.7650428 },
+    { "lat": 35.6823784, "lon": 139.7650039 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "東京",
+    "name:en": "Tokyo",
+    "name:es": "Tokio",
+    "network": "東京メトロ丸ノ内線",
+    "operator": "東京地下鉄",
+    "public_transport": "platform",
+    "railway": "platform_edge",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 663031656,
+  "bounds": {
+    "minlat": 35.6794101,
+    "minlon": 139.7613543,
+    "maxlat": 35.6813169,
+    "maxlon": 139.7620526
+  },
+  "geometry": [
+    { "lat": 35.6813102, "lon": 139.7620100 },
+    { "lat": 35.6813169, "lon": 139.7619661 },
+    { "lat": 35.6812905, "lon": 139.7619582 },
+    { "lat": 35.6795084, "lon": 139.7613729 },
+    { "lat": 35.6794281, "lon": 139.7613543 },
+    { "lat": 35.6794158, "lon": 139.7613900 },
+    { "lat": 35.6794101, "lon": 139.7614352 },
+    { "lat": 35.6794921, "lon": 139.7614553 },
+    { "lat": 35.6812742, "lon": 139.7620433 },
+    { "lat": 35.6812975, "lon": 139.7620526 },
+    { "lat": 35.6813102, "lon": 139.7620100 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "indoor": "yes",
+    "lit": "yes",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1;2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 666708962,
+  "bounds": {
+    "minlat": 35.6846124,
+    "minlon": 139.7716202,
+    "maxlat": 35.6852012,
+    "maxlon": 139.7746548
+  },
+  "geometry": [
+    { "lat": 35.6846124, "lon": 139.7746548 },
+    { "lat": 35.6846364, "lon": 139.7746488 },
+    { "lat": 35.6848527, "lon": 139.7736813 },
+    { "lat": 35.6849823, "lon": 139.7730844 },
+    { "lat": 35.6849914, "lon": 139.7730425 },
+    { "lat": 35.6852012, "lon": 139.7716817 },
+    { "lat": 35.6851890, "lon": 139.7716202 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-5",
+    "level": "-5",
+    "lit": "yes",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "4",
+    "subway": "yes",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 666708967,
+  "bounds": {
+    "minlat": 35.6845981,
+    "minlon": 139.7716202,
+    "maxlat": 35.6851890,
+    "maxlon": 139.7746548
+  },
+  "geometry": [
+    { "lat": 35.6846124, "lon": 139.7746548 },
+    { "lat": 35.6845981, "lon": 139.7746272 },
+    { "lat": 35.6847276, "lon": 139.7740172 },
+    { "lat": 35.6848028, "lon": 139.7736633 },
+    { "lat": 35.6849294, "lon": 139.7730663 },
+    { "lat": 35.6849384, "lon": 139.7730240 },
+    { "lat": 35.6851472, "lon": 139.7716594 },
+    { "lat": 35.6851890, "lon": 139.7716202 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-5",
+    "level": "-5",
+    "lit": "yes",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "3",
+    "subway": "yes",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 669739091,
+  "bounds": {
+    "minlat": 35.6726975,
+    "minlon": 139.7624721,
+    "maxlat": 35.6729867,
+    "maxlon": 139.7637668
+  },
+  "geometry": [
+    { "lat": 35.6727276, "lon": 139.7624721 },
+    { "lat": 35.6726975, "lon": 139.7624802 },
+    { "lat": 35.6728487, "lon": 139.7634639 },
+    { "lat": 35.6729486, "lon": 139.7637668 },
+    { "lat": 35.6729867, "lon": 139.7637579 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "銀座",
+    "name:en": "Ginza",
+    "name:es": "Ginza",
+    "network": "丸ノ内線",
+    "operator": "東京メト",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "3",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 669739092,
+  "bounds": {
+    "minlat": 35.6727276,
+    "minlon": 139.7624601,
+    "maxlat": 35.6730156,
+    "maxlon": 139.7637579
+  },
+  "geometry": [
+    { "lat": 35.6727276, "lon": 139.7624721 },
+    { "lat": 35.6727570, "lon": 139.7624601 },
+    { "lat": 35.6729407, "lon": 139.7634516 },
+    { "lat": 35.6730156, "lon": 139.7637475 },
+    { "lat": 35.6729867, "lon": 139.7637579 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "銀座",
+    "name:en": "Ginza",
+    "name:es": "Ginza",
+    "network": "丸ノ内線",
+    "operator": "東京メト",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "4",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 669739093,
+  "bounds": {
+    "minlat": 35.6712401,
+    "minlon": 139.7631418,
+    "maxlat": 35.6725779,
+    "maxlon": 139.7649670
+  },
+  "geometry": [
+    { "lat": 35.6725764, "lon": 139.7631418 },
+    { "lat": 35.6725779, "lon": 139.7631600 },
+    { "lat": 35.6720737, "lon": 139.7638774 },
+    { "lat": 35.6718176, "lon": 139.7642341 },
+    { "lat": 35.6717746, "lon": 139.7642940 },
+    { "lat": 35.6717117, "lon": 139.7643768 },
+    { "lat": 35.6715155, "lon": 139.7646303 },
+    { "lat": 35.6712601, "lon": 139.7649619 },
+    { "lat": 35.6712401, "lon": 139.7649670 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-3",
+    "level": "-3",
+    "lit": "yes",
+    "name": "銀座",
+    "name:en": "Ginza",
+    "name:es": "Ginza",
+    "network": "日比谷線",
+    "operator": "東京メトロ",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "5",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 669739094,
+  "bounds": {
+    "minlat": 35.6712401,
+    "minlon": 139.7631416,
+    "maxlat": 35.6725764,
+    "maxlon": 139.7649670
+  },
+  "geometry": [
+    { "lat": 35.6725764, "lon": 139.7631418 },
+    { "lat": 35.6725612, "lon": 139.7631416 },
+    { "lat": 35.6720585, "lon": 139.7638585 },
+    { "lat": 35.6718021, "lon": 139.7642148 },
+    { "lat": 35.6717579, "lon": 139.7642763 },
+    { "lat": 35.6716958, "lon": 139.7643579 },
+    { "lat": 35.6714986, "lon": 139.7646117 },
+    { "lat": 35.6712412, "lon": 139.7649446 },
+    { "lat": 35.6712401, "lon": 139.7649670 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-3",
+    "level": "-3",
+    "lit": "yes",
+    "name": "銀座",
+    "name:en": "Ginza",
+    "name:es": "Ginza",
+    "network": "日比谷線",
+    "operator": "東京メト",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "6",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 669742702,
+  "bounds": {
+    "minlat": 35.6711163,
+    "minlon": 139.7649211,
+    "maxlat": 35.6716411,
+    "maxlon": 139.7654700
+  },
+  "geometry": [
+    { "lat": 35.6716338, "lon": 139.7654700 },
+    { "lat": 35.6716411, "lon": 139.7654359 },
+    { "lat": 35.6714990, "lon": 139.7652860 },
+    { "lat": 35.6712816, "lon": 139.7650679 },
+    { "lat": 35.6712442, "lon": 139.7650294 },
+    { "lat": 35.6711389, "lon": 139.7649211 },
+    { "lat": 35.6711163, "lon": 139.7649372 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "銀座",
+    "name:en": "Ginza",
+    "name:es": "Ginza",
+    "network": "銀座線",
+    "operator": "東京メト",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 669742704,
+  "bounds": {
+    "minlat": 35.6711117,
+    "minlon": 139.7649372,
+    "maxlat": 35.6716338,
+    "maxlon": 139.7654845
+  },
+  "geometry": [
+    { "lat": 35.6716338, "lon": 139.7654700 },
+    { "lat": 35.6716119, "lon": 139.7654845 },
+    { "lat": 35.6714677, "lon": 139.7653406 },
+    { "lat": 35.6712529, "lon": 139.7651192 },
+    { "lat": 35.6712146, "lon": 139.7650798 },
+    { "lat": 35.6711117, "lon": 139.7649743 },
+    { "lat": 35.6711163, "lon": 139.7649372 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "銀座",
+    "name:en": "Ginza",
+    "name:es": "Ginza",
+    "network": "銀座線",
+    "operator": "東京メト",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 670592422,
+  "bounds": {
+    "minlat": 35.6703771,
+    "minlon": 139.7724965,
+    "maxlat": 35.6709360,
+    "maxlon": 139.7739319
+  },
+  "geometry": [
+    { "lat": 35.6703771, "lon": 139.7739319 },
+    { "lat": 35.6703818, "lon": 139.7739197 },
+    { "lat": 35.6704007, "lon": 139.7738712 },
+    { "lat": 35.6706536, "lon": 139.7732217 },
+    { "lat": 35.6709360, "lon": 139.7724965 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "name": "新富町",
+    "name:en": "Shintomicho",
+    "name:es": "Shintomicho",
+    "network": "有楽町線",
+    "operator": "東京地下鉄",
+    "operator:en": "Tokyo Metro",
+    "operator:ja": "東京地下鉄",
+    "operator:ja_rm": "Tōkyō Chikatetsu",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 671121860,
+  "bounds": {
+    "minlat": 35.6854518,
+    "minlon": 139.7632441,
+    "maxlat": 35.6873746,
+    "maxlon": 139.7638353
+  },
+  "geometry": [
+    { "lat": 35.6873698, "lon": 139.7638101 },
+    { "lat": 35.6873746, "lon": 139.7637808 },
+    { "lat": 35.6870657, "lon": 139.7636707 },
+    { "lat": 35.6867104, "lon": 139.7635772 },
+    { "lat": 35.6862686, "lon": 139.7634485 },
+    { "lat": 35.6859915, "lon": 139.7633818 },
+    { "lat": 35.6854683, "lon": 139.7632441 },
+    { "lat": 35.6854594, "lon": 139.7632765 },
+    { "lat": 35.6854518, "lon": 139.7633174 },
+    { "lat": 35.6859771, "lon": 139.7634627 },
+    { "lat": 35.6862485, "lon": 139.7635414 },
+    { "lat": 35.6866899, "lon": 139.7636654 },
+    { "lat": 35.6870502, "lon": 139.7637559 },
+    { "lat": 35.6873595, "lon": 139.7638353 },
+    { "lat": 35.6873698, "lon": 139.7638101 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-2",
+    "lit": "yes",
+    "network": "東京メトロ",
+    "operator": "東京地下鉄",
+    "operator:en": "Bureau of Transportation, Tokyo Metropolitan Government",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "5;6",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 672046063,
+  "bounds": {
+    "minlat": 35.6694244,
+    "minlon": 139.7669425,
+    "maxlat": 35.6702467,
+    "maxlon": 139.7677437
+  },
+  "geometry": [
+    { "lat": 35.6694244, "lon": 139.7669425 },
+    { "lat": 35.6696303, "lon": 139.7671496 },
+    { "lat": 35.6698273, "lon": 139.7673477 },
+    { "lat": 35.6702467, "lon": 139.7677437 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-1",
+    "lit": "yes",
+    "name": "東銀座",
+    "name:en": "Higashi-Ginza",
+    "name:es": "Higashi-Ginza",
+    "network": "銀座線",
+    "operator": "東京メト",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 672046065,
+  "bounds": {
+    "minlat": 35.6695028,
+    "minlon": 139.7668415,
+    "maxlat": 35.6703289,
+    "maxlon": 139.7676169
+  },
+  "geometry": [
+    { "lat": 35.6695028, "lon": 139.7668415 },
+    { "lat": 35.6697197, "lon": 139.7670621 },
+    { "lat": 35.6699102, "lon": 139.7672559 },
+    { "lat": 35.6703289, "lon": 139.7676169 }
+  ],
+  "tags": {
+    "bench": "yes",
+    "layer": "-2",
+    "level": "-1",
+    "lit": "yes",
+    "name": "東銀座",
+    "name:en": "Higashi-Ginza",
+    "name:es": "Higashi-Ginza",
+    "network": "銀座線",
+    "operator": "東京メト",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 676259327,
+  "bounds": {
+    "minlat": 35.6736577,
+    "minlon": 139.7661439,
+    "maxlat": 35.6749744,
+    "maxlon": 139.7680357
+  },
+  "geometry": [
+    { "lat": 35.6749490, "lon": 139.7661439 },
+    { "lat": 35.6749744, "lon": 139.7661706 },
+    { "lat": 35.6747198, "lon": 139.7665384 },
+    { "lat": 35.6737607, "lon": 139.7679237 },
+    { "lat": 35.6736832, "lon": 139.7680357 },
+    { "lat": 35.6736577, "lon": 139.7680089 },
+    { "lat": 35.6737353, "lon": 139.7678967 },
+    { "lat": 35.6738061, "lon": 139.7677942 },
+    { "lat": 35.6746953, "lon": 139.7665102 },
+    { "lat": 35.6747671, "lon": 139.7664066 },
+    { "lat": 35.6749490, "lon": 139.7661439 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "bin": "no",
+    "departures_board": "timetable",
+    "indoor": "area",
+    "layer": "-4",
+    "level": "-3",
+    "lit": "yes",
+    "name": "First Platform",
+    "network": "東京メトロ",
+    "operator": "Tokyo Metro",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "1",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tactile_paving": "yes",
+    "tunnel": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 676292764,
+  "bounds": {
+    "minlat": 35.6736549,
+    "minlon": 139.7661520,
+    "maxlat": 35.6749716,
+    "maxlon": 139.7680438
+  },
+  "geometry": [
+    { "lat": 35.6749462, "lon": 139.7661520 },
+    { "lat": 35.6749716, "lon": 139.7661787 },
+    { "lat": 35.6747922, "lon": 139.7664378 },
+    { "lat": 35.6747108, "lon": 139.7665554 },
+    { "lat": 35.6738326, "lon": 139.7678236 },
+    { "lat": 35.6737518, "lon": 139.7679406 },
+    { "lat": 35.6736804, "lon": 139.7680438 },
+    { "lat": 35.6736549, "lon": 139.7680170 },
+    { "lat": 35.6737260, "lon": 139.7679143 },
+    { "lat": 35.6746855, "lon": 139.7665286 },
+    { "lat": 35.6749462, "lon": 139.7661520 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "bin": "no",
+    "departures_board": "timetable",
+    "indoor": "area",
+    "layer": "-5",
+    "level": "-4",
+    "lit": "yes",
+    "name": "Second Platform",
+    "network": "東京メトロ",
+    "operator": "Tokyo Metro",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "2",
+    "subway": "yes",
+    "surface": "asphalt",
+    "tunnel": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 682970623,
+  "bounds": {
+    "minlat": 35.6774515,
+    "minlon": 139.7641802,
+    "maxlat": 35.6779162,
+    "maxlon": 139.7663355
+  },
+  "geometry": [
+    { "lat": 35.6779162, "lon": 139.7641864 },
+    { "lat": 35.6779114, "lon": 139.7641849 },
+    { "lat": 35.6778996, "lon": 139.7641812 },
+    { "lat": 35.6778962, "lon": 139.7641802 },
+    { "lat": 35.6777799, "lon": 139.7647283 },
+    { "lat": 35.6777209, "lon": 139.7650066 },
+    { "lat": 35.6776420, "lon": 139.7654016 },
+    { "lat": 35.6775607, "lon": 139.7657923 },
+    { "lat": 35.6775177, "lon": 139.7660034 },
+    { "lat": 35.6774617, "lon": 139.7662780 },
+    { "lat": 35.6774515, "lon": 139.7663281 },
+    { "lat": 35.6774552, "lon": 139.7663296 },
+    { "lat": 35.6774644, "lon": 139.7663333 },
+    { "lat": 35.6774697, "lon": 139.7663355 },
+    { "lat": 35.6775363, "lon": 139.7660106 },
+    { "lat": 35.6776648, "lon": 139.7654104 },
+    { "lat": 35.6777409, "lon": 139.7650134 },
+    { "lat": 35.6777999, "lon": 139.7647351 },
+    { "lat": 35.6779162, "lon": 139.7641864 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "bin": "no",
+    "indoor": "area",
+    "level": "-4",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "京葉1;京葉2",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 682970624,
+  "bounds": {
+    "minlat": 35.6773582,
+    "minlon": 139.7641581,
+    "maxlat": 35.6778313,
+    "maxlon": 139.7663037
+  },
+  "geometry": [
+    { "lat": 35.6778313, "lon": 139.7641644 },
+    { "lat": 35.6778270, "lon": 139.7641631 },
+    { "lat": 35.6778157, "lon": 139.7641595 },
+    { "lat": 35.6778113, "lon": 139.7641581 },
+    { "lat": 35.6776961, "lon": 139.7647012 },
+    { "lat": 35.6776373, "lon": 139.7649783 },
+    { "lat": 35.6775545, "lon": 139.7653699 },
+    { "lat": 35.6774711, "lon": 139.7657611 },
+    { "lat": 35.6774272, "lon": 139.7659679 },
+    { "lat": 35.6773582, "lon": 139.7662928 },
+    { "lat": 35.6773630, "lon": 139.7662947 },
+    { "lat": 35.6773797, "lon": 139.7663010 },
+    { "lat": 35.6773867, "lon": 139.7663037 },
+    { "lat": 35.6774545, "lon": 139.7659760 },
+    { "lat": 35.6774963, "lon": 139.7657718 },
+    { "lat": 35.6775763, "lon": 139.7653777 },
+    { "lat": 35.6776610, "lon": 139.7649814 },
+    { "lat": 35.6778313, "lon": 139.7641644 }
+  ],
+  "tags": {
+    "area": "yes",
+    "indoor": "area",
+    "level": "-4",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "京葉3;京葉4",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 759432999,
+  "bounds": {
+    "minlat": 35.6808869,
+    "minlon": 139.7646807,
+    "maxlat": 35.6830081,
+    "maxlon": 139.7667014
+  },
+  "geometry": [
+    { "lat": 35.6809109, "lon": 139.7646807 },
+    { "lat": 35.6809066, "lon": 139.7646871 },
+    { "lat": 35.6808915, "lon": 139.7647095 },
+    { "lat": 35.6808869, "lon": 139.7647163 },
+    { "lat": 35.6816008, "lon": 139.7653495 },
+    { "lat": 35.6818574, "lon": 139.7655877 },
+    { "lat": 35.6829909, "lon": 139.7667014 },
+    { "lat": 35.6829940, "lon": 139.7666951 },
+    { "lat": 35.6830051, "lon": 139.7666725 },
+    { "lat": 35.6830081, "lon": 139.7666663 },
+    { "lat": 35.6818182, "lon": 139.7654722 },
+    { "lat": 35.6817363, "lon": 139.7654004 },
+    { "lat": 35.6815631, "lon": 139.7652519 },
+    { "lat": 35.6813765, "lon": 139.7650889 },
+    { "lat": 35.6810847, "lon": 139.7648325 },
+    { "lat": 35.6809109, "lon": 139.7646807 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "covered": "yes",
+    "departures_board": "realtime",
+    "indoor": "area",
+    "level": "-5",
+    "note": "東京駅総武地下3・4番線ホーム",
+    "note:en": "Tokyo Station Sobu Underground Platforms 3 & 4 (B5)",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "総武3;総武4",
+    "train": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 759433000,
+  "bounds": {
+    "minlat": 35.6808313,
+    "minlon": 139.7647600,
+    "maxlat": 35.6829631,
+    "maxlon": 139.7667702
+  },
+  "geometry": [
+    { "lat": 35.6808503, "lon": 139.7647600 },
+    { "lat": 35.6808470, "lon": 139.7647649 },
+    { "lat": 35.6808352, "lon": 139.7647821 },
+    { "lat": 35.6808313, "lon": 139.7647879 },
+    { "lat": 35.6818925, "lon": 139.7657658 },
+    { "lat": 35.6829402, "lon": 139.7667702 },
+    { "lat": 35.6829427, "lon": 139.7667666 },
+    { "lat": 35.6829604, "lon": 139.7667403 },
+    { "lat": 35.6829631, "lon": 139.7667364 },
+    { "lat": 35.6820273, "lon": 139.7658167 },
+    { "lat": 35.6817918, "lon": 139.7655905 },
+    { "lat": 35.6808503, "lon": 139.7647600 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "bin": "no",
+    "covered": "yes",
+    "indoor": "area",
+    "level": "-5",
+    "note": "東京駅総武地下1・2番線ホーム",
+    "note:en": "Tokyo Station Sobu Underground Platforms 1 & 2 (B5)",
+    "public_transport": "platform",
+    "railway": "platform",
+    "ref": "総武1;総武2",
+    "train": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1051198004,
+  "bounds": {
+    "minlat": 35.6847804,
+    "minlon": 139.7705297,
+    "maxlat": 35.6849000,
+    "maxlon": 139.7706279
+  },
+  "geometry": [
+    { "lat": 35.6849000, "lon": 139.7705503 },
+    { "lat": 35.6848876, "lon": 139.7705789 },
+    { "lat": 35.6848576, "lon": 139.7706107 },
+    { "lat": 35.6848230, "lon": 139.7706270 },
+    { "lat": 35.6847966, "lon": 139.7706279 },
+    { "lat": 35.6847874, "lon": 139.7706175 },
+    { "lat": 35.6847804, "lon": 139.7705857 },
+    { "lat": 35.6847986, "lon": 139.7705640 },
+    { "lat": 35.6848306, "lon": 139.7705428 },
+    { "lat": 35.6848523, "lon": 139.7705297 },
+    { "lat": 35.6848835, "lon": 139.7705370 },
+    { "lat": 35.6849000, "lon": 139.7705503 }
+  ],
+  "tags": {
+    "natural": "water",
+    "water": "pond"
+  }
+},
+{
+  "type": "way",
+  "id": 1071262132,
+  "bounds": {
+    "minlat": 35.6835968,
+    "minlon": 139.7581742,
+    "maxlat": 35.6839122,
+    "maxlon": 139.7583676
+  },
+  "geometry": [
+    { "lat": 35.6839122, "lon": 139.7582916 },
+    { "lat": 35.6839018, "lon": 139.7583291 },
+    { "lat": 35.6838907, "lon": 139.7583676 },
+    { "lat": 35.6835968, "lon": 139.7582542 },
+    { "lat": 35.6836064, "lon": 139.7582173 },
+    { "lat": 35.6836177, "lon": 139.7581742 },
+    { "lat": 35.6839122, "lon": 139.7582916 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1447149812,
+  "bounds": {
+    "minlat": 35.6732306,
+    "minlon": 139.7723677,
+    "maxlat": 35.6734784,
+    "maxlon": 139.7727571
+  },
+  "geometry": [
+    { "lat": 35.6734784, "lon": 139.7724333 },
+    { "lat": 35.6734496, "lon": 139.7724216 },
+    { "lat": 35.6733847, "lon": 139.7723949 },
+    { "lat": 35.6733312, "lon": 139.7723730 },
+    { "lat": 35.6733182, "lon": 139.7723677 },
+    { "lat": 35.6732306, "lon": 139.7726914 },
+    { "lat": 35.6732363, "lon": 139.7726938 },
+    { "lat": 35.6732894, "lon": 139.7727155 },
+    { "lat": 35.6733608, "lon": 139.7727448 },
+    { "lat": 35.6733907, "lon": 139.7727571 },
+    { "lat": 35.6734784, "lon": 139.7724333 }
+  ],
+  "tags": {
+    "bridge:structure": "beam",
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1447149823,
+  "bounds": {
+    "minlat": 35.6737725,
+    "minlon": 139.7723472,
+    "maxlat": 35.6739151,
+    "maxlon": 139.7727665
+  },
+  "geometry": [
+    { "lat": 35.6739151, "lon": 139.7723481 },
+    { "lat": 35.6739072, "lon": 139.7723477 },
+    { "lat": 35.6738983, "lon": 139.7723472 },
+    { "lat": 35.6738837, "lon": 139.7727476 },
+    { "lat": 35.6737731, "lon": 139.7727415 },
+    { "lat": 35.6737728, "lon": 139.7727512 },
+    { "lat": 35.6737725, "lon": 139.7727594 },
+    { "lat": 35.6738999, "lon": 139.7727665 },
+    { "lat": 35.6739151, "lon": 139.7723481 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge",
+    "material": "metal"
+  }
+}
+
+  ]
+}

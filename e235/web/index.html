@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>山手線E235系 11両編成</title>
+<meta name="claude:search" content="Interactive 3D model of a Yamanote Line E235 series 11-car commuter train. Orbit around it, jump to the cab front, bogies, pantograph, gangway, saloon or driver's desk, pick any of the 11 cars, open the doors, lower the pantographs, show one car on its own, take the body shell off, walk through the saloon, run the train and switch between day, dusk and night. Synthesised running sound. Drive it from Tokyo to Yurakucho on the real track alignment, automatically or by hand. Full-screen WebGL railway model viewer in green and black.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--g:#80c241;--ink:#f3f6f1;--dim:#b9c2b8;--k:#0b0d0c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--k);color:var(--ink);font:15px/1.5 "M PLUS 1","Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#v{position:relative;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+header{position:absolute;left:0;right:0;top:0;padding:18px 20px 44px;pointer-events:none;text-shadow:0 1px 3px #000c;background:linear-gradient(#000000a6,#0000)}
+h1{margin:0;font-weight:800;font-size:clamp(20px,3.2vw,32px);line-height:1.1}
+#who{margin:.35em 0 0;font-size:14px;max-width:34em}
+footer{background:var(--k);padding:10px max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));border-top:4px solid var(--g);display:grid;gap:10px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+button{flex:none;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:6px;background:#1d211f;color:var(--ink);font:600 14px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+button:hover{background:#2b312d}button:focus-visible{outline:3px solid #fff;outline-offset:-3px}button[aria-pressed=true]{background:var(--g);color:#0c1407}
+#cars button{flex:1 1 0;padding:6px 4px;min-width:62px;border-radius:3px;line-height:1.25;font-size:15px;font-weight:800}#cars small{display:block;font-weight:400;font-size:13px}
+#cars button:first-child{border-radius:14px 3px 3px 4px}#cars button:last-child{border-radius:3px 14px 4px 3px}
+.sep{flex:none;width:1px;background:#39403b;margin:6px 4px}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;background:var(--k);text-align:center;transition:opacity .5s}#bar{width:min(70vw,360px);height:8px;background:#252a27;border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--g)}
+#top{position:absolute;right:max(12px,env(safe-area-inset-right));top:14px;display:flex;gap:8px}#top button{background:#0b0d0ccc}#wide[aria-pressed=true]{color:var(--ink)}#top #snd[aria-pressed=true]{background:var(--g)}#snd{display:flex;align-items:center;gap:6px;padding:0 12px}#snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#snd .w,#snd[aria-pressed=true] .x{display:none}#snd[aria-pressed=true] .w{display:inline}body.wide footer,body.wide header{display:none}
+@media(max-width:600px){#top{top:auto;bottom:12px}}
+.go{background:var(--g);color:#0c1407}.go:hover{background:#95d356}.go:disabled{background:#33452a;color:var(--ink)}.r,#drive,#hud,#osm{display:none}body.route .r{display:block}body.route :is(.go,.nr){display:none}body.route #drive{display:flex}
+#hud{position:absolute;left:0;right:0;bottom:0;padding:34px 20px 14px;pointer-events:none;background:linear-gradient(#0000,#000000b8);text-shadow:0 1px 3px #000c;gap:4px 16px;grid-template-columns:auto 1fr auto;align-items:end}body.route #hud{display:grid}body.other #line{visibility:hidden}
+#hud b{font-size:44px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}#hud b small{font-size:15px;font-weight:600;margin-left:4px}#st{font-weight:800;font-size:18px}#rest{font-variant-numeric:tabular-nums}
+#line{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}#line i{height:6px;border-radius:3px;background:#ffffff4d;overflow:hidden}#gf{display:block;height:100%;width:0;background:var(--g)}
+#osm{position:absolute;right:20px;top:66px;font-size:12px;color:#fff;text-shadow:0 1px 3px #000}body.route #osm{display:block}#nt{flex:none;min-width:60px;display:grid;place-content:center;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;border:2px solid #39403b;border-radius:6px}.eb{background:#a3271f}.eb:hover{background:#bd3329}
+body.route.wide #hud{display:grid;padding-right:140px}
+@media(max-width:600px){body.route #cars{display:none}body.route #top{bottom:auto;top:14px}#snd span{display:none}#hud{padding:30px 14px 10px}#hud b{font-size:36px}#osm{right:12px}body.route #who{display:none}}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style></head><body>
+<div id="v"><canvas id="c" tabindex="0" aria-label="E235系の3Dモデル。ドラッグで回転、ホイールで拡大"></canvas>
+<header><h1>山手線 E235系</h1><p id="who">トウ01編成 11両</p></header>
+<a id="osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">地図 © OpenStreetMap contributors</a>
+<div id="hud"><b><span id="kmh">0</span><small>km/h</small></b><span id="st" role="status"></span><span id="rest"></span><div id="line"><span>東京</span><i><span id="gf"></span></i><span>有楽町</span></div></div>
+<div id="top"><button id="snd" aria-pressed="false" aria-label="走行音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>音</span></button><button id="wide" aria-pressed="false">画面を広く</button></div>
+<div id="load"><b id="msg">編成を組成しています</b><div id="bar"><i></i></div><span id="pct">0 MB</span></div></div>
+<footer><div class="row" id="drive" aria-label="運転"><button data-d="auto">自動運転</button><button data-d="down">ブレーキ</button><output id="nt">自動</output><button data-d="up">加速</button><button data-d="n">惰行</button><button data-d="eb" class="eb">非常</button><button data-d="reset">はじめから</button><button data-d="quit">走行をやめる</button></div><div class="row" id="cars" aria-label="号車を選ぶ"></div><div class="row" id="ctl"></div></footer>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/jsm/"}}</script>
+<script type="module" src="viewer.js"></script>
+</body></html>

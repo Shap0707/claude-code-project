@@ -1,0 +1,5 @@
+const T=await import('./three/three.module.js').catch(()=>null), e=__e235, L=e.route, out=[]; const W=L.W;
+for(const P of L.ST.parts) for(const h of P.holes){ const s=(h.a+h.b)/2,t=(h.t0+h.t1)/2,w=P.C.at(s),x=w.x-w.dz*t,z=w.z+w.dx*t; const hit=[];
+ W.traverse(m=>{ if(!m.isMesh||m.isInstancedMesh||!m.geometry.index||/shop/.test(m.material.map?.image?.src||"")||m.material.colorWrite===false)return; const g=m.geometry,p=g.attributes.position.array,ix=g.index.array; for(let i=0;i<ix.length;i+=3){const a=ix[i]*3,b=ix[i+1]*3,c=ix[i+2]*3,ax=p[a],az=p[a+2],bx=p[b],bz=p[b+2],cx=p[c],cz=p[c+2]; const d=(bx-ax)*(cz-az)-(cx-ax)*(bz-az); if(Math.abs(d)<1e-6)continue; const u=((x-ax)*(cz-az)-(cx-ax)*(z-az))/d,v=((bx-ax)*(z-az)-(x-ax)*(bz-az))/d; if(u>=0&&v>=0&&u+v<=1){const y=p[a+1]+u*(p[b+1]-p[a+1])+v*(p[c+1]-p[a+1]); if(y<1.05&&y>-2.6)hit.push([Object.keys(L.M||{}).find(k=>L.M[k]===m.material)||m.material.color.getHexString()+(m.material.map?m.material.map.image?.src?.split('/').pop():''),+y.toFixed(2)]);}}});
+ out.push([+x.toFixed(1),+z.toFixed(1),JSON.stringify(hit).slice(0,400)]);}
+return out

@@ -1,0 +1,5 @@
+const E=__e235,T=E.trains,out=[];await new Promise(r=>{const f=()=>E.shops?r():setTimeout(f,200);f()});
+const V=[['auto',9,3],['ahead',20,150],['ahead',40,400],['pass',25,200],['cab',40,400],['cabin',40,400],['wheel',30,300],['k',38,350],['t',30,300],['t',60,600],['s',12,50],['s',45,500],['chase',50,500]];
+for(const [m,c,d] of V){E.clk=c;E.run.auto=true;E.run.phase='run';E.a.dist=E.route.sT+d;E.a.speed=15;E.pose();if(['cab','cabin'].includes(m)){E.shot('home');E.go(m,true)}else E.shot(m);E.touch();E.frame(0);E.touch();E.frame(0);const a=[E.tris,E.calls];let by={};for(const k in T.parts)for(const p of T.parts[k])if(p.n&&p.e){const q=k.replace(/^g:/,'gear.').replace(/[!~].*/,'')+'.'+p.l;by[q]=(by[q]||0)+p.n*p.tri}
+T.W.visible=false;E.touch();E.frame(0);const b=[E.tris,E.calls];T.W.visible=true;const top=Object.entries(by).sort((x,y)=>y[1]-x[1]).slice(0,7).map(([k,v])=>k+' '+(v/1e3|0)+'k').join(', ');out.push(`${m}@${d} t${c}: all ${(a[0]/1e6).toFixed(2)}M ${a[1]} calls | before ${(b[0]/1e6).toFixed(2)}M ${b[1]} | trains ${((a[0]-b[0])/1e6).toFixed(2)}M ${a[1]-b[1]} | ${top}`)}
+return out.join('\n');

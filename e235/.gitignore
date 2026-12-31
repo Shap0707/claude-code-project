@@ -1,0 +1,21 @@
+# build output: made by the programs in src/ and tools/
+/out/
+/web2/
+/比較/
+/並走スクショ/
+/完成品/*
+!/完成品/はじめに.txt
+*.blend
+*.blend1
+*.glb
+*.usdz
+*.mp4
+*.zip
+# caches, packages, private files
+__pycache__/
+*.pyc
+node_modules/
+.env*
+*.pem
+*.key
+*.log
