@@ -6,6 +6,10 @@ from shapely.geometry import Polygon,LineString,Point,MultiPolygon,box
 from shapely.ops import unary_union,polygonize,linemerge
 from shapely import affinity
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E=json.load(open(R+'/data/tokyo_yurakucho_osm.json'))['elements']; TR=json.load(open(R+'/data/tokyo_yurakucho_trees.json'))['elements']
+# with XB=... the run goes on to Shimbashi: more map, written to a file of its own that route_join.py puts behind the first part
+EXT=int(os.environ.get('XB',0)); OUT=os.environ.get('OUT',R+'/web/route.json')
+if EXT:
+    have={(e['type'],e['id']) for e in E}; X=json.load(open(R+'/data/yurakucho_shimbashi_osm.json'))['elements']; E+=[e for e in X if (e['type'],e['id']) not in have and e.get('tags',{}).get('natural')!='tree']; TR=[e for e in X if e['type']=='node' and e['tags'].get('natural')=='tree']
 LA,LO=35.6780,139.7655; en=lambda p:np.array([(p['lon']-LO)*111320*math.cos(math.radians(LA)),(p['lat']-LA)*110940])
 T5=np.array((100.3,359.9)); Y3=np.array((-220.7,-339.2)); G=-6.8                      # stop positions on tracks 5 and 3
 U=(Y3-T5)/np.linalg.norm(Y3-T5); W=np.array((U[1],-U[0])); C=(T5+Y3)/2
@@ -36,7 +40,7 @@ def smooth(p,sig):
     k=min(int(sig*3),len(p)-1)
     if k<2: return p
     w=np.exp(-.5*(np.arange(-k,k+1)/sig)**2); w/=w.sum(); a=2*p[0]-p[k:0:-1]; b=2*p[-1]-p[-2:-k-2:-1]; q=np.r_[a,p,b]; return np.c_[np.convolve(q[:,0],w,'valid'),np.convolve(q[:,1],w,'valid')]
-XA,XB=-900,900
+XA,XB=-900,EXT or 900
 def clip(p): m=(p[:,0]>XA)&(p[:,0]<XB); return p[m]
 P=[]; name=lambda e:e['tags'].get('name','')
 for nm,k in (('山手線','y'),('京浜東北線','k'),('東海道本線','t'),('東北本線','t'),('東海道新幹線','s'),('東北新幹線','s'),('中央本線','c')):
@@ -49,6 +53,7 @@ main=min((p for p in P if p[0]=='y'),key=lambda p:np.min(np.hypot(*(p[1]-np.arra
 M=resamp(main[1],2.0); main[1]=M; ds=np.r_[0,np.cumsum(np.hypot(*np.diff(M,axis=0).T))]; at=lambda q:float(ds[np.argmin(np.hypot(*(M-q).T))])
 def stop(e): d=e-C; return at(np.array((d@U,d@W)))
 sT,sY=stop(T5),stop(Y3)-14;                                    # the mapped platform at Yurakucho ends 14 m before the nose would, so the train stops that much earlier
+sS=at(np.array((1435.,0.))) if EXT else 0
 inner=min((p for p in P if p[0]=='y'),key=lambda p:abs(np.median(p[1][:,1])-np.median(M[:,1]))); inner[0]='i'
 # the map is a few decimetres noisy: keep neighbouring main tracks at least 3.8 m from ours
 def lateral(q):
@@ -81,20 +86,20 @@ for e in E:
     t=e.get('tags',{}); 
     if not(t.get('railway')=='platform' or t.get('public_transport')=='platform') or lay(t)<0: continue
     ref=t.get('ref','')
-    if '京葉' in ref or '総武' in ref or e['id'] in(663031656,12200185,211240833): continue
+    if '京葉' in ref or '総武' in ref or e['id'] in(663031656,12200185,211240833,275929293,473362762,548908723): continue
     if ref=='1;2' and e['type']=='way' and lay(t)<1: continue
     ch=ref=='1;2' and e['type']=='relation'
     for q in polys(e):
         q=q.buffer(.9 if not ch else .4,join_style=2).difference(nc if ch else near).buffer(-.05).buffer(.05); q=max(q.geoms,key=lambda g:g.area) if hasattr(q,'geoms') else q
         if q.area<200: continue
         if ref in('5;6','3;4','1;2') and not ch:                                             # an 11-car train is 220 m long: the platform has to reach past both ends of it
-            s_=sT if q.centroid.x<0 else sY; sl=slices(q)
+            s_=sT if q.centroid.x<0 else sY if q.centroid.x<900 else sS; sl=slices(q)
             for e_,(cx_,cz_,hw_) in((-1,sl[0]),(1,sl[-1])):
                 s0_,lt=at(np.array((cx_,cz_))),lateral(np.array((cx_,cz_)))[0]; s1_=s_+e_*115
                 if (s1_-s0_)*e_>0:
                     c_=[M[int(np.clip(v/2,0,len(M)-1))]+lateral(M[int(np.clip(v/2,0,len(M)-1))])[1]*lt for v in np.arange(s0_-e_*6,s1_+e_*.1,e_*2.)]; q=q.union(LineString(c_).buffer(max(hw_,2.6)+.6,cap_style=2))
             q=q.difference(near).buffer(-.05).buffer(.05); q=max(q.geoms,key=lambda g:g.area) if hasattr(q,'geoms') else q
-        q=q.simplify(.05); PU.append((q,ch)); st='Y' if q.centroid.x>0 else 'T'; band=q.buffer(-.80).difference(q.buffer(-1.10)); cope=q.difference(q.buffer(-.32)); plat.append(dict(yb=[ring0(g) for g in (band.geoms if hasattr(band,'geoms') else [band])],wb=[ring0(g) for g in (cope.geoms if hasattr(cope,'geoms') else [cope])],r=ref,st=st,y=7.6 if ch else 0,sh=ref in('14;15','16;17','18;19','20;21','22;23'),p=[round(v,2) for c in q.exterior.coords[:-1] for v in c],a=[v for s in slices(q) for v in s])); print('platform',st,ref,'len %.0f'%(q.bounds[2]-q.bounds[0]),'width',max(s[2] for s in slices(q))*2)
+        q=q.simplify(.05); PU.append((q,ch)); st='S' if q.centroid.x>900 else 'Y' if q.centroid.x>0 else 'T'; band=q.buffer(-.80).difference(q.buffer(-1.10)); cope=q.difference(q.buffer(-.32)); plat.append(dict(yb=[ring0(g) for g in (band.geoms if hasattr(band,'geoms') else [band])],wb=[ring0(g) for g in (cope.geoms if hasattr(cope,'geoms') else [cope])],r=ref,st=st,y=7.6 if ch else 0,sh=ref in('14;15','16;17','18;19','20;21','22;23'),p=[round(v,2) for c in q.exterior.coords[:-1] for v in c],a=[v for s in slices(q) for v in s])); print('platform',st,ref,'len %.0f'%(q.bounds[2]-q.bounds[0]),'width',max(s[2] for s in slices(q))*2)
 # ---------- viaducts: 0 = Yamanote ... Tokaido, 1 = Shinkansen (climbs to 1.9 m above the others towards Yurakucho), 2 = Chuo ----------
 from shapely.geometry.polygon import orient
 SREF=('14;15','16;17','18;19','20;21','22;23'); alls=[main]+P; S_=unary_union([l for p,l in zip(alls,allr) if p[0]=='s']); K_=unary_union([l for p,l in zip(alls,allr) if p[0] in 'yikt'])
@@ -108,10 +113,10 @@ ring=lambda q:[[round(v,2) for c in r.coords[:-1] for v in c] for r in [q.exteri
 def slabs(g,k): return [dict(k=k,p=ring(q)) for x in range(XA-40,XB+40,20) for q in ls(g.intersection(box(x,-900,x+20,900))) if q.area>.4]
 slab=slabs(deck1,0)+slabs(deck2,1)+slabs(chuo,2)
 WD=dict(primary=20,secondary=18,tertiary=12,residential=7,unclassified=8,service=4.5,pedestrian=9,trunk=22,primary_link=6,secondary_link=6,living_street=6)
-cross=[]
+cross=[]; UNDER=('外堀通り','烏森通り') if EXT else ()                                # mapped as tunnels, in fact streets under the bridges
 for e in E:
     t=e.get('tags',{}); k=t.get('highway')
-    if e['type']=='way' and k in('primary','secondary','tertiary','trunk','unclassified','residential') and lay(t)<=0 and t.get('tunnel')in(None,'building_passage'):
+    if e['type']=='way' and k in('primary','secondary','tertiary','trunk','unclassified','residential') and lay(t)<=0 and (t.get('tunnel')in(None,'building_passage') or EXT and t.get('name') in UNDER):
         g=LineString([f(p) for p in e['geometry']]); n=num(t.get('lanes')); w=(n*3.2+7 if n else WD[k]+4)
         if g.intersection(deck).length>4: cross.append(g.buffer(w/2,cap_style=2))
 gap=unary_union(cross).buffer(3).buffer(-3).intersection(deck) if cross else Polygon(); gap=unary_union([q for q in ls(gap) if q.area>80 and (q.bounds[2]-q.bounds[0])<130]); print('street openings',[(round(q.centroid.x),round(q.area)) for q in ls(gap)])
@@ -170,7 +175,7 @@ for e in E:
             if not q.is_valid: q=q.buffer(0)
             for q in ls(q):
                 if q.is_empty or q.area<14: continue
-                (parts if 'building:part' in t else big).append([q,h,lv,nm,t,num(t.get('min_height')) or 0])
+                (parts if 'building:part' in t else big).append([q,h,lv,nm,{**t,'_i':e['id']} if EXT else t,num(t.get('min_height')) or 0])
 pu=unary_union([p[0] for p in parts if p[1]]); D2=deck.buffer(-1.0)
 for src,isp in((big,0),(parts,1)):
     for q,h,lv,nm,t,mn in src:
@@ -200,12 +205,12 @@ for src,isp in((big,0),(parts,1)):
             h=14.6; dm=[g for g in ls(q.buffer(-11.5)) if g.area>4]; dome=[[round(g.centroid.x,1),round(g.centroid.y,1)] for g in sorted(dm,key=lambda g:-g.area)[:6]]; print('station cores',dome,[round(g.area) for g in dm])
             for i,(o_,z0,z1) in enumerate(((1.0,14.6,16.4),(2.0,16.4,18.0),(3.4,18.0,19.4),(5.2,19.4,20.4))):
                 for g in ls(q.buffer(-o_).simplify(.3)): g.area>8 and B.append(dict(p=ring(g),h=z1,b=z0,k='slate',t=.5))
-        B.append(dict(p=ring(q),h=round(h,1),b=round(mn,1),k=k,t=round(float(rnd.random()),3),**({'n':nm} if nm in('ガラス棟','東京駅丸の内駅舎','東京交通会館','読売会館','グランルーフ') else {}))); seen+=est
+        B.append(dict(p=ring(q),h=round(h,1),b=round(mn,1),k=k,t=round(float(rnd.random()),3),**({'i':t['_i']} if EXT else {}),**({'n':nm} if nm in('ガラス棟','東京駅丸の内駅舎','東京交通会館','読売会館','グランルーフ') else {}))); seen+=est
 # ---------- streets, trees ----------
 rd=[]
 for e in E:
     t=e.get('tags',{}); k=t.get('highway')
-    if e['type']!='way' or k not in WD or lay(t)>1 or lay(t)<0 or t.get('tunnel') or t.get('area')=='yes' or t.get('indoor'): continue
+    if e['type']!='way' or k not in WD or lay(t)>1 or (lay(t)<0 or t.get('tunnel')) and t.get('name') not in UNDER or t.get('area')=='yes' or t.get('indoor'): continue
     g=LineString([f(p) for p in e['geometry']]).simplify(.4); 
     if corr.distance(g)>420: continue
     n=num(t.get('lanes')); one=t.get('oneway')=='yes'; w=(n*3.2+1 if n else WD[k]*(.55 if one else 1)); rd.append(dict(w=round(w,1),k=0 if k in('service','pedestrian','living_street') else 1,l=lay(t),p=[round(v,1) for c in g.coords for v in c]))
@@ -218,7 +223,7 @@ for n in range(1,12):
 fl=lambda p,s=1:[round(float(v),3) for q in p[::s] for v in q]
 i0=max(0,int((sT-420)/2)); M2=M[i0:]; off=ds[i0]
 o=dict(G=G,dome=dome,sT=round(sT-off,3),sY=round(sY-off,3),main=fl(M2),step=round(float(ds[-1]/(len(M)-1)),7),paths=[dict(k=k,p=fl(p,2) if len(p)%2 else fl(np.r_[p[::2],p[-1:]])) for k,p in P],plat=plat,slab=slab,wall=walls,gap=[ring(q) for q in ls(gap)],portal=portal,b=B,road=rd,tree=tree,doors=sorted(dr))
-json.dump(o,open(R+'/web/route.json','w'),separators=(',',':'),ensure_ascii=False); print('buildings',len(B),'height estimated',seen,'roads',len(rd),'trees',len(tree)//2,'paths',[(p['k'],len(p['p'])//2) for p in o['paths'] if p['k']!='j'],'bytes',os.path.getsize(R+'/web/route.json'))
+json.dump(o,open(OUT,'w'),separators=(',',':'),ensure_ascii=False); print('buildings',len(B),'height estimated',seen,'roads',len(rd),'trees',len(tree)//2,'paths',[(p['k'],len(p['p'])//2) for p in o['paths'] if p['k']!='j'],'bytes',os.path.getsize(OUT))
 # clearances
 for p,l in zip(P,allr[1:]):
     if p[0] in 'ik': 
