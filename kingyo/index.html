@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>縁日の金魚すくい</title>
+<meta name="claude:search" content="夏祭りの夜の屋台で遊ぶ金魚すくいゲーム。木枠の水槽を真上から見て、ポイを水に沈め、そっと金魚の下に寄せてすくい、紙が破れる前にお椀へ運んで60秒の得点を競う。紅白の屋根の屋台と、線画の和金・琉金・出目金が出てくる。Japanese festival goldfish scooping arcade game (kingyo sukui) with a paper scoop that tears.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Potta+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{--red:#cb3d39;--deep:#8f2430;--ink:#43303f;--paper:#fffaf0;--water:#41b2cb;--pale:#cdeef2;--night:#493e55;--cream:#fff0d2;--brush:"Potta One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--night);color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+canvas{display:block}
+#cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+body.play #cv{cursor:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* HUD */
+#hud{position:fixed;inset:18px 0 auto;height:74px;padding:4px 16px;display:flex;justify-content:space-between;align-items:center;color:var(--cream);pointer-events:none;transition:opacity .3s}
+body.title #hud{opacity:0;visibility:hidden}
+#hud button{pointer-events:auto;width:44px;height:44px;border-radius:50%;background:#315d7c;display:inline-grid;place-items:center;padding:0;margin-left:6px}
+#hud button:focus-visible{outline-color:#fff}
+#hud svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#score{font:400 30px/1 var(--brush);font-variant-numeric:tabular-nums}
+#left{display:flex;gap:5px;align-items:center;margin-top:7px}
+#left i{width:19px;height:19px;border-radius:50%;border:4px solid var(--ring);background:var(--cream)}
+#left i.gone{background:none;opacity:.4}
+#bar{width:58px;height:10px;border-radius:5px;background:#2c2438;overflow:hidden;margin-left:4px}
+#bar b{display:block;height:100%;background:var(--cream);transform-origin:0 50%}
+#lamp{position:absolute;left:50%;top:-18px;width:74px;height:92px;margin-left:-37px;transform-origin:50% 0}
+#lamp svg{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+#time{position:absolute;inset:18px 0 14px;display:grid;place-items:center;font:400 27px/1 var(--brush);color:#b43a35}
+#lamp.hurry{animation:beat .5s infinite alternate}
+@keyframes beat{to{transform:scale(1.12)}}
+
+/* title */
+#stall{position:fixed;inset:0;z-index:2;pointer-events:none;background:var(--night) url(img/stall.png) no-repeat top center;background-size:max(100vw,min(142vw,107vh)) auto;transform-origin:50% 42vh;transition:transform .75s cubic-bezier(.5,0,.8,.4),opacity .35s .4s,visibility 0s .75s}
+body:not(.title) #stall{transform:scale(2.6);opacity:0;visibility:hidden}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.sheet{position:fixed;inset:0;display:grid;place-items:safe center;padding:16px;overflow-y:auto;z-index:3}
+#title{align-items:safe end;pointer-events:none}
+.card{background:var(--paper);border-radius:22px;padding:20px;width:100%;max-width:600px;pointer-events:auto;border:3px solid #4a3339;box-shadow:0 8px 0 rgba(35,22,40,.45)}
+#title .card{margin-bottom:clamp(0px,1vh,10px)}
+#pause,#result{background:rgba(33,30,62,.7)}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+label{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding:10px;border-radius:14px;cursor:pointer;line-height:1.3;font-size:14px}
+label input{position:absolute;opacity:0;width:1px;height:1px}
+label:has(:checked){background:var(--pale)}
+label:has(:focus-visible){outline:3px solid var(--ink)}
+label em{grid-row:span 2;width:58px;height:76px;display:grid;justify-items:center;padding-top:15px;font:400 16px/1 var(--brush);background:var(--poi) top center/auto 90px no-repeat;color:var(--ink)}
+label b{font-size:16px}
+ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;font-size:15px;line-height:1.4}
+li{counter-increment:n;display:flex;gap:8px}
+li::before{content:counter(n);font:400 17px/1.25 var(--brush);color:var(--red)}
+.tip{margin:10px 0 0;font-size:14px;line-height:1.45}
+.go{font:400 24px/1 var(--brush);background:var(--red);color:#fff;border-radius:16px;padding:15px 24px;width:100%;margin-top:14px;box-shadow:0 5px 0 var(--deep)}
+.go:disabled{background:#a9939a;box-shadow:0 5px 0 #7f6c74;cursor:progress}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
+.sub{background:var(--pale);border-radius:14px;padding:10px 18px;font-weight:700;width:100%;margin-top:12px}
+h2{font:400 34px/1.05 var(--brush);margin:0}
+
+/* result */
+#result .card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);padding:0;overflow:hidden;max-width:660px}
+#bag{width:100%;height:100%;min-height:370px;background:#2a2f58}
+#sum{padding:22px 20px 20px}
+#pts{font:400 clamp(42px,9vw,58px)/1 var(--brush);color:var(--red);margin:10px 0 2px;font-variant-numeric:tabular-nums}
+#best{margin:0;font-size:14px}
+#list{list-style:none;margin:14px 0 0;padding:0;display:block;font-size:16px}
+#list li{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;padding:3px 0}
+#list li::before{content:none}
+#list canvas{width:62px;height:34px;background:var(--water);border-radius:10px}
+#list b{font:400 18px/1 var(--brush)}
+@media(max-width:560px){
+ #title .card{padding:14px}
+ label{grid-template-columns:1fr;justify-items:center;text-align:center;padding:8px 4px;font-size:13px}
+ label em{grid-row:auto}
+ ol{font-size:14.5px;gap:1px;margin-top:8px;grid-template-columns:1fr}.tip{font-size:13px;margin-top:8px}
+ .go{margin-top:10px;font-size:22px}
+ #result .card{grid-template-columns:1fr}
+ #bag{min-height:0;height:220px}
+ #sum{padding:16px}
+ #pts{margin-top:6px}
+ #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;margin-top:10px}
+ #list li{grid-template-columns:44px 1fr auto;gap:6px;font-size:14px}#list canvas{width:44px;height:24px;border-radius:7px}#list b{font-size:16px}
+}
+@media(min-width:900px){
+ #title .card{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:center;padding:16px 22px}
+ #title fieldset{grid-row:span 3;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #title label{grid-template-columns:1fr;justify-items:center;text-align:center;padding:8px 4px}
+ #title label em{grid-row:auto}
+ #title ol{margin:0}
+}
+@media(max-height:560px){.tip{display:none!important}#title .card{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){#stall,#lamp.hurry{animation:none;transition:none}}
+</style>
+</head>
+<body class="title">
+<canvas id="cv" tabindex="0" aria-label="金魚の水槽。マウスか指、または矢印キーとスペースキーで操作"></canvas>
+
+<div id="hud">
+  <div>
+    <div id="score">0</div>
+    <div id="left" role="img" aria-label="残りのポイ"><i></i><i></i><i></i><div id="bar"><b></b></div></div>
+  </div>
+  <div id="lamp">
+    <svg viewBox="0 0 74 92"><path d="M37 0v12" stroke="#3a2c3c" stroke-width="4"/><rect x="5" y="15" width="64" height="66" rx="28" fill="#f1573f" stroke="#6e2a30" stroke-width="2.5"/><path d="M8 31q29 8 58 0M6 47q31 8 62 0M8 64q29 8 58 0" fill="none" stroke="#c23c33" stroke-width="2"/><ellipse cx="37" cy="48" rx="24" ry="25" fill="#ffe9c4"/><rect x="21" y="9" width="32" height="9" rx="2" fill="#4a3339"/><rect x="21" y="78" width="32" height="9" rx="2" fill="#4a3339"/></svg>
+    <div id="time">60</div>
+  </div>
+  <div>
+    <button id="mute" aria-label="音を切り替える"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path id="wave" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path id="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button><button id="stop" aria-label="一時停止"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>
+</div>
+
+<div id="stall"></div><h1>金魚すくい</h1>
+
+<div class="sheet" id="title">
+  <form class="card" id="setup">
+    <fieldset id="grades"><legend>ポイを選ぶ</legend></fieldset>
+    <ol>
+      <li>押すと、ポイが水に沈む</li>
+      <li>沈めたまま、金魚の下へ</li>
+      <li>離すと、すくい上げる</li>
+      <li>お椀まで運ぶと得点</li>
+    </ol>
+    <p class="tip">急に動かすと紙が弱り、金魚も逃げる。まん中に穴があいても、ふち寄りならまだすくえる。</p>
+    <button class="go" id="start" disabled>準備中…</button>
+  </form>
+</div>
+
+<div class="sheet" id="pause" hidden><div class="card" style="max-width:340px;text-align:center">
+  <h2>ひとやすみ</h2>
+  <button class="go" id="resume">つづける</button>
+  <button class="sub" id="quit">やめて最初にもどる</button>
+</div></div>
+
+<div class="sheet" id="result" hidden><div class="card">
+  <canvas id="bag" role="img" aria-label="すくった金魚が入った袋"></canvas>
+  <div id="sum">
+    <h2 id="rank"></h2>
+    <div id="pts"></div>
+    <p id="best"></p>
+    <ul id="list"></ul>
+    <button class="go" id="again">もう一回</button>
+    <button class="sub" id="back">ポイを選びなおす</button>
+  </div>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('cv'),g=cv.getContext('2d'),TAU=Math.PI*2;
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t;
+const turnTo=(a,b)=>{let d=(b-a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const yen=n=>Math.round(n).toLocaleString('ja-JP');
+
+/* ---------- 金魚とポイの設定 ---------- */
+// w = 紙にかかる重さ, nerve = 臆病さ, spd = ふだんの速さ
+const KINDS={
+ aka:   {name:'赤和金',  pt:100, w:.12,len:48, wid:12,z:.33,spd:52,nerve:1},
+ sarasa:{name:'紅白',    pt:150, w:.14,len:48, wid:12,z:.34,spd:56,nerve:1.1},
+ ryukin:{name:'琉金',    pt:250, w:.21,len:52, wid:17,z:.39,spd:42,nerve:.9},
+ deme:  {name:'黒出目金',pt:300, w:.26,len:52, wid:16,z:.38,spd:34,nerve:.75},
+ kin:   {name:'金色',    pt:800, w:.14,len:48, wid:12,z:.34,spd:98,nerve:1.7,glint:1},
+ nushi: {name:'ヌシ',    pt:1500,w:.6, len:108,wid:34,z:.82,spd:38,nerve:.6}
+};
+const GRADES={
+ 4:{no:'4号',feel:'厚い紙',hurt:.72,mul:1,  col:'yellow',ring:'#f6c040'},
+ 5:{no:'5号',feel:'ふつう',hurt:1,  mul:1.5,col:'pink',  ring:'#ee6384'},
+ 6:{no:'6号',feel:'薄い紙',hurt:1.45,mul:2, col:'purple',ring:'#a478e0'}
+};
+const HOLED=.38; // 紙の残りがこれを切ると、まん中に穴があく
+
+/* ---------- 画像 ---------- */
+// 金魚は1コマ正方形×4の横並び・頭が右。ポイは256×400で輪の中心が(128,128)・持ち手が下。
+const IMG={};
+const FILES=['water','tank','bowl','bag','ripple','splash',...Object.keys(KINDS).map(k=>'fish_'+k),...Object.values(GRADES).flatMap(v=>['intact','partial','torn'].map(t=>`poi_${v.col}_${t}`))];
+const loadAll=tell=>{let n=0;return Promise.all(FILES.map(f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IMG[f]=i;tell(++n/FILES.length);ok()};i.onerror=()=>no(f);i.src=`img/${f}.png`})))};
+const SHADE={};
+function shades(){for(const k in KINDS){const i=IMG['fish_'+k],c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.drawImage(i,0,0,512,128);x.globalCompositeOperation='source-in';x.fillStyle='#0a3550';x.fillRect(0,0,512,128);SHADE[k]=c}}
+
+const RANKS=[[0,'また来てね'],[1,'見習い'],[900,'縁日の常連'],[2200,'すくい上手'],[4000,'金魚名人'],[6500,'伝説のすくい師']];
+const ROUND=60;
+
+/* ---------- 保存 ---------- */
+let saved={best:{},grade:5,mute:false};
+try{saved={...saved,...JSON.parse(localStorage.getItem('kingyo')||'{}')}}catch{}
+const keep=()=>{try{localStorage.setItem('kingyo',JSON.stringify(saved))}catch{}};
+
+/* ---------- 状態 ---------- */
+let W=0,H=0,D=1,S=1,R=50,tank={x:0,y:0,w:1,h:1},bowl={x:0,y:0,r:60},bg,pat;
+let phase='title',grade=5,score=0,time=ROUND,left=3,lead=0,ending=0,caught={},clock=0,nextGold=14,nushiCame=false;
+let fish=[],inBowl=[],fx=[],pops=[];
+const poi={x:0,y:0,z:1,v:0,dur:1,held:[],mode:'air',holed:false,t:0,turn:.95};
+const hand={x:0,y:0,want:false,touch:false,id:null,keys:{}};
+
+/* ---------- 音 ---------- */
+let ac,out,noiseBuf,beatNo=0,beatAt=0;
+const audioOn=()=>{
+ if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);
+  noiseBuf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch{ac=null;return}}
+ out.gain.value=saved.mute?0:.8;ac.resume?.().catch(()=>{})};
+function tone(f0,f1,len,vol,type='sine',at=0,wob=0){if(!ac)return;const t=Math.max(ac.currentTime,at||0),o=ac.createOscillator(),a=ac.createGain();o.type=type;
+ o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);
+ if(wob){const l=ac.createOscillator(),m=ac.createGain();l.frequency.value=6;m.gain.value=wob;l.connect(m).connect(o.frequency);l.start(t);l.stop(t+len)}
+ a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(vol,t+.012);a.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(a).connect(out);o.start(t);o.stop(t+len+.02)}
+function hiss(freq,q,len,vol,type='bandpass',at=0){if(!ac)return;const t=Math.max(ac.currentTime,at||0),s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=noiseBuf;f.type=type;f.frequency.value=freq;f.Q.value=q;
+ a.gain.setValueAtTime(vol,t);a.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(f).connect(a).connect(out);s.start(t,Math.random()*.5);s.stop(t+len)}
+const sfx={
+ dip(){hiss(700,.8,.22,.22);tone(320,140,.16,.12)},
+ lift(){hiss(1500,.7,.28,.16);tone(220,420,.14,.08)},
+ plop(n){tone(420,980,.1,.22);hiss(900,1,.18,.14);for(let i=0;i<=Math.min(n,4);i++)tone([784,880,1047,1175,1319][i],[784,880,1047,1175,1319][i],.5,.09,'triangle',ac?ac.currentTime+.07+i*.08:0)},
+ rare(){[1047,1319,1568,2093].forEach((f,i)=>tone(f,f,.5,.09,'triangle',ac?ac.currentTime+i*.07:0))},
+ rip(){hiss(3600,.6,.06,.3,'highpass');hiss(2200,.8,.16,.16)},
+ tear(){hiss(3200,.6,.09,.4,'highpass');hiss(1800,.8,.3,.24);tone(260,90,.3,.14)},
+ tick(){tone(1200,1100,.05,.08,'square')},
+ gong(){[0,.16].forEach(d=>{tone(110,60,.4,.45,'sine',ac?ac.currentTime+d:0)});tone(880,870,1,.07,'triangle')}
+};
+// お囃子：ヨナ抜きの笛と、太鼓・鉦
+const FUE='A4 A4 B4 A4 G4 E4 D4 -  E4 G4 A4 B4 A4 -  -  -  D5 D5 B4 A4 B4 A4 G4 E4 D4 E4 G4 E4 D4 -  -  -'.split(/\s+/);
+const NOTE={D4:587,E4:659,G4:784,A4:880,B4:988,D5:1175};
+function hayashi(){if(!ac||phase!=='play'||saved.mute){beatAt=0;return}
+ if(!beatAt)beatAt=ac.currentTime+.08;
+ while(beatAt<ac.currentTime+.3){const i=beatNo%32,s=time<10?.155:.19,n=FUE[i],k=i%8;
+  if(NOTE[n])tone(NOTE[n],NOTE[n]*.995,s*(FUE[(i+1)%32]==='-'?2.6:1.05),.035,'triangle',beatAt,7);
+  if(k===0||k===3||k===4)tone(105,58,.2,.24,'sine',beatAt);
+  if(k===2||k===6||k===7)hiss(1700,3,.05,.09,'bandpass',beatAt);
+  if(k%2===0)tone(3100,3080,k===0?.16:.06,.012,'square',beatAt);
+  beatAt+=s;beatNo++}}
+setInterval(hayashi,100);
+
+/* ---------- 部品を描く ---------- */
+function drawFish(c,key,x,y,ang,sc,ph,shade,flip=1){const im=shade?SHADE[key]:IMG['fish_'+key],s=im.height,z=KINDS[key].z*sc*256,f=Math.floor(ph/TAU*4)&3;
+ c.save();c.translate(x,y);c.scale(flip,1);c.rotate(ang);c.drawImage(im,f*s,0,s,s,-z/2,-z/2,z,z);c.restore()}
+const CRACKS=Array.from({length:8},(_,i)=>{let a=i*2.4+.5,r=.1+(i%3)*.12;const p=[[Math.cos(a)*r,Math.sin(a)*r]];for(let j=0;j<4;j++){a+=((i*7+j*5)%5-2)*.16;r=Math.min(.8,r+.13+((i+j)%3)*.035);p.push([Math.cos(a)*r,Math.sin(a)*r])}return p});
+function drawPoi(c,x,y,r,o){const z=r*1.04/117.5,st=o.mode==='torn'?'torn':o.holed?'partial':'intact';
+ c.save();c.translate(x,y);c.rotate(o.turn-Math.PI/2);
+ if(st==='intact'){const n=Math.round(clamp((.92-o.dur)/(.92-HOLED),0,1)*8);c.drawImage(IMG[`poi_${GRADES[grade].col}_intact`],-128*z,-128*z,256*z,400*z);
+  if(n){c.strokeStyle='rgba(120,112,104,.75)';c.lineWidth=Math.max(1,r*.022);c.lineJoin='round';c.beginPath();for(let i=0;i<n;i++)CRACKS[i].forEach(([a,b],j)=>j?c.lineTo(a*r,b*r):c.moveTo(a*r,b*r));c.stroke()}}
+ else c.drawImage(IMG[`poi_${GRADES[grade].col}_${st}`],-128*z,-128*z,256*z,400*z);
+ c.restore()}
+
+/* ---------- 舞台 ---------- */
+const box=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
+function layer(fn){const c=document.createElement('canvas');c.width=W*D;c.height=H*D;const x=c.getContext('2d');x.scale(D,D);fn(x);return c}
+function resize(){
+ const old={...tank},oS=S;W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;
+ const m=W<600?8:24,rim=W<600?12:20,top=100+rim;let w=W-2*(m+rim),h=Math.max(160,H-top-m-rim);w=Math.min(w,h*2.05);
+ tank={x:(W-w)/2,y:top,w,h};S=clamp(Math.sqrt(w*h)/620,.72,1.5);R=54*S;
+ bowl={r:68*S,x:tank.x+w-78*S,y:tank.y+h-78*S};
+ for(const f of fish){f.x=tank.x+(f.x-old.x)/old.w*w;f.y=tank.y+(f.y-old.y)/old.h*h}
+ poi.x=clamp(poi.x,0,W);poi.y=clamp(poi.y,0,H);
+ for(const f of poi.held){f.dx*=S/oS;f.dy*=S/oS}
+ pat=g.createPattern(IMG.water,'repeat');
+ bg=layer(c=>{
+  // 夜の地面の板
+  c.fillStyle='#493e55';c.fillRect(0,0,W,H);c.strokeStyle='#5d4c65';c.lineWidth=2;for(let y=36,i=0;y<H;y+=46,i++){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);for(let x=(i%3)*170+60;x<W;x+=430){c.moveTo(x,y);c.lineTo(x,y+46)}c.stroke()}
+  // 屋根のすそ
+  const n=Math.max(8,Math.round(W/62)),u=W/n;c.lineWidth=2;for(let i=0;i<n;i++){c.fillStyle=i%2?'#fff0d2':'#df5d55';c.strokeStyle='#6b3a40';c.beginPath();c.moveTo(i*u,-4);c.lineTo(i*u,6);c.bezierCurveTo(i*u,22,(i+1)*u,22,(i+1)*u,6);c.lineTo((i+1)*u,-4);c.fill();c.stroke()}
+  // 木枠
+  const{x,y}=tank;c.fillStyle='rgba(28,18,38,.5)';box(c,x-rim+5,y-rim+11,w+rim*2,h+rim*2,24);c.fill();
+  c.fillStyle='#4a3339';box(c,x-rim-2.5,y-rim-2.5,w+rim*2+5,h+rim*2+5,24);c.fill();
+  c.fillStyle='#c99560';box(c,x-rim,y-rim,w+rim*2,h+rim*2,22);c.fill();
+  c.strokeStyle='#e2bb86';c.lineWidth=2;box(c,x-rim+3,y-rim+3,w+rim*2-6,h+rim*2-6,19);c.stroke();
+  c.fillStyle='#785139';box(c,x-6,y-6,w+12,h+12,16);c.fill();c.fillStyle='#e2bb86';box(c,x-2.5,y-2.5,w+5,h+5,13);c.fill();
+  // 水：横長はそのまま、縦長は回して使う
+  c.save();box(c,x,y,w,h,11);c.clip();const tall=h>w*1.25,iw=1232,ih=672,a=tall?h:w,b=tall?w:h,z=Math.max(a/iw,b/ih);c.translate(x+w/2,y+h/2);if(tall)c.rotate(Math.PI/2);c.drawImage(IMG.tank,24+(iw-a/z)/2,24+(ih-b/z)/2,a/z,b/z,-a/2,-b/2,a,b);c.restore();
+  c.save();box(c,x,y,w,h,11);c.clip();c.fillStyle='rgba(12,62,92,.3)';c.beginPath();c.rect(x-40,y-40,w+80,h+80);c.roundRect(x+9,y+14,w+30,h+30,16);c.fill('evenodd');c.restore()});
+}
+
+/* ---------- 金魚のうごき ---------- */
+const stock=()=>clamp(Math.round(tank.w*tank.h/(S*S*17500)),13,22);
+function addFish(k,seed){const h=rnd(0,TAU);fish.push({k,x:rnd(tank.x+R,tank.x+tank.w-R),y:rnd(tank.y+R,tank.y+tank.h-R),h,goal:h,s:0,ts:1,tw:rnd(0,2),ph:rnd(0,9),panic:0,fear:null,a:seed?1:0,life:k==='kin'?11:k==='nushi'?20:1e9})}
+const pick=()=>{const r=Math.random();return r<.52?'aka':r<.72?'sarasa':r<.87?'ryukin':'deme'};
+function scare(f,x,y,power){if(f.fear||f.panic>.25)return;const n=KINDS[f.k].nerve;f.fear={t:rnd(.03,.13)/n,h:Math.atan2(f.y-y,f.x-x)+rnd(-.5,.5),d:rnd(.3,.55)*power*Math.sqrt(n)}}
+function swim(f,dt){const k=KINDS[f.k],t=tank;
+ f.life-=dt;f.a=clamp(f.a+(f.life<0?-1:1.4)*dt,0,1);
+ if(f.fear&&(f.fear.t-=dt)<=0){f.panic=f.fear.d;f.goal=f.fear.h;f.tw=f.fear.d;f.h+=turnTo(f.h,f.goal)*.6;if(f.dash){f.h=f.goal;f.s=k.spd*S*5;f.dash=0}f.fear=null}
+ f.panic-=dt;f.tw-=dt;if(f.tw<=0){f.tw=rnd(.8,2.8);f.goal=f.h+rnd(-1.2,1.2);f.ts=rnd(.45,1.4)}
+ let vx=Math.cos(f.goal),vy=Math.sin(f.goal),near=0;const m=R*(.8+k.len/90);
+ const wall=(d,ax,ay)=>{if(d<m){const p=(1-d/m)*2.4;vx+=ax*p;vy+=ay*p;near=1}};
+ wall(f.x-t.x,1,0);wall(t.x+t.w-f.x,-1,0);wall(f.y-t.y,0,1);wall(t.y+t.h-f.y,0,-1);
+ let dx=f.x-bowl.x,dy=f.y-bowl.y,d=Math.hypot(dx,dy)||1,q=bowl.r+k.len*.7*S;if(d<q+20*S){const p=(1-(d-bowl.r)/(q+20*S-bowl.r))*3;vx+=dx/d*p;vy+=dy/d*p;near=1}
+ for(const o of fish)if(o!==f){const ax=f.x-o.x,ay=f.y-o.y,z=ax*ax+ay*ay,l=(k.len+KINDS[o.k].len)*.72*S;if(z<l*l&&z>0){const e=Math.sqrt(z);const q=(1-e/l)*1.7;vx+=ax/e*q;vy+=ay/e*q}}
+ if(poi.mode==='under'){dx=f.x-poi.x;dy=f.y-poi.y;d=Math.hypot(dx,dy)||1;
+  if(d<R*1.25){vx+=dx/d*.42*k.nerve;vy+=dy/d*.42*k.nerve}
+  const v=poi.v/R;if(v>1.9){const reach=R*(.9+.28*v*k.nerve),ahead=(dx*poi.vx+dy*poi.vy)/(d*(poi.v||1));if(d<reach&&ahead>-.2)scare(f,poi.x,poi.y,.8)}}
+ const want=Math.atan2(vy,vx);if(near)f.goal=want;
+ const lim=f.panic>0?10:2.7,tr=clamp(turnTo(f.h,want)*3.4,-lim,lim);f.h+=tr*dt;
+ const aim=k.spd*S*(f.panic>0?5.6:f.ts);f.s+=(aim-f.s)*Math.min(1,dt*(f.panic>0?11:2));
+ f.x+=Math.cos(f.h)*f.s*dt;f.y+=Math.sin(f.h)*f.s*dt;const e=k.wid*S+4;f.x=clamp(f.x,t.x+e,t.x+t.w-e);f.y=clamp(f.y,t.y+e,t.y+t.h-e);
+ dx=f.x-bowl.x;dy=f.y-bowl.y;d=Math.hypot(dx,dy)||1;q=bowl.r+k.wid*S;if(d<q){f.x=bowl.x+dx/d*q;f.y=bowl.y+dy/d*q}
+ f.ph+=dt*(5+f.s/S*.13);if(f.a<=0&&f.life<0)f.dead=1}
+
+/* ---------- ポイのうごき ---------- */
+const ring=(x,y,r)=>fx.push({im:'ripple',x,y,r,t:0});
+const splash=(x,y,r)=>fx.push({im:'splash',x,y,r,t:0,a:rnd(0,TAU)});
+const say=(txt,x,y,size=26,life=1.1,col='#cb3d39')=>pops.push({txt,x,y,size,life,col,t:0});
+function hurt(d){if(poi.mode==='torn')return;poi.dur-=d*GRADES[grade].hurt;if(poi.dur<=0)tear();else if(!poi.holed&&poi.dur<HOLED)pierce()}
+// 金魚をポイから水へ落とす
+function slip(list){for(const f of list){addFish(f.k,1);const n=fish[fish.length-1];n.x=poi.x+f.dx;n.y=poi.y+f.dy;n.h=f.rot;scare(n,poi.x,poi.y,1.2)}if(list.length)splash(poi.x,poi.y,R*1.5)}
+function pierce(){poi.holed=true;sfx.rip();const out=poi.held.filter(f=>Math.hypot(f.dx,f.dy)<R*.36);poi.held=poi.held.filter(f=>!out.includes(f));slip(out);if(!poi.held.length&&poi.mode==='carry')poi.mode='air';say('穴があいた！',poi.x,poi.y-R*1.25,26,1.1,'#43303f')}
+function tear(){const h=poi.held;poi.dur=0;poi.mode='torn';poi.t=0;poi.held=[];slip(h);if(poi.z<.5)ring(poi.x,poi.y,R*2);sfx.tear();left--;pops=pops.filter(p=>p.txt[0]!=='穴');say('破れた！',poi.x,poi.y-R*1.25,36,1.1,'#43303f');hudLeft()}
+function newPoi(){Object.assign(poi,{dur:1,mode:'air',holed:false,held:[],z:1,t:0,v:0,vx:0,vy:0})}
+function scoop(){const got=fish.filter(f=>{const d=Math.hypot(f.x-poi.x,f.y-poi.y);return f.a>.6&&d<R*(f.k==='nushi'?.6:.86)&&!(poi.holed&&d<R*.42)});
+ poi.mode='lift';sfx.lift();ring(poi.x,poi.y,R*2);if(got.length)splash(poi.x,poi.y,R*1.7);let load=.02;
+ for(const f of got){const d=Math.hypot(f.x-poi.x,f.y-poi.y)/R;load+=KINDS[f.k].w*mix(1,.5,clamp((d-.25)/.45,0,1));poi.held.push({k:f.k,dx:(f.x-poi.x)*.86,dy:(f.y-poi.y)*.86,rot:f.h,ph:f.ph,flop:rnd(.35,.6)})}
+ fish=fish.filter(f=>!got.includes(f));hurt(load)}
+function bank(){const n=poi.held.length;if(!n)return;const mul=(1+(n-1)*.5)*GRADES[grade].mul;let p=0,rare=0;
+ for(const f of poi.held){const k=KINDS[f.k];p+=k.pt;caught[f.k]=(caught[f.k]||0)+1;if(k.pt>=800)rare=1;
+  inBowl.push({k:f.k,a:rnd(0,TAU),r:rnd(.2,.62),d:Math.random()<.5?-1:1,ph:rnd(0,9),v:rnd(.5,1),t:0,fx:poi.x+f.dx,fy:poi.y+f.dy})}
+ p=Math.round(p*mul/10)*10;score+=p;poi.held=[];poi.mode='air';if(inBowl.length>16)inBowl.splice(0,inBowl.length-16);
+ splash(bowl.x,bowl.y,bowl.r*.95);rare?sfx.rare():0;sfx.plop(n);
+ say('+'+yen(p),bowl.x-10*S,bowl.y-bowl.r*1.05,rare?42:32,1.2);if(n>1)say(n+'匹どり！',bowl.x-30*S,bowl.y-bowl.r*1.7,30,1.3,'#43303f');$('score').textContent=yen(score)}
+function movePoi(dt){
+ const sp=640*S*dt,K=hand.keys;hand.x+=((K.ArrowRight|0)-(K.ArrowLeft|0))*sp*.55;hand.y+=((K.ArrowDown|0)-(K.ArrowUp|0))*sp*.55;
+ let tx=hand.x,ty=hand.y;if(hand.touch){const o=74*S;ty-=o*clamp((H-ty)/(2*o),0,1)}
+ const wet=poi.mode==='under'||poi.mode==='lift',m=R*.7;
+ if(wet){tx=clamp(tx,tank.x+m,tank.x+tank.w-m);ty=clamp(ty,tank.y+m,tank.y+tank.h-m)}else{tx=clamp(tx,0,W);ty=clamp(ty,tank.y-20,H)}
+ hand.x=clamp(hand.x,0,W);hand.y=clamp(hand.y,0,H);
+ poi.turn=mix(poi.turn,hand.touch?1.45:.95,Math.min(1,dt*6));
+ if(poi.mode==='torn'){poi.t+=dt;poi.z=Math.min(1,poi.z+dt*5);if(poi.t>1){if(left>0)newPoi();else finish()}
+  poi.x=mix(poi.x,tx,Math.min(1,dt*5));poi.y=mix(poi.y,ty,Math.min(1,dt*5));return}
+ const px=poi.x,py=poi.y,f=Math.min(1,dt*(wet?10:poi.held.length?15:26));let mx=(tx-px)*f,my=(ty-py)*f;const l=Math.hypot(mx,my),cap=R*(wet?9:60)*dt;if(l>cap){mx*=cap/l;my*=cap/l}
+ poi.x+=mx;poi.y+=my;
+ if(wet){const dx=poi.x-bowl.x,dy=poi.y-bowl.y,d=Math.hypot(dx,dy)||1,q=bowl.r+R*.72;if(d<q){poi.x=bowl.x+dx/d*q;poi.y=bowl.y+dy/d*q}}
+ const vx=(poi.x-px)/dt,vy=(poi.y-py)/dt;poi.vx=mix(poi.vx||0,vx,.35);poi.vy=mix(poi.vy||0,vy,.35);poi.v=Math.hypot(poi.vx,poi.vy);
+ const db=Math.hypot(poi.x-bowl.x,poi.y-bowl.y);
+ if(poi.mode==='air'){
+  const inside=poi.x>tank.x&&poi.x<tank.x+tank.w&&poi.y>tank.y&&poi.y<tank.y+tank.h;
+  if(hand.want&&!hand.used&&lead<=0&&inside&&db>bowl.r+R*.5&&Math.hypot(tx-poi.x,ty-poi.y)<R*.6)poi.z-=dt/.13;else poi.z=Math.min(1,poi.z+dt/.13);
+  if(poi.z<=0){poi.z=0;poi.mode='under';poi.vx=poi.vy=poi.v=0;sfx.dip();ring(poi.x,poi.y,R*2.1);splash(poi.x,poi.y,R*1.35);let slap=.02;for(const f of fish){const d=Math.hypot(f.x-poi.x,f.y-poi.y);if(d<R*1.5)scare(f,poi.x,poi.y,1);if(d<R&&f.fear){f.fear.t=.01;f.dash=1;slap+=.035}}poi.t=0;hurt(slap)}
+ }else if(poi.mode==='under'){
+  const v=poi.v/R;hurt((.028+.02*Math.max(0,v-1.5)**2)*dt);if(v>2.5&&Math.random()<dt*9)ring(poi.x,poi.y,R*1.6);
+  poi.t+=dt;if(poi.mode==='under'&&!hand.want&&poi.t>.2)scoop()
+ }else if(poi.mode==='lift'){poi.z+=dt/.16;if(poi.z>=1){poi.z=1;poi.mode='air';if(poi.held.length)poi.mode='carry'}}
+ else if(poi.mode==='carry'){
+  let load=0;for(const f of poi.held){f.flop-=dt;f.ph+=dt*(f.flop<.16?34:5);if(f.flop<.16)f.rot+=Math.sin(f.ph)*dt*9;if(f.flop<=0){f.flop=rnd(.4,.75);load+=KINDS[f.k].w*.17;f.rot+=rnd(-.5,.5);splash(poi.x+f.dx,poi.y+f.dy,R*.5)}}
+  if(db<bowl.r*1.02)bank();else if(load)hurt(load)}
+}
+
+/* ---------- 進行 ---------- */
+const show=p=>{phase=p;document.body.className=p==='play'?'play':p==='title'?'title':'halt';$('title').hidden=p!=='title';$('pause').hidden=p!=='pause';$('result').hidden=p!=='result'};
+function hudLeft(){[...$('left').querySelectorAll('i')].forEach((e,i)=>e.className=i<left?'':'gone');$('left').setAttribute('aria-label',`残りのポイ ${left}枚`)}
+function hudAll(){document.documentElement.style.setProperty('--ring',GRADES[grade].ring);$('score').textContent=yen(score);hudLeft()}
+function begin(){audioOn();grade=+new FormData($('setup')).get('grade')||5;saved.grade=grade;keep();
+ score=0;time=ROUND;left=3;lead=.9;ending=0;caught={};nextGold=rnd(9,15);nushiCame=false;inBowl=[];pops=[];hand.want=false;hand.x=W/2;hand.y=tank.y+tank.h*.6;poi.x=hand.x;poi.y=hand.y;newPoi();
+ fish=fish.filter(f=>f.k!=='kin'&&f.k!=='nushi');while(fish.length<stock())addFish(pick());hudAll();show('play');cv.focus({preventScroll:true});beatNo=0;
+ sfx.gong();say('はじめ！',tank.x+tank.w/2,tank.y+tank.h*.42,60,1)}
+function finish(){if(ending)return;if(poi.held.length)bank();ending=1.5;sfx.gong();say(left>0?'そこまで！':'ポイ切れ！',tank.x+tank.w/2,tank.y+tank.h*.42,60,1.5)}
+function results(){const n=Object.values(caught).reduce((a,b)=>a+b,0),old=saved.best[grade]||0,rank=RANKS.filter(r=>score>=r[0]).pop()[1];
+ $('rank').textContent=rank;$('pts').textContent=yen(score)+'点';$('best').textContent=score>old&&score?`${GRADES[grade].no}の自己ベスト更新`:`${GRADES[grade].no}の自己ベスト ${yen(old)}点`;
+ if(score>old){saved.best[grade]=score;keep()}
+ $('list').innerHTML=n?Object.keys(KINDS).filter(k=>caught[k]).map(k=>`<li><canvas data-k="${k}"></canvas><span>${KINDS[k].name}</span><b>${caught[k]}匹</b></li>`).join(''):'<li><canvas data-k="aka"></canvas><span>店主のおまけ</span><b>1匹</b></li>';
+ for(const c of $('list').querySelectorAll('canvas')){c.width=124;c.height=68;const k=c.dataset.k;drawFish(c.getContext('2d'),k,64,34,0,(k==='nushi'?.5:.44)/KINDS[k].z,0)}
+ const all=Object.keys(caught).flatMap(k=>Array(caught[k]).fill(k)).sort((a,b)=>KINDS[b].pt-KINDS[a].pt).slice(0,12);
+ bagFish=(all.length?all:['aka']).map((k,i)=>({k,u:.22+.56*((i*.618+.3)%1),v:((i*5)%12+.5)/12,d:i%2?1:-1,ph:rnd(0,9),s:rnd(.04,.13)}));grades();show('result');$('again').focus({preventScroll:true})}
+
+/* 袋 */
+let bagFish=[];const STARS=Array.from({length:26},()=>[Math.random(),Math.random()*.7,rnd(.7,1.7)]);
+function drawBag(dt){const c=$('bag'),w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!==Math.round(w*D)||c.height!==Math.round(h*D)){c.width=Math.round(w*D);c.height=Math.round(h*D)}
+ const x=c.getContext('2d');x.setTransform(D,0,0,D,0,0);const q=x.createLinearGradient(0,0,0,h);q.addColorStop(0,'#212b55');q.addColorStop(.7,'#5a4a78');q.addColorStop(1,'#93648a');x.fillStyle=q;x.fillRect(0,0,w,h);
+ x.fillStyle='#fff0d2';for(const[a,b,r]of STARS){x.beginPath();x.arc(a*w,b*h,r,0,TAU);x.fill()}
+ const z=Math.min(h*.86,w*1.12),sw=still?0:Math.sin(clock*1.3)*.035,u=z/256;
+ x.save();x.translate(w/2,0);x.rotate(sw);x.strokeStyle='#ee6384';x.lineWidth=2.5;x.beginPath();x.moveTo(0,-20);x.lineTo(0,h*.52-z*.5+38*u);x.stroke();x.translate(0,h*.53);
+ x.drawImage(IMG.bag,-z/2,-z/2,z,z);
+ x.save();x.beginPath();x.ellipse(0,44*u,80*u,52*u,0,0,TAU);x.clip();
+ for(const f of bagFish){f.u+=f.d*f.s*dt;if(f.u<.22)f.d=1;if(f.u>.78)f.d=-1;f.ph+=dt*7;const n=bagFish.length,m=(n>7?.74:n>3?1:1.8)*u*(f.k==='nushi'?.55:1);drawFish(x,f.k,(f.u-.5)*186*u,(13+f.v*66)*u+Math.sin(f.ph*.3)*3,-.12,m,f.ph,0,f.d)}
+ x.restore();x.globalAlpha=.3;x.drawImage(IMG.bag,-z/2,-z/2,z,z);x.restore()}
+
+/* ---------- 1コマ ---------- */
+let lastSec=0;
+function step(dt){clock+=dt;
+ const live=phase==='play',swimOn=phase!=='pause';
+ if(swimOn){for(const f of fish)swim(f,dt);fish=fish.filter(f=>!f.dead);if(fish.filter(f=>f.life>1e8).length<stock())addFish(pick());
+  for(const f of inBowl){f.t=Math.min(1,f.t+dt*3.5);f.a+=f.d*f.v*dt;f.ph+=dt*7}
+  for(const e of fx)e.t+=dt;fx=fx.filter(e=>e.t<.5);for(const p of pops)p.t+=dt;pops=pops.filter(p=>p.t<p.life)}
+ if(!live)return;
+ if(ending){ending-=dt;if(ending<=0){ending=0;results()}return}
+ if(lead>0)lead-=dt;else{time-=dt;nextGold-=dt;if(nextGold<=0){nextGold=rnd(15,20);addFish('kin')}if(!nushiCame&&time<34){nushiCame=true;addFish('nushi');say('ヌシが出た！',tank.x+tank.w/2,tank.y+tank.h*.3,40,1.5)}}
+ movePoi(dt);const s=Math.max(0,Math.ceil(time));if(s!==lastSec){lastSec=s;$('time').textContent=s;$('lamp').className=s<=10?'hurry':'';if(s<=5&&s>0)sfx.tick()}
+ $('bar').firstChild.style.transform=`scaleX(${clamp(poi.dur,0,1)})`;if(time<=0)finish()}
+
+const effect=e=>{const f=Math.min(5,Math.floor(e.t*12)),z=e.r*256/125;g.save();g.translate(e.x,e.y);if(e.a)g.rotate(e.a);g.drawImage(IMG[e.im],f*256,0,256,256,-z/2,-z/2,z,z);g.restore()};
+function draw(){g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);g.setTransform(D,0,0,D,0,0);const{x,y,w,h}=tank,on=phase==='play'||phase==='pause';
+ g.save();box(g,x,y,w,h,11);g.clip();
+ // ゆれる水面
+ const tm=still?0:clock,z0=1.35*S;pat.setTransform(new DOMMatrix([z0,0,0,z0,tm*7+Math.sin(tm*.5)*10,tm*4]));g.globalAlpha=.4;g.fillStyle=pat;g.fillRect(x,y,w,h);
+ for(const f of fish){g.globalAlpha=f.a*.3;drawFish(g,f.k,f.x+7*S,f.y+13*S,f.h,S,f.ph,1)}
+ g.globalAlpha=1;
+ const deep=on&&poi.mode!=='torn'&&(poi.mode==='under'||poi.z<.5);
+ for(const e of fx)if(e.im==='ripple')effect(e);
+ if(deep){g.fillStyle='rgba(10,53,80,.28)';g.beginPath();g.arc(poi.x+6*S,poi.y+11*S,R*.98,0,TAU);g.fill();drawPoi(g,poi.x,poi.y,R*mix(.95,1.07,poi.z),poi);g.fillStyle='rgba(48,160,188,.34)';g.beginPath();g.arc(poi.x,poi.y,R*1.02,0,TAU);g.fill()}
+ for(const f of fish){g.globalAlpha=f.a;drawFish(g,f.k,f.x,f.y,f.h,S,f.ph);
+  if(KINDS[f.k].glint)for(let i=0;i<3;i++){const q=(clock*1.4+i/3)%1,a=i*2.3+Math.floor(clock*1.4+i/3)*1.7,r=Math.sin(q*Math.PI)*8*S,cx=f.x+Math.cos(a)*26*S,cy=f.y+Math.sin(a)*22*S;g.fillStyle='#fffbe0';g.beginPath();g.moveTo(cx,cy-r);g.quadraticCurveTo(cx,cy,cx+r,cy);g.quadraticCurveTo(cx,cy,cx,cy+r);g.quadraticCurveTo(cx,cy,cx-r,cy);g.quadraticCurveTo(cx,cy,cx,cy-r);g.fill()}}
+ g.globalAlpha=1;g.restore();
+ // お椀
+ const b=bowl,bz=b.r*384/184;g.fillStyle='rgba(10,53,80,.36)';g.beginPath();g.arc(b.x+6*S,b.y+11*S,b.r,0,TAU);g.fill();g.drawImage(IMG.bowl,b.x-bz/2,b.y-bz/2,bz,bz);
+ for(const f of inBowl){const bx=b.x+Math.cos(f.a)*f.r*b.r,by=b.y+Math.sin(f.a)*f.r*b.r,e=f.t*f.t,z=S*(f.k==='nushi'?.42:.58);drawFish(g,f.k,mix(f.fx,bx,e),mix(f.fy,by,e),f.a+f.d*1.57,mix(S*1.05,z,e),f.ph)}
+ // 空中のポイ
+ if(on&&!deep){const z=poi.z;g.fillStyle='rgba(10,45,70,.22)';g.beginPath();g.arc(poi.x+15*S*z,poi.y+27*S*z,R*.98,0,TAU);g.fill();g.save();if(poi.mode==='torn')g.globalAlpha=clamp((1-poi.t)*3,0,1);drawPoi(g,poi.x,poi.y,R*mix(.95,1.07,z),poi);g.restore();
+  for(const f of poi.held)drawFish(g,f.k,poi.x+f.dx,poi.y+f.dy,f.rot,S*mix(1,1.07,z),f.ph)}
+ for(const e of fx)if(e.im==='splash')effect(e);
+ g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+ for(const p of pops){const t=p.t/p.life,z=Math.min(1,p.t*9),size=p.size*clamp(S,.8,1.3);g.globalAlpha=clamp((1-t)*4,0,1);g.font=`400 ${size*(.6+.4*z)}px "Potta One","Hiragino Maru Gothic ProN",sans-serif`;const tw=g.measureText(p.txt).width/2+10,px=clamp(p.x,tw,Math.max(tw,W-tw)),py=Math.max(size,p.y-t*26*S);g.lineWidth=size*.28;g.strokeStyle='#fff6e2';g.strokeText(p.txt,px,py);g.fillStyle=p.col;g.fillText(p.txt,px,py)}
+ g.globalAlpha=1}
+
+let prev=0;
+function loop(t){const dt=Math.min(.034,(t-prev)/1000||.016);prev=t;step(Math.max(dt,.001));draw();if(phase==='result')drawBag(dt);requestAnimationFrame(loop)}
+
+/* ---------- 入力 ---------- */
+const at=e=>{hand.x=e.clientX;hand.y=e.clientY;hand.touch=e.pointerType!=='mouse'};
+cv.addEventListener('pointerdown',e=>{if(phase!=='play'||hand.id!==null&&hand.id!==e.pointerId||e.button>0)return;hand.id=e.pointerId;try{cv.setPointerCapture(e.pointerId)}catch{}at(e);hand.want=true;hand.used=poi.mode==='carry'||poi.mode==='torn'});
+cv.addEventListener('pointermove',e=>{if(hand.id===null?e.pointerType==='mouse':hand.id===e.pointerId)at(e)});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(hand.id===e.pointerId){hand.id=null;hand.want=false}});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{if(phase==='play'){if(e.key.startsWith('Arrow')){hand.keys[e.key]=1;hand.touch=false;e.preventDefault()}
+  if(e.key===' '&&e.target===cv){if(!e.repeat){hand.want=true;hand.used=poi.mode==='carry'||poi.mode==='torn'}e.preventDefault()}}
+ if((e.key==='Escape'||e.key==='p')&&(phase==='play'||phase==='pause'))halt(phase==='play')});
+addEventListener('keyup',e=>{delete hand.keys[e.key];if(e.key===' ')hand.want=false});
+function halt(on){if(on&&phase==='play'&&!ending){hand.want=false;hand.id=null;hand.keys={};show('pause');$('resume').focus({preventScroll:true})}else if(!on&&phase==='pause'){audioOn();show('play');cv.focus({preventScroll:true})}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)halt(true)});
+$('setup').addEventListener('submit',e=>{e.preventDefault();begin()});
+$('again').onclick=begin;$('back').onclick=$('quit').onclick=()=>{poi.held=[];inBowl=[];grades();show('title')};
+$('stop').onclick=()=>halt(true);$('resume').onclick=()=>halt(false);
+const muteIcon=()=>{$('wave').style.display=saved.mute?'none':'';$('off').style.display=saved.mute?'':'none';$('mute').setAttribute('aria-pressed',saved.mute)};
+$('mute').onclick=()=>{saved.mute=!saved.mute;keep();muteIcon();audioOn();if(phase==='play')cv.focus({preventScroll:true})};
+function grades(){const f=$('grades');f.querySelectorAll('label').forEach(e=>e.remove());f.insertAdjacentHTML('beforeend',Object.entries(GRADES).map(([n,v])=>`<label style="--poi:url(img/poi_${v.col}_intact.png)"><input type="radio" name="grade" id="g${n}" value="${n}"${+n===grade?' checked':''}><em>${v.no}</em><b>${v.feel}</b><span>得点×${v.mul}${saved.best[n]?`<br>最高 ${yen(saved.best[n])}`:''}</span></label>`).join(''))}
+
+/* ---------- 起動 ---------- */
+async function boot(d){d=d||{};grades();const go=$('start');
+ try{await loadAll(p=>go.textContent=`準備中… ${Math.round(p*100)}%`)}catch(f){go.textContent='画像を読み込めませんでした。再読み込みしてください';go.style.fontSize='16px';return}
+ shades();document.fonts?.load('30px "Potta One"','はじめ！そこまでポイ切れヌシが出た破穴あいたどり匹+,0123456789').catch(()=>{});go.disabled=false;go.textContent='はじめる';grade=GRADES[d.grade]?d.grade:GRADES[saved.grade]?saved.grade:5;resize();for(let i=stock();i--;)addFish(pick(),1);grades();muteIcon();
+ if(d.phase==='play'){score=d.score;time=d.time;left=d.left;caught=d.caught;poi.dur=d.dur;poi.holed=d.dur<HOLED;nushiCame=d.time<34;hand.x=poi.x=W/2;hand.y=poi.y=tank.y+tank.h/2;for(const k in caught)for(let i=0;i<caught[k]&&inBowl.length<16;i++)inBowl.push({k,a:rnd(0,TAU),r:rnd(.2,.62),d:1,ph:0,v:rnd(.5,1),t:1,fx:0,fy:0});hudAll();show('pause')}
+ addEventListener('resize',resize);requestAnimationFrame(loop)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({phase:(phase==='play'||phase==='pause')&&!ending?'play':'title',grade,score,time,left,caught,dur:Math.max(.05,poi.dur)}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+/*TEST*/
+}
+</script>
+</body>
+</html>
